@@ -14,11 +14,20 @@ public class ForesightEffect extends SpellBehavior {
     @Override
     public boolean onSpellCast(@NotNull ServerPlayer player, @NotNull ISpell spell) {
         var radiusProp = spell.getProperty("block_radius");
+        if(radiusProp == null) {
+            registerMissingProperty(player, spell, "block_radius");
+            return false;
+        }
+
         var durationProp = spell.getProperty("effect_duration");
-        if(radiusProp == null ||durationProp == null) return false;
+        if(durationProp == null){
+            registerMissingProperty(player, spell, "effect_duration");
+            return false;
+        }
 
         var radius = radiusProp.getValue(TyzsSkillsAPI.spells().getPropertyLevel(player, radiusProp));
         var duration = durationProp.getValue(TyzsSkillsAPI.spells().getPropertyLevel(player, durationProp));
+        if(radius <= 0f || duration <= 0f) return false;
 
         var searchBox = player.getBoundingBox().inflate(radius);
         var entities = player.level().getEntitiesOfClass(LivingEntity.class, searchBox);

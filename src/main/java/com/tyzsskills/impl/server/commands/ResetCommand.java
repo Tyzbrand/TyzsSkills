@@ -2,7 +2,7 @@ package com.tyzsskills.impl.server.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.tyzsskills.api.Enums;
-import com.tyzsskills.impl.server.debug.Reset;
+import com.tyzsskills.api.TyzsSkillsAPI;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -14,48 +14,42 @@ public class ResetCommand {
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> {
                                     var players = EntityArgument.getPlayers(ctx, "targets");
-                                    for(var player : players)
-                                        Reset.reset(player, Enums.ResetType.ALL);
+                                    for(var player : players) TyzsSkillsAPI.mod().resetPlayer(player);
                                     return players.size();
                                 })))
                 .then(Commands.literal("skills")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> {
                                     var players = EntityArgument.getPlayers(ctx, "targets");
-                                    for(var player : players)
-                                        Reset.reset(player, Enums.ResetType.SKILLS);
+                                    for(var player : players) TyzsSkillsAPI.mod().resetPlayer(player, Enums.ResetType.SKILLS);
                                     return players.size();
                                 })))
                 .then(Commands.literal("spells")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> {
                                     var players = EntityArgument.getPlayers(ctx, "targets");
-                                    for(var player : players)
-                                        Reset.reset(player, Enums.ResetType.SPELLS);
+                                    for(var player : players) TyzsSkillsAPI.mod().resetPlayer(player, Enums.ResetType.SPELLS);
                                     return players.size();
                                 })))
                 .then(Commands.literal("metadata")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> {
                                     var players = EntityArgument.getPlayers(ctx, "targets");
-                                    for(var player : players)
-                                        Reset.reset(player, Enums.ResetType.METADATA);
+                                    for(var player : players) TyzsSkillsAPI.mod().resetPlayer(player, Enums.ResetType.METADATA);
                                     return players.size();
                                 })))
                 .then(Commands.literal("limits")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> {
                                     var players = EntityArgument.getPlayers(ctx, "targets");
-                                    for(var player : players)
-                                        Reset.reset(player, Enums.ResetType.QUOTAS);
+                                    for(var player : players) TyzsSkillsAPI.mod().resetPlayer(player, Enums.ResetType.QUOTAS);
                                     return players.size();
                                 })))
                 .then(Commands.literal("stats")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(ctx -> {
                                     var players = EntityArgument.getPlayers(ctx, "targets");
-                                    for(var player : players)
-                                        Reset.reset(player, Enums.ResetType.STATS);
+                                    for(var player : players) TyzsSkillsAPI.mod().resetPlayer(player, Enums.ResetType.STATS);
                                     return players.size();
                                 })));
     }

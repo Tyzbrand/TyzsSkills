@@ -32,10 +32,13 @@ public class ResilienceEffect extends SkillBehavior {
         if(effect.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) return;
 
         int originalDuration = effect.getDuration();
-        if(originalDuration >= 1728000) return; // > 24h
+        if (effect.isInfiniteDuration() || originalDuration >= 1728000) return; // infinite ou  > 24h
 
         var values = skill.getValueSet("effect_time_reduction");
-        if(values == null) return;;
+        if(values == null) {
+            registerMissingKey(player, skill, "effect_time_reduction");
+            return;
+        }
 
         float reductionPercentage = values.getValue(lvl);
         if(reductionPercentage <= 0) return;

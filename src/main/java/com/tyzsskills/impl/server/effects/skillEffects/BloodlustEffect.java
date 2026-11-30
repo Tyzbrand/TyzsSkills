@@ -23,17 +23,20 @@ public class BloodlustEffect extends SkillBehavior {
 
 
     private void onPlayerKill(LivingDeathEvent event, ServerPlayer player, ISkill skill, int lvl) {
-        var values = skill.getValueSet("health_percentage");
-        if (values == null) return;
-
         var target = event.getEntity();
         if(!(target instanceof Enemy)) return;
+
+        var values = skill.getValueSet("health_percentage");
+        if (values == null) {
+            registerMissingKey(player, skill, "health_percentage");
+            return;
+        }
+
         if(TagMatchManager.isEntityInList(skill.getSpecificParameters(), "entity_blacklist", target.getType())) return;
 
         var targetHealth = target.getMaxHealth();
-
-        float percentage = values.getValue(lvl) / 100f;
-        float healthAmount = percentage * targetHealth;
+        var percentage = values.getValue(lvl) / 100f;
+        var healthAmount = percentage * targetHealth;
 
         player.heal(healthAmount);
         notifyClient(player, skill);

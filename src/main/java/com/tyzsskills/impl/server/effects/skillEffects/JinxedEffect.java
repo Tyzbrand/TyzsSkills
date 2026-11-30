@@ -27,9 +27,13 @@ public class JinxedEffect extends SkillBehavior {
         if(!(event.getEntity() instanceof ServerPlayer target)) return;
 
         var values = skill.getValueSet("success_probability");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "success_probability");
+            return;
+        }
 
-        float chancePercentage = values.getValue(lvl);
+        var chancePercentage = values.getValue(lvl);
+        if(chancePercentage <= 0f) return;
 
         if(player.getRandom().nextFloat() < (chancePercentage/100f)){
             disruptHotbar(target);

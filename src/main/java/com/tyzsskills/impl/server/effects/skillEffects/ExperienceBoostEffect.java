@@ -24,7 +24,10 @@ public class ExperienceBoostEffect extends SkillBehavior {
         if(orbValue <= 0)return;
 
         var values = skill.getValueSet("bonus_percentage");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "bonus_percentage");
+            return;
+        }
 
         float bonusPercentage = values.getValue(lvl) / 100f;
 

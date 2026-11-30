@@ -6,11 +6,8 @@ import com.tyzsskills.api.model.SkillBehavior;
 import com.tyzsskills.impl.client.active.TagMatchManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-
-import java.util.List;
 
 public class MagnetEffect extends SkillBehavior {
 
@@ -27,21 +24,21 @@ public class MagnetEffect extends SkillBehavior {
 
     private static final double ITEM_SPEED = .35D;
     private void onPlayerTick(PlayerTickEvent.Post event, ServerPlayer player, ISkill skill, int lvl) {
-        if ((player.tickCount + player.getId()) % 2 != 0) return;
-        if(player.isDeadOrDying() || player.isSpectator()) return;
-
-        var parameters = skill.getSpecificParameters();
-        if(!parameters.getBoolean("works_in_creative") && player.isCreative()) return;
-        if(parameters.getBoolean("sneak_to_avoid") && player.isCrouching()) return;
+        if((player.tickCount + player.getId()) % 2 != 0) return;
+        if(player.isDeadOrDying() || player.isCrouching()) return;
 
         var values = skill.getValueSet("block_radius");
-        if(values == null) return;
+        if(values == null){
+            registerMissingKey(player, skill, "block_radius");
+            return;
+        }
 
-        float blockRadiusValue = values.getValue(lvl);
-        int blockRadius = (int)blockRadiusValue;
+        var blockRadiusValue = values.getValue(lvl);
+        var blockRadius = (int)blockRadiusValue;
+        if(blockRadius <= 0) return;
 
-        AABB searchBox = player.getBoundingBox().inflate(blockRadius);
-        List<ItemEntity> items = player.level().getEntitiesOfClass(ItemEntity.class, searchBox);
+        var searchBox = player.getBoundingBox().inflate(blockRadius);
+        var items = player.level().getEntitiesOfClass(ItemEntity.class, searchBox);
 
         if(items.isEmpty()) return;
 
@@ -49,9 +46,11 @@ public class MagnetEffect extends SkillBehavior {
         var targetY = player.getY() + .5D;
         var targetZ = player.getZ();
 
+        var parameters = skill.getSpecificParameters();
+        var smoothMovement = Settings.Server.SMOOTH_ITEM_MOVEMENT.get();
         for(var item : items){
-            if (item.hasPickUpDelay() || !item.isAlive()) continue;
-            if(TagMatchManager.isItemInList(skill.getSpecificParameters(), "item_blacklist", item.getItem())) continue;
+            if(item.hasPickUpDelay() || !item.isAlive()) continue;
+            if(TagMatchManager.isItemInList(parameters, "item_blacklist", item.getItem())) continue;
 
             var dx = targetX - item.getX();
             var dy = targetY - item.getY();
@@ -72,7 +71,7 @@ public class MagnetEffect extends SkillBehavior {
                         currentMotion.y * .5D + motionY,
                         currentMotion.z * .5D + motionZ
                 );
-                if(Settings.Server.SMOOTH_ITEM_MOVEMENT.get()) item.hurtMarked = true;
+                if(smoothMovement) item.hurtMarked = true;
             }
         }
     }

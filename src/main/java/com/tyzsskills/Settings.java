@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 @ApiStatus.Internal
 public final class Settings {
-    public static final String CONFIG_VERSION = "7.12";
+    public static final String CONFIG_VERSION = "7.13";
 
     private static final Map<String, Setting<?, ?>> SERVER_REGISTRY = new LinkedHashMap<>();
     private static final Collection<Setting<?, ?>> SERVER_REGISTRY_VIEW = Collections.unmodifiableCollection(SERVER_REGISTRY.values());
@@ -122,6 +122,13 @@ public final class Settings {
         public static final FloatSetting SP_BASE_MULTIPLIER =
                 fl("sp_base_multiplier", Enums.SettingCategory.SERVER_GENERAL, 1f, 0f, Float.MAX_VALUE)
                         .withComment("SP gains multiplier (doesn't depend on the attribute).");
+
+        public static final BoolSetting CREATIVE_SKILL_EFFECTS =
+                bool("skill_effects_in_creative", Enums.SettingCategory.SERVER_GENERAL, true)
+                        .withComment("Trigger skill effects while in creative.");
+        public static final BoolSetting CREATIVE_SPELL_CASTS =
+                bool("cast_spells_in_creative", Enums.SettingCategory.SERVER_GENERAL, true)
+                        .withComment("Trigger spell casts while in creative.");
 
         //DEATH PENALTIES
         public static final FloatSetting DEATH_XP_LOSS =

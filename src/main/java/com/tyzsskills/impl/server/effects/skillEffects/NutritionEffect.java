@@ -27,7 +27,10 @@ public class NutritionEffect extends SkillBehavior {
         if(foodValue == null) return;
 
         var values = skill.getValueSet("nutrition_bonus");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "nutrition_bonus");
+            return;
+        }
 
         var bonusPercentage = values.getValue(lvl) / 100f;
         var nutritionBonus = Math.round(foodValue.nutrition() * bonusPercentage);

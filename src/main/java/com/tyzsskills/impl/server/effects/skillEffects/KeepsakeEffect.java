@@ -40,41 +40,44 @@ public class KeepsakeEffect extends SkillBehavior {
     }
 
     private void onPlayerDeath(LivingDeathEvent event, ServerPlayer player, ISkill skill, int lvl) {
-        if (player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
-
-        Map<Integer, ItemStack> keptItems = new HashMap<>();
+        if(player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
 
         var values = skill.getValueSet("saved_slots");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "saved_slots");
+            return;
+        }
+
+        var parameters = skill.getSpecificParameters();
 
         var slotAmount = (int)values.getValue(lvl);
         slotAmount = Math.clamp(slotAmount, 0, 41);
+        if(slotAmount <= 0) return;
+
+        var keptItems = new HashMap<Integer, ItemStack>();
 
         for (int i = 0; i < slotAmount; i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.isEmpty()) continue;
-            if(TagMatchManager.isItemInList(skill.getSpecificParameters(), "item_blacklist", stack)) continue;
+            if(TagMatchManager.isItemInList(parameters, "item_blacklist", stack)) continue;
 
             keptItems.put(i, stack.copy());
             player.getInventory().setItem(i, ItemStack.EMPTY);
         }
 
-        SAVED_HOTBARS.put(player.getUUID(), keptItems);
+        if(!keptItems.isEmpty()) SAVED_HOTBARS.put(player.getUUID(), keptItems);
     }
 
     private void onPlayerClone(PlayerEvent.Clone event, ServerPlayer player, ISkill skill, int lvl) {
-        if (!event.isWasDeath()) return;
+        if(!event.isWasDeath()) return;
 
-        UUID uid = player.getUUID();
+        var items = SAVED_HOTBARS.remove(player.getUUID());
+        if(items == null) return;
 
-        if (SAVED_HOTBARS.containsKey(uid)) {
-            Map<Integer, ItemStack> items = SAVED_HOTBARS.remove(uid);
+        items.forEach((slotId, stack) -> {
+            player.getInventory().setItem(slotId, stack);});
 
-            items.forEach((slotId, stack) -> {
-                player.getInventory().setItem(slotId, stack);
-            });
-
-            notifyClient(player, skill);
-        }
+        notifyClient(player, skill);
     }
+
 }

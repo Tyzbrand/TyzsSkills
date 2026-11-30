@@ -25,34 +25,47 @@ public class DivineSalvationEffect extends SkillBehavior {
     }
 
     private void onIncomingDamage(LivingDamageEvent.Pre event, ServerPlayer player, ISkill skill, int lvl){
-        var durationValues = skill.getValueSet("reprieve_duration");
-        var powerValues = skill.getValueSet("repulse_power");
-        var radiusValues = skill.getValueSet("repulse_radius");
-        if(durationValues == null || powerValues == null || radiusValues == null) return;
-
         var target = event.getEntity();
-        if(target.getHealth() + target.getAbsorptionAmount() <= event.getNewDamage()){
-            var durationTick = (int)(durationValues.getValue(lvl) * 20);
-            var searchBox = player.getBoundingBox().inflate(radiusValues.getValue(lvl));
-            var closeEntities = player.level().getEntitiesOfClass(LivingEntity.class, searchBox);
+        if(target.getHealth() + target.getAbsorptionAmount() > event.getNewDamage()) return;
 
-            for(var entity : closeEntities){
-                if(entity == player) continue;
-
-                var speed = powerValues.getValue(lvl);
-                entity.setDeltaMovement(entity.getLookAngle().scale(-speed));
-                entity.hurtMarked = true;
-            }
-
-            target.addEffect(new MobEffectInstance(EffectRegistry.REPRIEVE, durationTick, 0, false, false, true));
-            target.stopUsingItem();
-            target.setHealth(1f);
-            target.setAbsorptionAmount(0f);
-
-            event.setNewDamage(0f);
-
-            TyzsSkillsAPI.skills().tryRemoveSkillLevel(player, skill, 1);
-            notifyClient(player, skill);
+        var durationValues = skill.getValueSet("reprieve_duration");
+        if(durationValues == null){
+            registerMissingKey(player, skill, "reprieve_duration");
+            return;
         }
+
+        var powerValues = skill.getValueSet("repulse_power");
+        if(powerValues == null){
+            registerMissingKey(player, skill, "repulse_power");
+            return;
+        }
+
+        var radiusValues = skill.getValueSet("repulse_radius");
+        if(radiusValues == null){
+            registerMissingKey(player, skill, "repulse_radius");
+            return;
+        }
+
+        var durationTick = (int)(durationValues.getValue(lvl) * 20);
+        var searchBox = player.getBoundingBox().inflate(radiusValues.getValue(lvl));
+        var closeEntities = player.level().getEntitiesOfClass(LivingEntity.class, searchBox);
+
+        var speed = powerValues.getValue(lvl);
+        for(var entity : closeEntities){
+            if(entity == player) continue;
+
+            entity.setDeltaMovement(entity.getLookAngle().scale(-speed));
+            entity.hurtMarked = true;
+        }
+
+        target.addEffect(new MobEffectInstance(EffectRegistry.REPRIEVE, durationTick, 0, false, false, true));
+        target.stopUsingItem();
+        target.setHealth(1f);
+        target.setAbsorptionAmount(0f);
+
+        event.setNewDamage(0f);
+
+        TyzsSkillsAPI.skills().tryRemoveSkillLevel(player, skill, 1);
+        notifyClient(player, skill);
     }
 }

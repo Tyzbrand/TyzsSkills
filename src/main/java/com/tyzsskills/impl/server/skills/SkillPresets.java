@@ -202,8 +202,6 @@ public class SkillPresets {
                 .withBehavior(new MagnetEffect())
                 .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {
                     tag.put("item_blacklist", new ListTag());
-                    tag.putBoolean("works_in_creative", false);
-                    tag.putBoolean("sneak_to_avoid", true);
                 })))
                 .build());
 

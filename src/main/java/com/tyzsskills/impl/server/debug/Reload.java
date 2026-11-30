@@ -19,7 +19,7 @@ import java.io.IOException;
 
 @ApiStatus.Internal
 public class Reload {
-    public static void reload(MinecraftServer server) throws IOException {
+    public static void reload(MinecraftServer server){
         ErrorManager.clear(false);
         SkillManager.clearSkills();
         SpellManager.clearSpells();

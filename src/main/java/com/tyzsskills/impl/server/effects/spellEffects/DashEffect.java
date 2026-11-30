@@ -11,7 +11,10 @@ public class DashEffect extends SpellBehavior {
     @Override
     public boolean onSpellCast(@NotNull ServerPlayer player, @NotNull ISpell spell) {
         var speedProp = spell.getProperty("dash_speed");
-        if(speedProp == null) return false;
+        if(speedProp == null) {
+            registerMissingProperty(player, spell, "dash_speed");
+            return false;
+        }
 
         var rawSpeed = speedProp.getValue(TyzsSkillsAPI.spells().getPropertyLevel(player, speedProp));
 

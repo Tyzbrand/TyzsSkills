@@ -32,7 +32,10 @@ public class RewindEffect extends SpellBehavior {
         if(pendingRewinds.containsKey(player.getUUID())) return false;
 
         var delayProp = spell.getProperty("teleportation_delay");
-        if(delayProp == null) return false;
+        if(delayProp == null) {
+            registerMissingProperty(player, spell, "teleportation_delay");
+            return false;
+        }
 
         var delay = delayProp.getValue(TyzsSkillsAPI.spells().getPropertyLevel(player, delayProp));
         var targetTick = player.server.overworld().getGameTime() + (long)(delay * 20);
@@ -50,6 +53,8 @@ public class RewindEffect extends SpellBehavior {
 
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Pre event){
+        if(pendingRewinds.isEmpty()) return;
+
         if(event.getEntity() instanceof ServerPlayer player){
             var rewindData = pendingRewinds.get(player.getUUID());
             if(rewindData == null) return;

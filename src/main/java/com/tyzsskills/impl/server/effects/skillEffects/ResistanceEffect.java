@@ -23,21 +23,24 @@ public class ResistanceEffect  extends SkillBehavior {
     }
 
     private void onIncomingDamage(LivingIncomingDamageEvent event, ServerPlayer player, ISkill skill, int lvl) {
+        if(event.getSource().is(DamageTypeTags.BYPASSES_RESISTANCE)) return;
+
         var values = skill.getValueSet("damage_resistance");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "damage_resistance");
+            return;
+        }
 
-        var damageSource = event.getSource();
-        if(damageSource.is(DamageTypeTags.BYPASSES_RESISTANCE)) return;
+        var value = values.getValue(lvl);
+        if(value <= 0f) return;
 
-        float value = values.getValue(lvl);
         if(value >= 100f){
             event.setCanceled(true);
             return;
         }
 
-        float damageAbsorption = 1f - (value / 100f);
-        float newDmg = event.getAmount() * damageAbsorption;
-
+        var damageAbsorption = 1f - (value / 100f);
+        var newDmg = event.getAmount() * damageAbsorption;
         event.setAmount(newDmg);
     }
 }

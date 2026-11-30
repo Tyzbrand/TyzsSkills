@@ -25,22 +25,29 @@ public class ShepherdsBlessingEffect extends SkillBehavior {
     private void onBabySpawn(BabyEntitySpawnEvent event, ServerPlayer player, ISkill skill, int lvl) {
         if(!(event.getChild() instanceof AgeableMob baby)) return;
 
+        var server = player.getServer();
+        if(server == null) return;
+
         var values = skill.getValueSet("growth_speed");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "growth_speed");
+            return;
+        }
 
         var speedBonus = values.getValue(lvl);
+        if(speedBonus <= 0f) return;
+
         var factor = 1f + (speedBonus / 100f);
-        var server = player.getServer();
 
         if(TagMatchManager.isEntityInList(skill.getSpecificParameters(), "entity_blacklist", event.getChild().getType())) return;
 
-        if (server != null) {
-            server.tell(new TickTask(server.getTickCount() + 1, () -> {
-                var newAge = (int) (-24000 / factor);
-                baby.setAge(newAge);
-                notifyClient(player, skill);
-            }));
-        }
-    }
+        server.tell(new TickTask(server.getTickCount() + 1, () -> {
+            if(!baby.isAlive()) return;
 
+            var newAge = (int)(-24000 / factor);
+            baby.setAge(newAge);
+
+            notifyClient(player, skill);
+        }));
+    }
 }

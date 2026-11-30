@@ -108,6 +108,9 @@ public class SpellManager {
     }
     public static boolean tryCastSpell(@NotNull ServerPlayer player, @NotNull ISpell spell){
         if(!Settings.Server.USE_SPELLS.get()) return false;
+        if(player.isSpectator() || player.isDeadOrDying() || !player.isAlive()) return false;
+        if(player.isCreative() && !Settings.Server.CREATIVE_SPELL_CASTS.get()) return false;
+
         var behavior = BehaviorRegistry.getSpellBehavior(spell);
 
         if(behavior == null) return false;

@@ -21,19 +21,26 @@ public class RageEffect extends SkillBehavior {
     }
 
     private void onPlayerAttack(LivingIncomingDamageEvent event, ServerPlayer player, ISkill skill, int lvl) {
-        var damageBuffs = skill.getValueSet("damage_buff");
         var healthThresholds = skill.getValueSet("health_threshold");
-        if(damageBuffs == null || healthThresholds == null) return;
+        if(healthThresholds == null) {
+            registerMissingKey(player, skill, "health_threshold");
+            return;
+        }
 
-        float currentHp = player.getHealth();
-        float hpThreshold = player.getMaxHealth() * healthThresholds.getValue(lvl) / 100f;
+        var currentHp = player.getHealth();
+        var hpThreshold = player.getMaxHealth() * healthThresholds.getValue(lvl) / 100f;
         if(currentHp > hpThreshold) return;
 
+        var damageBuffs = skill.getValueSet("damage_buff");
+        if(damageBuffs == null) {
+            registerMissingKey(player, skill, "damage_buff");
+            return;
+        }
 
-        float damageBonus = damageBuffs.getValue(lvl);
-        float finalDamage = event.getAmount() * (1f + (damageBonus/100f));
-
+        var damageBonus = damageBuffs.getValue(lvl);
+        var finalDamage = event.getAmount() * (1f + (damageBonus/100f));
         event.setAmount(finalDamage);
+
         notifyClient(player, skill);
     }
 }

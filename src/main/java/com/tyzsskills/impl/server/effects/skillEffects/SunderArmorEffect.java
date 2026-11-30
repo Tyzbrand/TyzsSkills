@@ -33,8 +33,16 @@ public class SunderArmorEffect extends SkillBehavior {
         if(!(event.getEntity() instanceof ServerPlayer target)) return;
 
         var chances = skill.getValueSet("success_probability");
+        if(chances == null){
+            registerMissingKey(player, skill, "success_probability");
+            return;
+        }
+
         var damagePercentages = skill.getValueSet("damage_percentage");
-        if(chances == null || damagePercentages == null) return;
+        if(damagePercentages == null){
+            registerMissingKey(player, skill, "damage_percentage");
+            return;
+        }
 
         var chance = chances.getValue(lvl);
         var damagePercentage = damagePercentages.getValue(lvl);

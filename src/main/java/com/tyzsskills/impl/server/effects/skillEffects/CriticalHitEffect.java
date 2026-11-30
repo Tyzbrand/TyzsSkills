@@ -28,7 +28,10 @@ public class CriticalHitEffect extends SkillBehavior {
 
     private void onPlayerAttack(LivingIncomingDamageEvent event, ServerPlayer player, ISkill skill,  int lvl){
         var values = skill.getValueSet("success_probability");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "success_probability");
+            return;
+        }
 
         float chancePercentage = values.getValue(lvl);
 

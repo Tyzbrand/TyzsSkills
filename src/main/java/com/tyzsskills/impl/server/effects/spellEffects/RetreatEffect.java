@@ -30,7 +30,10 @@ public class RetreatEffect extends SpellBehavior {
         if(pendingRetreats.containsKey(player.getUUID())) return false;
 
         var delayProp = spell.getProperty("teleportation_delay");
-        if(delayProp == null) return false;
+        if(delayProp == null) {
+            registerMissingProperty(player, spell, "teleportation_delay");
+            return false;
+        }
 
 
         var spawnPoint = geValidSpawnPoint(player);
@@ -49,6 +52,8 @@ public class RetreatEffect extends SpellBehavior {
 
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Pre event){
+        if(pendingRetreats.isEmpty()) return;
+
         if(event.getEntity() instanceof ServerPlayer player){
             var retreatData = pendingRetreats.get(player.getUUID());
             if(retreatData == null) return;

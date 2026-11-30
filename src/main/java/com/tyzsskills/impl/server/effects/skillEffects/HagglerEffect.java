@@ -26,6 +26,7 @@ public class HagglerEffect extends SkillBehavior {
 
     private void onPlayerTick(PlayerTickEvent.Post event, ServerPlayer player, ISkill skill, int lvl) {
         if ((player.tickCount + player.getId()) % 20 != 0) return;
+        if(player.isDeadOrDying() || player.isCrouching()) return;
 
         var mainHand = player.getMainHandItem();
         var secondHand = player.getOffhandItem();
@@ -35,8 +36,16 @@ public class HagglerEffect extends SkillBehavior {
         if(!holdsEmerald) return;
 
         var radiusValues = skill.getValueSet("block_radius");
+        if(radiusValues == null) {
+            registerMissingKey(player, skill, "block_radius");
+            return;
+        }
+
         var speedValues = skill.getValueSet("villager_speed");
-        if(radiusValues == null || speedValues == null) return;
+        if(speedValues == null){
+            registerMissingKey(player, skill, "villager_speed");
+            return;
+        }
 
         var blockRadius = radiusValues.getValue(lvl);
         if(blockRadius <= 0) return;

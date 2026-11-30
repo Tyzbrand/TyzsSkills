@@ -63,11 +63,13 @@ public class ImpulseEffect extends SkillBehavior {
         var durabilityPenalty = Math.abs(Math.round(rawDurability));
         if(durabilityPenalty > 0){
             var slot = LivingEntity.getSlotForHand(event.getHand());
-            if (!itemStack.isEmpty() && player.isAlive()){
-                server.tell(new TickTask(server.getTickCount(), () -> itemStack.hurtAndBreak(durabilityPenalty, player, slot)));
-            }
-        }
 
+            server.tell(new TickTask(server.getTickCount(), () ->
+            {
+                if(itemStack.isEmpty() || !player.isAlive()) return;
+                itemStack.hurtAndBreak(durabilityPenalty, player, slot);
+            }));
+        }
 
         notifyClient(player, skill);
     }

@@ -3,6 +3,7 @@ package com.tyzsskills.impl.server.effects.skillEffects;
 import com.tyzsskills.api.interfaces.ISkill;
 import com.tyzsskills.api.model.SkillBehavior;
 import com.tyzsskills.impl.client.active.TagMatchManager;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -12,7 +13,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 
 public class SparePartsEffect extends SkillBehavior {
     @Override
@@ -27,20 +27,16 @@ public class SparePartsEffect extends SkillBehavior {
     }
 
     private void onItemCrafted(PlayerEvent.ItemCraftedEvent event, ServerPlayer player, ISkill skill, int lvl) {
-        if(player.isCreative()) return;
-
-        var values = skill.getValueSet("refund_chance");
-        var maxMaterials = skill.getValueSet("max_materials");
-        if (values == null || maxMaterials == null) return;
+        var parameters = skill.getSpecificParameters();
 
         var container = event.getInventory();
         var ingredientCount = 0;
-        Item firstIngredientType = null;
         var allIdentical = true;
+
+        Item firstIngredientType = null;
 
         for (int i = 0; i < container.getContainerSize(); i++) {
             var ingredient = container.getItem(i);
-
             if (ingredient.isEmpty()) continue;
 
             ingredientCount++;
@@ -53,19 +49,34 @@ public class SparePartsEffect extends SkillBehavior {
         if((ingredientCount == 4 || ingredientCount == 9) && allIdentical) return;
         if(allIdentical && event.getCrafting().is(firstIngredientType)) return;
 
-        if(TagMatchManager.isItemInList(skill.getSpecificParameters(), "product_blacklist", event.getCrafting())) return;
+        var values = skill.getValueSet("refund_chance");
+        if (values == null) {
+            registerMissingKey(player, skill, "refund_chance");
+            return;
+        }
+
+        var maxMaterials = skill.getValueSet("max_materials");
+        if(maxMaterials == null){
+            registerMissingKey(player, skill, "max_materials");
+            return;
+        }
 
         var chance = values.getValue(lvl);
         var maxRefunds = (int) maxMaterials.getValue(lvl);
-        var refundedCount = 0;
+        if(chance <= 0f || maxRefunds <= 0) return;
 
-        List<Integer> validSlots = new ArrayList<>();
+        if(TagMatchManager.isItemInList(parameters, "product_blacklist", event.getCrafting())) return;
+
+        var refundedCount = 0;
+        var validSlots = new ArrayList<Integer>();
+
         for (int i = 0; i < container.getContainerSize(); i++) {
             var ingredient = container.getItem(i);
-            if(!isEligibleForRefund(ingredient, skill)) continue;
+            if(!isEligibleForRefund(ingredient, parameters)) continue;
             validSlots.add(i);
         }
 
+        if(validSlots.isEmpty()) return;
         Collections.shuffle(validSlots);
 
         for (int slot : validSlots) {
@@ -95,9 +106,9 @@ public class SparePartsEffect extends SkillBehavior {
     }
 
     //Utils
-    private boolean isEligibleForRefund(ItemStack ingredient, ISkill skill) {
+    private boolean isEligibleForRefund(ItemStack ingredient, CompoundTag parameters) {
         if (ingredient.isEmpty() || ingredient.getItem().hasCraftingRemainingItem(ingredient)) return false;
         if (ingredient.isDamaged() || !ingredient.isComponentsPatchEmpty()) return false;
-        return !TagMatchManager.isItemInList(skill.getSpecificParameters(), "ingredient_blacklist", ingredient);
+        return !TagMatchManager.isItemInList(parameters, "ingredient_blacklist", ingredient);
     }
 }

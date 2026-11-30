@@ -29,6 +29,7 @@ public abstract class SkillBehavior implements ISkillBehavior {
 
             var entity = entityExtractor.apply(event);
             if(!(entity instanceof ServerPlayer player)) return;
+            if(player.isSpectator() || (player.isCreative() && !Settings.Server.CREATIVE_SKILL_EFFECTS.get())) return;
 
             var currentSkill = SkillManager.getSkill(skill.getId());
             if(currentSkill == null || SkillManager.isSkillDeactivated(player, currentSkill)) return;

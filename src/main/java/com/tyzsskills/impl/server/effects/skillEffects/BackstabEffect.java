@@ -23,18 +23,21 @@ public class BackstabEffect extends SkillBehavior {
     }
 
     private void onPlayerAttack(LivingIncomingDamageEvent event, ServerPlayer player, ISkill skill, int lvl) {
-        var values = skill.getValueSet("damage_buff");
-        if(values == null) return;
-
         var target = event.getEntity();
         var dotAngle = player.getLookAngle().dot(target.getLookAngle());
+        if(dotAngle <= .5D) return;
 
-        if(dotAngle > 0.5){
-            if(TagMatchManager.isEntityInList(skill.getSpecificParameters(), "entity_blacklist", target.getType())) return;
-
-            var bonusPercentage = 1 + (values.getValue(lvl) / 100f);
-            event.setAmount(event.getAmount() * bonusPercentage);
-            notifyClient(player, skill);
+        var values = skill.getValueSet("damage_buff");
+        if(values == null) {
+            registerMissingKey(player, skill, "damage_buff");
+            return;
         }
+
+        if(TagMatchManager.isEntityInList(skill.getSpecificParameters(), "entity_blacklist", target.getType())) return;
+
+        var bonusPercentage = 1 + (values.getValue(lvl) / 100f);
+        event.setAmount(event.getAmount() * bonusPercentage);
+        notifyClient(player, skill);
+
     }
 }

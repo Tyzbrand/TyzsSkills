@@ -28,14 +28,18 @@ public class DamageDealEffect extends SkillBehavior {
 
     private void onIncomingDamage(LivingIncomingDamageEvent event, ServerPlayer player, ISkill skill, int lvl) {
         if(IS_REFLECTING.get()) return;
+        if(!(event.getSource().getEntity() instanceof LivingEntity source)) return;
 
         var values = skill.getValueSet("success_probability");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "success_probability");
+            return;
+        }
 
-        float chancePercentage = values.getValue(lvl);
+        var chancePercentage = values.getValue(lvl);
+        if(chancePercentage <= 0f) return;
 
         if (player.getRandom().nextFloat() < (chancePercentage / 100f)) {
-            if(!(event.getSource().getEntity() instanceof LivingEntity source)) return;
             if(TagMatchManager.isEntityInList(skill.getSpecificParameters(), "entity_blacklist", source.getType())) return;
 
             event.setCanceled(true);
@@ -46,9 +50,7 @@ public class DamageDealEffect extends SkillBehavior {
                 source.hurt(damageSrc, event.getAmount());
                 notifyClient(player, skill);
             }
-            finally {
-                IS_REFLECTING.set(false);
-            }
+            finally {IS_REFLECTING.set(false);}
         }
     }
 }

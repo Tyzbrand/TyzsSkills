@@ -6,7 +6,6 @@ import com.tyzsskills.impl.client.active.TagMatchManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
@@ -25,11 +24,15 @@ public class VenomousAttackEffect extends SkillBehavior {
 
     private void onPlayerAttack(LivingIncomingDamageEvent event, ServerPlayer player, ISkill skill, int lvl) {
         var values = skill.getValueSet("success_probability");
-        if(values == null) return;
+        if(values == null) {
+            registerMissingKey(player, skill, "success_probability");
+            return;
+        }
 
-        LivingEntity target = event.getEntity();
+        var target = event.getEntity();
 
-        float chancePercentage = values.getValue(lvl);
+        var chancePercentage = values.getValue(lvl);
+        if(chancePercentage <= 0f) return;
 
         if(player.getRandom().nextFloat() < (chancePercentage/100f)){
             if(TagMatchManager.isEntityInList(skill.getSpecificParameters(), "entity_blacklist", target.getType())) return;
