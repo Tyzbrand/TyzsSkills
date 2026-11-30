@@ -32,8 +32,7 @@ public class QuotasTooltip extends UITooltip {
 
         int y = 0;
 
-        //TODO: translation
-        var headerMessage = Component.literal("Quotas");
+        var headerMessage = Component.translatable("gui.tyzs_skills.quotas");
         var header = new UIText(0, y, () -> headerMessage).withScale(1.3f, Enums.ScalePivot.TOP_LEFT);
         addChild(header);
 
@@ -79,18 +78,18 @@ public class QuotasTooltip extends UITooltip {
     }
 
     private void updateLines(){
-        //TODO: translation
         if(Settings.Server.XP_LIMIT.get() > 0){
+            var xpTrad = Component.translatable("gui.tyzs_skills.xp").getString().toUpperCase();
             xpLine = Component.empty()
-                    .append(Component.literal("XP- ").withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(xpTrad + "- ").withStyle(ChatFormatting.GRAY))
                     .append(Component.literal(FormatTools.defaultFloat(getXpQuotaRatio() * 100f) + "%").withStyle(ChatFormatting.DARK_GRAY));
         }
 
 
-        //TODO: translation
         if(Settings.Server.SP_LIMIT.get() > 0){
+            var spTrad = Component.translatable("gui.tyzs_skills.SP").getString().toUpperCase();
             spLine = Component.empty()
-                    .append(Component.literal("SP- ").withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(spTrad + "- ").withStyle(ChatFormatting.GRAY))
                     .append(Component.literal(FormatTools.defaultFloat(getSpQuotaRatio() * 100f) + "%").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
@@ -100,7 +99,6 @@ public class QuotasTooltip extends UITooltip {
         if (sec == lastRemainingSec) return;
         lastRemainingSec = sec;
 
-        //TODO: translation
         timerLine = Component.literal(FormatTools.timer(sec)).withStyle(ChatFormatting.DARK_GRAY);
     }
 

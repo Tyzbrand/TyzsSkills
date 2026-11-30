@@ -110,8 +110,7 @@ public class SpellCard extends UIContainer {
                 .withVisibility(this::isPurchased)
                 .withTooltip(() -> assignTooltip));
 
-        //TODO: translation
-        var upgradeTooltip = new UITooltip(Component.literal("Upgrade"));
+        var upgradeTooltip = new UITooltip(Component.translatable("gui.tyzs_skills.upgrade"));
         this.addChild(new UIImageButton(44, 17, () -> UPGRADE_BTN, this::handleInfo)
                 .withVisibility(this::isPurchased)
                 .withTooltip(() -> upgradeTooltip));

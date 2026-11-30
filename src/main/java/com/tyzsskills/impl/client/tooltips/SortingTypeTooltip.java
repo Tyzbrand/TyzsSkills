@@ -9,16 +9,6 @@ import net.minecraft.network.chat.MutableComponent;
 import java.util.function.Supplier;
 
 public class SortingTypeTooltip extends UITooltip {
-
-    //TODO: translation
-    private static final MutableComponent byName = Component.literal("By Name");
-    //TODO: translation
-    private static final MutableComponent byPrice = Component.literal("By Price");
-    //TODO: translation
-    private static final MutableComponent byLevel = Component.literal("By Level");
-    //TODO: translation
-    private static final MutableComponent byDefault = Component.literal("By Default");
-
     public SortingTypeTooltip(Supplier<Enums.SortingType> type) {
         addChild(new UIText(0, 0, () -> getSortingLine(type.get()))
                 .withScale(.75f, Enums.ScalePivot.CENTER));
@@ -26,10 +16,10 @@ public class SortingTypeTooltip extends UITooltip {
 
     private MutableComponent getSortingLine(Enums.SortingType type){
         return switch(type){
-            case DEFAULT -> byDefault;
-            case NAME -> byName;
-            case PRICE -> byPrice;
-            case LEVEL -> byLevel;
+            case DEFAULT -> Component.translatable("gui.tyzs_skills.sort.by_default");
+            case NAME -> Component.translatable("gui.tyzs_skills.sort.by_name");
+            case PRICE -> Component.translatable("gui.tyzs_skills.sort.by_price");
+            case LEVEL -> Component.translatable("gui.tyzs_skills.sort.by_level");
         };
     }
 }

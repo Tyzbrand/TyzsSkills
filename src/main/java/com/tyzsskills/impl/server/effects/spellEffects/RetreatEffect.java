@@ -20,7 +20,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-//TODO: translations
 public class RetreatEffect extends SpellBehavior {
     private final Map<UUID, PendingRetreat> pendingRetreats = new HashMap<>();
     public RetreatEffect(){NeoForge.EVENT_BUS.register(this);}
@@ -36,7 +35,7 @@ public class RetreatEffect extends SpellBehavior {
 
         var spawnPoint = geValidSpawnPoint(player);
         if(spawnPoint == null) {
-            player.displayClientMessage(Component.literal("Invalid Spawn Point").withStyle(ChatFormatting.RED), true);
+            player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_fail_spawn").withStyle(ChatFormatting.RED), true);
             return false;
         }
 
@@ -62,7 +61,7 @@ public class RetreatEffect extends SpellBehavior {
             if (player.position().distanceToSqr(retreatData.startPos()) > .01D) {
                 pendingRetreats.remove(player.getUUID());
                 SpellManager.removeCooldown(player, retreatData.spell());
-                player.displayClientMessage(Component.literal("Teleportation canceled").withStyle(ChatFormatting.RED), true);
+                player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_cancel").withStyle(ChatFormatting.RED), true);
                 return;
             }
 
@@ -73,12 +72,12 @@ public class RetreatEffect extends SpellBehavior {
                 var spawnPoint = geValidSpawnPoint(player);
                 if(spawnPoint == null){
                     SpellManager.removeCooldown(player, retreatData.spell());
-                    player.displayClientMessage(Component.literal("Invalid Spawn Point").withStyle(ChatFormatting.RED), true);
+                    player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_fail_spawn").withStyle(ChatFormatting.RED), true);
                     return;
                 }
                 player.resetFallDistance();
                 player.teleportTo(spawnPoint.x, spawnPoint.y, spawnPoint.z);
-                player.displayClientMessage(Component.literal("Successfully teleported").withStyle(ChatFormatting.DARK_GREEN), true);
+                player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_success").withStyle(ChatFormatting.DARK_GREEN), true);
             }
             else{
                 var remainingTime =(float)Math.ceil((retreatData.targetTick - currentTick) / 20D);

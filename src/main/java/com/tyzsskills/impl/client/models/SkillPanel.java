@@ -131,20 +131,17 @@ public class SkillPanel extends UIContainer {
 
         int startX = 122;
 
-        //TODO: translation
-        var maxedTooltip = new ToggleTooltip("Show Maxed", SortingManager::showMaxed);
+        var maxedTooltip = new ToggleTooltip("gui.tyzs_skills.filter.maxed_toggle", SortingManager::showMaxed);
         this.addChild(new UIToggle(startX, -9, 17, 9, this::handleMaxedSwitch, SortingManager::showMaxed, () -> TOGGLE)
                 .withTooltip(() -> maxedTooltip)
                 .withScale(.85f, Enums.ScalePivot.TOP_LEFT));
 
-        //TODO: translation
-        var unaffordableTooltip = new ToggleTooltip("Show Unaffordable", SortingManager::showUnaffordable);
+        var unaffordableTooltip = new ToggleTooltip("gui.tyzs_skills.filter.unaffordable_toggle", SortingManager::showUnaffordable);
         this.addChild(new UIToggle(startX += 17, -9, 17, 9, this::handleUnaffordableSwitch, SortingManager::showUnaffordable, () -> TOGGLE)
                 .withTooltip(() -> unaffordableTooltip)
                 .withScale(.85f, Enums.ScalePivot.TOP_LEFT));
 
-        //TODO: translation
-        var lockedTooltip = new ToggleTooltip("Show Locked", SortingManager::showLocked);
+        var lockedTooltip = new ToggleTooltip("gui.tyzs_skills.filter.locked_toggle", SortingManager::showLocked);
         this.addChild(new UIToggle(startX + 17, -9, 17, 9, this::handleLockedSwitch, SortingManager::showLocked, () -> TOGGLE)
                 .withTooltip(() -> lockedTooltip)
                 .withScale(.85f, Enums.ScalePivot.TOP_LEFT));
@@ -184,8 +181,8 @@ public class SkillPanel extends UIContainer {
         var skillOrder = SortingManager.getCurrentSkillOrder();
 
         if(skillOrder.isEmpty()){
-            //TODO: translation
-            var message = Component.literal("-No Skills There-");
+            var message = Component.literal("-").append(Component.translatable("message.tyzs_skills.no_skills")).append(Component.literal("-"));
+
             scrollView.addChild(new UIText(scrollView.getRawWidth() / 2, scrollView.getRawHeight() / 2, () -> message)
                     .withBackground(() -> Styles.DEFAULT_BACKGROUND)
                     .withAlignment(Enums.TextAlignment.CENTER));

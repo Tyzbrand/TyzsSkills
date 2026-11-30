@@ -21,8 +21,8 @@ public class SpellPresets {
                             "cooldown",
                             List.of(1, 2, 3),
                             12f, List.of(8f, 6f, 4f),
-                            "property.tyzs_skills.cooldown.displayName",
-                            "property.tyzs_skills.cooldown.description",
+                            "property.tyzs_skills.global.cooldown.displayName",
+                            "property.tyzs_skills.global.cooldown.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .addProperty(new SpellProperty(
                             "dash_speed",
@@ -42,8 +42,8 @@ public class SpellPresets {
                             "cooldown",
                             List.of(1, 2, 3),
                             18f, List.of(15f, 12f, 9f),
-                            "property.tyzs_skills.cooldown.displayName",
-                            "property.tyzs_skills.cooldown.description",
+                            "property.tyzs_skills.global.cooldown.displayName",
+                            "property.tyzs_skills.global.cooldown.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .build();
 
@@ -54,8 +54,8 @@ public class SpellPresets {
                             "cooldown",
                             List.of(1, 2),
                             60f, List.of(45f, 30f),
-                            "property.tyzs_skills.cooldown.displayName",
-                            "property.tyzs_skills.cooldown.description",
+                            "property.tyzs_skills.global.cooldown.displayName",
+                            "property.tyzs_skills.global.cooldown.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .addProperty(new SpellProperty(
                             "teleportation_delay",
@@ -73,8 +73,8 @@ public class SpellPresets {
                             "cooldown",
                             List.of(1, 2, 3),
                             60f, List.of(45f, 30f, 15f),
-                            "property.tyzs_skills.cooldown.displayName",
-                            "property.tyzs_skills.cooldown.description",
+                            "property.tyzs_skills.global.cooldown.displayName",
+                            "property.tyzs_skills.global.cooldown.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .addProperty(new SpellProperty(
                             "teleportation_delay",
@@ -92,8 +92,8 @@ public class SpellPresets {
                             "cooldown",
                             List.of(1, 2),
                             25f, List.of(17f, 10f),
-                            "property.tyzs_skills.cooldown.displayName",
-                            "property.tyzs_skills.cooldown.description",
+                            "property.tyzs_skills.global.cooldown.displayName",
+                            "property.tyzs_skills.global.cooldown.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .addProperty(new SpellProperty(
                             "effect_duration",

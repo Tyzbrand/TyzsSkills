@@ -10,8 +10,10 @@ public class SpellAssignTooltip extends UITooltip {
     public SpellAssignTooltip(ISpell spell) {
         var cache = ClientCache.get();
 
-        //TODO: translation
+        var unassign = Component.translatable("gui.tyzs_skills.unassign");
+        var assign = Component.translatable("gui.tyzs_skills.assign");
+
         this.addChild(new UIText(0, 0,
-                () -> cache.SPELLS.isSpellAssigned(spell.getId()) ? Component.literal("Unassign") : Component.literal("Assign")));
+                () -> cache.SPELLS.isSpellAssigned(spell.getId()) ? unassign : assign));
     }
 }

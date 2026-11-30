@@ -10,20 +10,16 @@ public class SearchBarTooltip extends UITooltip {
         var lineSpace = 11;
         var currentY = 0;
 
-        //TODO: translation
-        var line1 = Component.literal("Search by Name or ID").withStyle(ChatFormatting.BLUE);
+        var line1 = Component.translatable("gui.tyzs_skills.query.header").withStyle(ChatFormatting.BLUE);
         addChild(new UIText(0, currentY, () -> line1));
 
-        //TODO: translation
-        var line2 = Component.literal("Advanced Prefixes").withStyle(ChatFormatting.GRAY);
+        var line2 = Component.translatable("gui.tyzs_skills.query.prefixes").withStyle(ChatFormatting.GRAY);
         addChild(new UIText(0, currentY += lineSpace * 2, () -> line2));
 
-        //TODO: translation
-        var line3 = Component.literal("@ Search in description").withStyle(ChatFormatting.DARK_GRAY);
+        var line3 = Component.literal("@ ").append(Component.translatable("gui.tyzs_skills.query.description")).withStyle(ChatFormatting.DARK_GRAY);
         addChild(new UIText(0, currentY += lineSpace, () -> line3));
 
-        //TODO: translation
-        var line4 = Component.literal("# Search strictly by ID").withStyle(ChatFormatting.DARK_GRAY);
+        var line4 = Component.literal("# ").append(Component.translatable("gui.tyzs_skills.query.id")).withStyle(ChatFormatting.DARK_GRAY);
         addChild(new UIText(0, currentY + lineSpace, () -> line4));
     }
 }

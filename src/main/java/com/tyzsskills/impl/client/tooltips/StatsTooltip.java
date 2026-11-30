@@ -25,8 +25,7 @@ public class StatsTooltip extends UITooltip {
     public StatsTooltip() {
         cache = ClientCache.get();
 
-        //TODO: translation
-        var header = Component.literal("Statistics");
+        var header = Component.translatable("gui.tyzs_skills.stats");
         addChild(new UIText(0, 0, () -> header).withScale(1.3f, Enums.ScalePivot.TOP_LEFT));
 
         var startY = 9; var space = 9; var scale = .87f;

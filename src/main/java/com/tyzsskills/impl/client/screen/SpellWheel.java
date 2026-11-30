@@ -54,8 +54,7 @@ public class SpellWheel extends Screen {
     //endregion
 
     public SpellWheel(Enums.WheelMode mode, ISpell spell) {
-        //TODO: translation
-        super(Component.literal("Spell Wheel"));
+        super(Component.translatable("gui.tyzs_skills.spell_wheel"));
 
         this.parentScreen = Minecraft.getInstance().screen;
 

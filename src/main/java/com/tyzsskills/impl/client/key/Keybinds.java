@@ -32,43 +32,36 @@ public class Keybinds {
                 new KeyMapping("key.tyzs_skills.open_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_I, CATEGORY_KEY),
                 () -> Minecraft.getInstance().setScreen(new MainMenu()));
 
-        //TODO: translation
         OPEN_SPELL_WHEEL = KeyActions.registerInput(event,
-                new KeyMapping("Open Spell Wheel", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.open_wheel", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY_KEY),
                 () -> {
                     if (Settings.Server.USE_SPELLS.get())
                         Minecraft.getInstance().setScreen(new SpellWheel(Enums.WheelMode.CAST, null));
                 });
 
-        //TODO: translation
         OPEN_SETTINGS = KeyActions.registerInput(event,
-                new KeyMapping("Open Settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.open_settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
                 () -> {return;});
 
 
-        //TODO: translation
         QUICK_CAST_1 = KeyActions.registerInput(event,
-                new KeyMapping("Quick cast slot 1", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.quick_cast_1", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
                 () -> quickCast(1));
 
-        //TODO: translation
         QUICK_CAST_2 = KeyActions.registerInput(event,
-                new KeyMapping("Quick cast slot 2", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.quick_cast_2", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
                 () -> quickCast(2));
 
-        //TODO: translation
         QUICK_CAST_3 = KeyActions.registerInput(event,
-                new KeyMapping("Quick cast slot 3", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.quick_cast_3", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
                 () -> quickCast(3));
 
-        //TODO: translation
         QUICK_CAST_4 = KeyActions.registerInput(event,
-                new KeyMapping("Quick cast slot 4", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.quick_cast_4", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
                 () -> quickCast(4));
 
-        //TODO: translation
         QUICK_CAST_5 = KeyActions.registerInput(event,
-                new KeyMapping("Quick cast slot 5", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
+                new KeyMapping("key.tyzs_skills.quick_cast_5", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
                 () -> quickCast(5));
     }
 

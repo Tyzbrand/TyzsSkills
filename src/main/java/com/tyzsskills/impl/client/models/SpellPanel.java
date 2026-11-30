@@ -90,8 +90,7 @@ public class SpellPanel extends UIContainer {
        var spells = cache.SPELLS.getAllSpells().values();
 
        if(spells.isEmpty()){
-           //TODO: translation
-           var message = Component.literal("-No Spells There-");
+           var message = Component.literal("-").append(Component.translatable("message.tyzs_skills.no_spells")).append(Component.literal("-"));
            scrollView.addChild(new UIText(scrollView.getRawWidth() / 2, scrollView.getRawHeight() / 2, () -> message)
                    .withBackground(() -> Styles.DEFAULT_BACKGROUND)
                    .withAlignment(Enums.TextAlignment.CENTER));

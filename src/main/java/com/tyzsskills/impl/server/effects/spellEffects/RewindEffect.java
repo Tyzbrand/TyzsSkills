@@ -39,7 +39,7 @@ public class RewindEffect extends SpellBehavior {
 
         var rewindData = new PendingRewind(targetTick, player.position(), spell, player.getHealth(), player.level().dimension());
         if(!isPositionValid(player, rewindData)) {
-            player.displayClientMessage(Component.literal("Invalid Location").withStyle(ChatFormatting.RED), true);
+            player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_fail_location").withStyle(ChatFormatting.RED), true);
             return false;
         }
 
@@ -65,14 +65,14 @@ public class RewindEffect extends SpellBehavior {
 
                 if(!isPositionValid(player, rewindData)){
                     SpellManager.removeCooldown(player, rewindData.spell());
-                    player.displayClientMessage(Component.literal("Invalid Location").withStyle(ChatFormatting.RED), true);
+                    player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_fail_location").withStyle(ChatFormatting.RED), true);
                     return;
                 }
 
                 player.resetFallDistance();
                 player.teleportTo(rewindData.startPos.x, rewindData.startPos.y, rewindData.startPos.z);
                 player.setHealth(Math.min(rewindData.startHealth(), player.getMaxHealth()));
-                player.displayClientMessage(Component.literal("Successfully teleported").withStyle(ChatFormatting.DARK_GREEN), true);
+                player.displayClientMessage(Component.translatable("message.tyzs_skills.tp_success").withStyle(ChatFormatting.DARK_GREEN), true);
             }
             else{
                 var remainingTime =(float)Math.ceil((rewindData.targetTick - currentTick) / 20D);

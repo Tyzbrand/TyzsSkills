@@ -35,11 +35,6 @@ public class SkillTooltip extends UITooltip {
     private MutableComponent currentRequirements;
     private MutableComponent fullBodyText;
 
-    //TODO: translation
-    private static final MutableComponent active = Component.literal("active");
-    //TODO: translation
-    private static final MutableComponent inactive = Component.literal("inactive");
-
     //region STYLES
     private static final UIStyles.BackgroundStyle ACTIVE_BG =
             new UIStyles.BackgroundStyle(0xFF367536, Enums.BackgroundType.CUT)
@@ -48,6 +43,10 @@ public class SkillTooltip extends UITooltip {
     private static final UIStyles.BackgroundStyle INACTIVE_BG =
             new UIStyles.BackgroundStyle(0xFF753636, Enums.BackgroundType.CUT)
                     .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF753636), Enums.BorderType.OUTER));
+
+    private static final UIStyles.BackgroundStyle PERMANENT_BG =
+            new UIStyles.BackgroundStyle(0xFF757575, Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF757575), Enums.BorderType.OUTER));
 
     private static final UIStyles.ImageStyle SLOT =
             new UIStyles.ImageStyle(30, 30, 97, 347, Styles.MAIN_TEXTURE);
@@ -146,12 +145,16 @@ public class SkillTooltip extends UITooltip {
 
     private void updateTags(){
         tagContainer.clear();
+
+        var active = Component.literal(Component.translatable("gui.tyzs_skills.active").getString().toLowerCase());
+        var inactive = Component.literal(Component.translatable("gui.tyzs_skills.inactive").getString().toLowerCase());
+        var permanent = Component.literal(Component.translatable("gui.tyzs_skills.permanent").getString().toLowerCase());
+
         var tags = skill.getTags();
         var scale = .57f;
 
-
-        var stateText = new UIText(0, 0, () -> cache.SKILLS.isSkillDeactivated(skill.getId()) ? inactive : active)
-                .withBackground(() -> cache.SKILLS.isSkillDeactivated(skill.getId()) ? INACTIVE_BG : ACTIVE_BG)
+        var stateText = new UIText(0, 0, () -> skill.isPermanent() ? permanent : cache.SKILLS.isSkillDeactivated(skill.getId()) ? inactive : active)
+                .withBackground(() -> skill.isPermanent() ? PERMANENT_BG : cache.SKILLS.isSkillDeactivated(skill.getId()) ? INACTIVE_BG : ACTIVE_BG)
                 .withScale(scale, Enums.ScalePivot.TOP_LEFT);
 
         tagContainer.addChild(stateText);

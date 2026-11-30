@@ -98,16 +98,14 @@ public class MainMenu extends Screen {
                 .withTooltip(() -> quotaTooltip));
 
         //Type Selector
-        //TODO: translation
-        var skillTooltip = new UITooltip(Component.literal("Skills"));
+        var skillTooltip = new UITooltip(Component.translatable("gui.tyzs_skills.skills"));
         mainPanel.addChild(new UIImageButton(63, 6,
                 () -> SortingManager.getCurrentMenuType() == Enums.MenuFocus.SKILL ? TYPE_SELECTED : TYPE_UNSELECTED,
                 () -> handleTypeChange(Enums.MenuFocus.SKILL))
                 .withTooltip(() -> skillTooltip));
 
-        //TODO: translation
         if(Settings.Server.USE_SPELLS.get()){
-            var spellTooltip = new UITooltip(Component.literal("Spells"));
+            var spellTooltip = new UITooltip(Component.translatable("gui.tyzs_skills.spells"));
             mainPanel.addChild(new UIImageButton(63, 27,
                     () -> SortingManager.getCurrentMenuType() == Enums.MenuFocus.SPELL ? TYPE_SELECTED : TYPE_UNSELECTED,
                     () -> handleTypeChange(Enums.MenuFocus.SPELL))

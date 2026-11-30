@@ -33,13 +33,6 @@ public class SpellTooltip extends UITooltip {
     private MutableComponent properties;
     private MutableComponent fullBodyText;
 
-    //TODO: translation
-    private static final MutableComponent ASSIGNED = Component.literal("assigned");
-    //TODO: translation
-    private static final MutableComponent UNASSIGNED = Component.literal("unassigned");
-    //TODO: translation
-    private static final MutableComponent LOCKED = Component.literal("locked");
-
     //region STYLES
     private static final UIStyles.BackgroundStyle ASSIGNED_BG =
             new UIStyles.BackgroundStyle(0xFF367536, Enums.BackgroundType.CUT)
@@ -115,13 +108,12 @@ public class SpellTooltip extends UITooltip {
 
     //IMPL
     private void updateProperties(){
-        //TODO: translation
         if(!lastShiftState){
-            properties = Component.literal("Hold [shift] for properties").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
+            properties = Component.translatable("gui.tyzs_skills.hold_properties").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
             return;
         }
 
-        var tempComponent = Component.empty().append(Component.literal("◆Properties:").withStyle(ChatFormatting.BLUE));
+        var tempComponent = Component.literal("◆").append(Component.translatable("gui.tyzs_skills.properties")).append(Component.literal(":")).withStyle(ChatFormatting.BLUE);
 
         for(var property : spell.getProperties()){
             var propertyLabel = Component.empty()
@@ -144,15 +136,22 @@ public class SpellTooltip extends UITooltip {
 
     private void updateTags(){
         tagContainer.clear();
+
+        var ASSIGNED = Component.translatable("gui.tyzs_skills.assigned").getString().toLowerCase();
+        var UNASSIGNED = Component.translatable("gui.tyzs_skills.unassigned").getString().toLowerCase();
+        var LOCKED = Component.translatable("gui.tyzs_skills.locked").getString().toLowerCase();
+
         var scale = .57f;
 
         var isPurchased = cache.SPELLS.isSpellPurchased(spell.getId());
         var isAssigned = cache.SPELLS.isSpellAssigned(spell.getId());
 
         var text = isPurchased ? isAssigned ? ASSIGNED : UNASSIGNED : LOCKED;
+        var finalText = Component.literal(text);
+
         var bgStyle = isPurchased ? isAssigned ? ASSIGNED_BG : UNASSIGNED_BG : LOCKED_BG;
 
-        var stateText = new UIText(0, 0, () -> text)
+        var stateText = new UIText(0, 0, () -> finalText)
                 .withBackground(() -> bgStyle)
                 .withScale(scale, Enums.ScalePivot.TOP_LEFT);
 
