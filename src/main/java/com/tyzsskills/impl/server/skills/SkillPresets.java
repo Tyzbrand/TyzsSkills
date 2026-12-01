@@ -97,6 +97,17 @@ public class SkillPresets {
                         "skill.tyzs_skills.unit.percentage"))
                 .build());
 
+        finalList.add(SkillPrefab.generic("overload", category, List.of(5, 8))
+                .addModifier(new Modifier("tyzs_skills:extra_spell_slots", AttributeModifier.Operation.ADD_VALUE, List.of(1f, 2f), "skill.tyzs_skills.unit.spell_slot"))
+                .build());
+
+        finalList.add(SkillPrefab.generic("climb_speed", category, List.of(2, 2, 3, 3, 4, 4, 5))
+                .addModifier(new Modifier("tyzs_skills:climb_speed",
+                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
+                        List.of(25f, 50f, 75f, 100f, 125f, 150f, 175f),
+                        "skill.tyzs_skills.unit.percentage"))
+                .build());
+
         return finalList;
     }
 
@@ -259,10 +270,6 @@ public class SkillPresets {
                 .addCustomValue("repulse_radius", new ValueSet(List.of(7f, 7f), "skill.tyzs_skills.unit.block_radius"))
                 .withBehavior(new DivineSalvationEffect())
                 .withConfig(new SkillConfiguration().withTags(List.of(TagRegistry.CONSUMABLE)))
-                .build());
-
-        finalList.add(SkillPrefab.generic("overload", category, List.of(5, 8))
-                .addModifier(new Modifier("tyzs_skills:extra_spell_slots", AttributeModifier.Operation.ADD_VALUE, List.of(1f, 2f), "skill.tyzs_skills.unit.spell_slot"))
                 .build());
 
         finalList.add(SkillPrefab.immutable("deep_rest", category, List.of(4, 6, 8, 12, 16))

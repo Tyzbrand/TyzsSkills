@@ -76,6 +76,10 @@ public class Tyzsskills {
         if (!event.has(EntityType.PLAYER, AttributeRegistry.EXTRA_SPELL_SLOTS)) {
             event.add(EntityType.PLAYER, AttributeRegistry.EXTRA_SPELL_SLOTS);
         }
+
+        if (!event.has(EntityType.PLAYER, AttributeRegistry.CLIMB_SPEED)) {
+            event.add(EntityType.PLAYER, AttributeRegistry.CLIMB_SPEED);
+        }
     }
 
     @SubscribeEvent

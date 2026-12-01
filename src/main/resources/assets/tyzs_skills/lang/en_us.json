@@ -134,7 +134,7 @@
   "skill.tyzs_skills.bloodlust.description": "Killing a hostile mob regenerates {health_percentage}% of its max health.",
 
   "skill.tyzs_skills.resistance.displayName": "Resistance",
-  "skill.tyzs_skills.resistance.description": "Reduces all incoming damage by {damage_resistance}%.",
+  "skill.tyzs_skills.resistance.description": "Reduces incoming combat damage by {damage_resistance}%.",
 
   "skill.tyzs_skills.backstab.displayName": "Backstab",
   "skill.tyzs_skills.backstab.description": "Increases damage dealt from behind by {damage_buff}%.",
@@ -198,6 +198,9 @@
 
   "skill.tyzs_skills.deep_rest.displayName": "Deep Rest",
   "skill.tyzs_skills.deep_rest.description": "Waking up after a night's sleep restores {food_recovery}% of your hunger bar.",
+
+  "skill.tyzs_skills.climb_speed.displayName": "Climb Speed",
+  "skill.tyzs_skills.climb_speed.description": "Increases climb speed by {value}%.",
 
   "spell.tyzs_skills.dash.displayName": "Dash",
   "spell.tyzs_skills.dash.description": "Launches you forward in the direction you are looking.",
