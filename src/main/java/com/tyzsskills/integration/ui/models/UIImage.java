@@ -1,5 +1,6 @@
 package com.tyzsskills.integration.ui.models;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.integration.ui.abstracts.UIElement;
 import com.tyzsskills.integration.ui.interfaces.IShadowRenderable;
 import com.tyzsskills.integration.ui.records.UIStyles.ImageStyle;
@@ -42,6 +43,9 @@ public class UIImage extends UIElement implements IShadowRenderable<UIImage> {
     public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
         var src = getShadowSource();
         if (src == null) return;
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
         gui.blit(src.texture(), getRawX(), getRawY(), src.u(), src.v(), src.w(), src.h(), src.texW(), src.texH());
     }
 

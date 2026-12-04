@@ -39,8 +39,8 @@ public final class Settings {
     }
 
     //LIFE CYCLE
-    private static void resetSettings(boolean isClient){registry(isClient).values().forEach(Setting::reset);}
     private static void saveSettings(boolean isClient){Parser.writeSettings(isClient);}
+    private static void resetSettings(boolean isClient){registry(isClient).values().forEach(Setting::reset);}
     private static void readSettings(boolean isClient){
         resetSettings(isClient);
         Parser.parseSettings(isClient);

@@ -1,5 +1,6 @@
 package com.tyzsskills.integration.ui.renderers;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.Settings;
 import com.tyzsskills.impl.client.overlay.MetadataOverlay;
 import com.tyzsskills.impl.client.overlay.SkillOverlay;
@@ -32,6 +33,11 @@ public class UIOverlayRenderer implements LayeredDraw.Layer {
         var screenWidth = instance.getWindow().getGuiScaledWidth();
         var screenHeight = instance.getWindow().getGuiScaledHeight();
 
+        RenderSystem.disableDepthTest();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        gui.setColor(1f, 1f, 1f, 1f);
+
         for(var overlay : ACTIVE_OVERLAYS.values()){
             if(!overlay.isVisible()) continue;
 
@@ -59,6 +65,10 @@ public class UIOverlayRenderer implements LayeredDraw.Layer {
             overlay.updatePosition(targetX - shiftX - ox, targetY - shiftY - oy);
             overlay.draw(gui, -1, -1, partialTick);
         }
+
+        gui.setColor(1f, 1f, 1f, 1f);
+        RenderSystem.disableBlend();
+        RenderSystem.enableDepthTest();
     }
 
     public static void reloadOverlays(){

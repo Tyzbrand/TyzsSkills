@@ -2,12 +2,14 @@ package com.tyzsskills.impl.server.payloads;
 
 import com.tyzsskills.Settings;
 import com.tyzsskills.Tyzsskills;
+import com.tyzsskills.api.events.client.ModClientReloadEvent;
 import com.tyzsskills.impl.server.core.ErrorManager;
 import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record ClientReloadPayload() implements CustomPacketPayload {
@@ -27,10 +29,11 @@ public record ClientReloadPayload() implements CustomPacketPayload {
             ErrorManager.clear(true);
 
             Settings.Client.readSettings();
-
             UIOverlayRenderer.reloadOverlays();
 
             ErrorManager.printErrors(ctx.player(), true);
+
+            NeoForge.EVENT_BUS.post(new ModClientReloadEvent());
         });
     }
 }

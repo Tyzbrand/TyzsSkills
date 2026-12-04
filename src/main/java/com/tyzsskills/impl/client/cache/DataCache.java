@@ -85,11 +85,12 @@ public class DataCache {
     }
 
     private LevelData levelData;
-    public float getXpGoal() {
-        return levelData != null ? levelData.goal() : 999999;
-    }
+    public float getXpGoal() {return getLevelData().goal();}
     public int getSpReward() {
-        return levelData != null ? levelData.reward() : 0;
+        return getLevelData().reward();
+    }
+    public @NotNull LevelData getLevelData(){
+        return levelData == null ? new LevelData(Float.MAX_VALUE, 0) : levelData;
     }
 
     //LIMITS

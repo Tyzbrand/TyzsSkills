@@ -46,7 +46,8 @@ public class SkillOverlay extends UIStackOverlay {
 
         var icon = new UITexture(skill.getIcon(), 16, 16);
         overlay.addChild(new UIBackground(0, 0, 24, 24, () -> backgroundStyle));
-        overlay.addChild(new UIImage(4, 4, 16, 16, () -> icon));
+        overlay.addChild(new UIImage(4, 4, 16, 16, () -> icon)
+                .withZOffset(1f));
 
         this.addOverlay(overlay);
     }
