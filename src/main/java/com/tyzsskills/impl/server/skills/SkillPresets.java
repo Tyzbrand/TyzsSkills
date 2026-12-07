@@ -101,7 +101,7 @@ public class SkillPresets {
                 .addModifier(new Modifier("tyzs_skills:extra_spell_slots", AttributeModifier.Operation.ADD_VALUE, List.of(1f, 2f), "skill.tyzs_skills.unit.spell_slot"))
                 .build());
 
-        finalList.add(SkillPrefab.generic("climb_speed", category, List.of(3, 3, 4, 5, 6, 8, 9))
+        finalList.add(SkillPrefab.generic("mountaineer", category, List.of(3, 3, 4, 5, 6, 8, 9))
                 .addModifier(new Modifier("tyzs_skills:climb_speed",
                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
                         List.of(25f, 50f, 75f, 100f, 125f, 150f, 175f),
@@ -211,9 +211,9 @@ public class SkillPresets {
         finalList.add(SkillPrefab.immutable("magnet", category, List.of(9, 13, 20, 29))
                 .addCustomValue("block_radius", new ValueSet(List.of(3f, 5f, 7f, 10f), "skill.tyzs_skills.unit.block_radius"))
                 .withBehavior(new MagnetEffect())
-                .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {
-                    tag.put("item_blacklist", new ListTag());
-                })))
+                .withConfig(new SkillConfiguration()
+                        .withTags(List.of(TagRegistry.SNEAK_PREVENTION))
+                        .withParameters(makeTag(tag -> {tag.put("item_blacklist", new ListTag());})))
                 .build());
 
         finalList.add(SkillPrefab.immutable("spare_parts", category, List.of(7, 9, 13, 18, 23))
@@ -257,11 +257,13 @@ public class SkillPresets {
                 .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("entity_blacklist", new ListTag());})))
                 .build());
 
-        finalList.add(SkillPrefab.immutable("impulse", category, List.of(8, 12, 18, 25))
+        finalList.add(SkillPrefab.immutable("recoil", category, List.of(8, 12, 18, 25))
                 .addCustomValue("repulse_speed", new ValueSet(List.of(1.25f, 1.75f, 2.25f, 2.75f), "skill.tyzs_skills.unit.power"))
                 .addCustomValue("durability_penalty", new ValueSet(List.of(-2f, -5f, -8f, -11f), "skill.tyzs_skills.unit.durability"))
                 .withBehavior(new ImpulseEffect())
-                .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("item_blacklist", new ListTag());})))
+                .withConfig(new SkillConfiguration()
+                        .withTags(List.of(TagRegistry.SNEAK_PREVENTION))
+                        .withParameters(makeTag(tag -> {tag.put("item_blacklist", new ListTag());})))
                 .build());
 
         finalList.add(SkillPrefab.immutable("divine_salvation", category, List.of(9, 9))

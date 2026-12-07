@@ -9,7 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class ForesightEffect extends SpellBehavior {
+public class SixthSenseEffect extends SpellBehavior {
 
     @Override
     public boolean onSpellCast(@NotNull ServerPlayer player, @NotNull ISpell spell) {

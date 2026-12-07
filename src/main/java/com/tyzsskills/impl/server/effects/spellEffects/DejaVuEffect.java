@@ -22,9 +22,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class RewindEffect extends SpellBehavior {
+public class DejaVuEffect extends SpellBehavior {
     private final Map<UUID, PendingRewind> pendingRewinds = new HashMap<>();
-    public RewindEffect(){NeoForge.EVENT_BUS.register(this);}
+    public DejaVuEffect(){NeoForge.EVENT_BUS.register(this);}
     private record PendingRewind(long targetTick, Vec3 startPos, ISpell spell, float startHealth, ResourceKey<Level> currentDimension){}
 
     @Override

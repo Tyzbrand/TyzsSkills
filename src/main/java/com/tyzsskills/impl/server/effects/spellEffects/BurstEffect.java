@@ -6,13 +6,13 @@ import com.tyzsskills.api.model.SpellBehavior;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 
-public class DashEffect extends SpellBehavior {
+public class BurstEffect extends SpellBehavior {
 
     @Override
     public boolean onSpellCast(@NotNull ServerPlayer player, @NotNull ISpell spell) {
-        var speedProp = spell.getProperty("dash_speed");
+        var speedProp = spell.getProperty("burst_speed");
         if(speedProp == null) {
-            registerMissingProperty(player, spell, "dash_speed");
+            registerMissingProperty(player, spell, "burst_speed");
             return false;
         }
 

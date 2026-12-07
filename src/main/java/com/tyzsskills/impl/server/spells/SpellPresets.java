@@ -14,9 +14,8 @@ public class SpellPresets {
 
 
     private static final SpellPrefab DASH =
-            SpellPrefab.builder("dash", 35)
-                    .withIcon("minecraft:textures/item/elytra.png")
-                    .withBehavior(new DashEffect())
+            SpellPrefab.builder("burst", 35)
+                    .withBehavior(new BurstEffect())
                     .addProperty(new SpellProperty(
                             "cooldown",
                             List.of(3, 5, 8, 11),
@@ -25,11 +24,11 @@ public class SpellPresets {
                             "property.tyzs_skills.global.cooldown.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .addProperty(new SpellProperty(
-                            "dash_speed",
+                            "burst_speed",
                             List.of(3, 5, 9),
                             1, List.of(1.25f, 1.75f, 2.25f),
-                            "property.tyzs_skills.dash_speed.displayName",
-                            "property.tyzs_skills.dash_speed.description",
+                            "property.tyzs_skills.burst.speed.displayName",
+                            "property.tyzs_skills.burst.speed.description",
                             "skill.tyzs_skills.unit.power"))
                     .build();
 
@@ -60,14 +59,14 @@ public class SpellPresets {
                             "teleportation_delay",
                             List.of(3, 8),
                             12f, List.of(8f, 4f),
-                            "property.tyzs_skills.teleportation_delay.displayName",
-                            "property.tyzs_skills.teleportation_delay.description",
+                            "property.tyzs_skills.global.teleportation_delay.displayName",
+                            "property.tyzs_skills.global.teleportation_delay.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .build();
 
     private static final SpellPrefab REWIND =
-            SpellPrefab.builder("rewind", 35)
-                    .withBehavior(new RewindEffect())
+            SpellPrefab.builder("deja_vu", 35)
+                    .withBehavior(new DejaVuEffect())
                     .addProperty(new SpellProperty(
                             "cooldown",
                             List.of(2, 4, 7),
@@ -79,14 +78,14 @@ public class SpellPresets {
                             "teleportation_delay",
                             List.of(4, 11),
                             5f, List.of(10f, 15f),
-                            "property.tyzs_skills.teleportation_delay.displayName",
-                            "property.tyzs_skills.teleportation_delay.description",
+                            "property.tyzs_skills.global.teleportation_delay.displayName",
+                            "property.tyzs_skills.global.teleportation_delay.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .build();
 
     private static final SpellPrefab FORESIGHT =
-            SpellPrefab.builder("foresight", 26)
-                    .withBehavior(new ForesightEffect())
+            SpellPrefab.builder("sixth_sense", 26)
+                    .withBehavior(new SixthSenseEffect())
                     .addProperty(new SpellProperty(
                             "cooldown",
                             List.of(4, 13),
@@ -98,15 +97,15 @@ public class SpellPresets {
                             "effect_duration",
                             List.of(2, 4, 7),
                             3f, List.of(5f, 7f, 10f),
-                            "property.tyzs_skills.foresight_glow_duration.displayName",
-                            "property.tyzs_skills.foresight_glow_duration.description",
+                            "property.tyzs_skills.sixth_sense.glow_duration.displayName",
+                            "property.tyzs_skills.sixth_sense.glow_duration.description",
                             "skill.tyzs_skills.unit.seconds"))
                     .addProperty(new SpellProperty(
                             "block_radius",
                             List.of(4, 5, 6, 8, 10),
                             5f, List.of(8f, 11f, 14f, 17f, 20f),
-                            "property.tyzs_skills.foresight_radius.displayName",
-                            "property.tyzs_skills.foresight_radius.description",
+                            "property.tyzs_skills.sixth_sense.radius.displayName",
+                            "property.tyzs_skills.sixth_sense.radius.description",
                             "skill.tyzs_skills.unit.block_radius"))
                     .build();
 }

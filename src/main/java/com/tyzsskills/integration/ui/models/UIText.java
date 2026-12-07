@@ -21,6 +21,8 @@ public class UIText extends UIElement {
     private final Font FONT = Minecraft.getInstance().font;
     private final Supplier<MutableComponent> textExtractor;
 
+    private final int LINE_SPACE = FONT.lineHeight + 1;
+
     private Supplier<UIStyles.BackgroundStyle> backgroundStyle = () -> UIStyles.BackgroundStyle.NONE;
 
     private boolean shadow;
@@ -81,7 +83,7 @@ public class UIText extends UIElement {
                 };
 
                 gui.drawString(FONT, line, lineX, currentY, 0xFFFFFFFF, shadow);
-                currentY += FONT.lineHeight;
+                currentY += LINE_SPACE;
             }
         }
         else gui.drawString(FONT, finalText, drawX, drawY, 0xFFFFFFFF, shadow);
@@ -175,7 +177,7 @@ public class UIText extends UIElement {
         var emptyBottomPixels = shadow ? 1 : 2;
         if(wrapWidth > 0) {
             var lines = getWrappedLines(finalText);
-            return Math.max(FONT.lineHeight, lines.size() * FONT.lineHeight) - emptyBottomPixels;
+            return Math.max(LINE_SPACE, lines.size() * LINE_SPACE) - emptyBottomPixels;
         }
         return FONT.lineHeight - emptyBottomPixels;
     }

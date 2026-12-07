@@ -6,10 +6,10 @@
   "gui.tyzs_skills.xp": "XP",
   "gui.tyzs_skills.cost": "Cost",
   "gui.tyzs_skills.gain": "Gain",
-  "gui.tyzs_skills.level_max": "Max level",
+  "gui.tyzs_skills.level_max": "Max Level",
   "gui.tyzs_skills.locked": "Locked",
-  "gui.tyzs_skills.requirements": "Hold [shift] for requirements",
-  "gui.tyzs_skills.hold_properties": "Hold [shift] for properties",
+  "gui.tyzs_skills.requirements": "Hold [Shift] to see requirements",
+  "gui.tyzs_skills.hold_properties": "Hold [Shift] to see properties",
   "gui.tyzs_skills.level_lock": "Required Level",
   "gui.tyzs_skills.incompatibilities": "Incompatibilities",
   "gui.tyzs_skills.prerequisite": "Prerequisites",
@@ -17,8 +17,8 @@
   "gui.tyzs_skills.skills": "Skills",
   "gui.tyzs_skills.spells": "Spells",
   "gui.tyzs_skills.upgrade": "Upgrade",
-  "gui.tyzs_skills.on": "True",
-  "gui.tyzs_skills.off": "False",
+  "gui.tyzs_skills.on": "Yes",
+  "gui.tyzs_skills.off": "No",
   "gui.tyzs_skills.stats": "Statistics",
   "gui.tyzs_skills.quotas": "Quotas",
   "gui.tyzs_skills.assigned": "Assigned",
@@ -35,12 +35,12 @@
   "gui.tyzs_skills.Tab.misc": "Misc",
   "gui.tyzs_skills.Tab.bookmarks": "Bookmarks",
 
-  "gui.tyzs_skills.stats.session_xp": "Session xp",
-  "gui.tyzs_skills.stats.all_time_xp": "All time xp",
-  "gui.tyzs_skills.stats.sp_earned": "SP earned",
-  "gui.tyzs_skills.stats.sp_spent": "SP spent",
-  "gui.tyzs_skills.stats.skill_unlocked": "Skill unlocked",
-  "gui.tyzs_skills.stats.spell_unlocked": "Spell unlocked",
+  "gui.tyzs_skills.stats.session_xp": "Session XP",
+  "gui.tyzs_skills.stats.all_time_xp": "Total XP Earned",
+  "gui.tyzs_skills.stats.sp_earned": "SP Earned",
+  "gui.tyzs_skills.stats.sp_spent": "SP Spent",
+  "gui.tyzs_skills.stats.skill_unlocked": "Skills Unlocked",
+  "gui.tyzs_skills.stats.spell_unlocked": "Spells Unlocked",
 
   "gui.tyzs_skills.filter.maxed_toggle" : "Show Maxed",
   "gui.tyzs_skills.filter.locked_toggle" : "Show Locked",
@@ -48,11 +48,11 @@
 
   "gui.tyzs_skills.query.header" : "Search by Name or ID",
   "gui.tyzs_skills.query.prefixes" : "Advanced Prefixes",
-  "gui.tyzs_skills.query.description" : "Search in description",
-  "gui.tyzs_skills.query.id" : "Search strictly by ID",
+  "gui.tyzs_skills.query.description" : "Search in Description",
+  "gui.tyzs_skills.query.id" : "Search Strictly by ID",
 
   "gui.tyzs_skills.sort.by_name" : "By Name",
-  "gui.tyzs_skills.sort.by_price" : "By Price",
+  "gui.tyzs_skills.sort.by_price" : "By Cost",
   "gui.tyzs_skills.sort.by_level" : "By Level",
   "gui.tyzs_skills.sort.by_default" : "By Default",
   "gui.tyzs_skills.sort.ascending" : "Ascending",
@@ -60,50 +60,54 @@
 
   "overlay.tyzs_skills.level": "Level",
 
+  "stag.tyzs_skills.consumable": "consumable",
+  "stag.tyzs_skills.attribute" : "attribute",
+  "stag.tyzs_skills.sneak_prevention" : "sneak to bypass",
+
   "button.tyzs_skills.inventory_btn": "Open Skill Menu",
 
-  "key.categories.tyzs_skills": "Tyz's skills",
-  "key.tyzs_skills.open_menu": "Open skills Menu",
+  "key.categories.tyzs_skills": "Tyz's Skills",
+  "key.tyzs_skills.open_menu": "Open Skill Menu",
   "key.tyzs_skills.open_wheel": "Open Spell Wheel",
   "key.tyzs_skills.open_settings": "Open Settings",
-  "key.tyzs_skills.quick_cast_1": "Quick cast slot 1",
-  "key.tyzs_skills.quick_cast_2": "Quick cast slot 2",
-  "key.tyzs_skills.quick_cast_3": "Quick cast slot 3",
-  "key.tyzs_skills.quick_cast_4": "Quick cast slot 4",
-  "key.tyzs_skills.quick_cast_5": "Quick cast slot 5",
+  "key.tyzs_skills.quick_cast_1": "Quick Cast Slot 1",
+  "key.tyzs_skills.quick_cast_2": "Quick Cast Slot 2",
+  "key.tyzs_skills.quick_cast_3": "Quick Cast Slot 3",
+  "key.tyzs_skills.quick_cast_4": "Quick Cast Slot 4",
+  "key.tyzs_skills.quick_cast_5": "Quick Cast Slot 5",
 
   "effect.tyzs_skills.reprieve": "Reprieve",
 
-  "message.tyzs_skills.tp_success" : "Successfully Teleported",
+  "message.tyzs_skills.tp_success" : "Teleported Successfully",
   "message.tyzs_skills.tp_cancel" : "Teleportation Canceled",
   "message.tyzs_skills.tp_fail_spawn" : "Invalid Spawn Point",
   "message.tyzs_skills.tp_fail_location" : "Invalid Location",
-  "message.tyzs_skills.no_skills" : "No Skills There",
-  "message.tyzs_skills.no_spells" : "No Spells There",
+  "message.tyzs_skills.no_skills" : "No Skills Found",
+  "message.tyzs_skills.no_spells" : "No Spells Found",
 
   "skill.tyzs_skills.unit.percentage": "%",
   "skill.tyzs_skills.unit.percentage_damage": "% damage",
-  "skill.tyzs_skills.unit.blocks": "block(s)",
+  "skill.tyzs_skills.unit.blocks": "blocks",
   "skill.tyzs_skills.unit.block_radius": "block radius",
   "skill.tyzs_skills.unit.half_hearts": "half hearts",
   "skill.tyzs_skills.unit.damage": "damage",
   "skill.tyzs_skills.unit.seconds": "sec",
-  "skill.tyzs_skills.unit.item": "item(s)",
-  "skill.tyzs_skills.unit.slot": "slot(s)",
-  "skill.tyzs_skills.unit.spell_slot": "spell slot(s)",
+  "skill.tyzs_skills.unit.item": "items",
+  "skill.tyzs_skills.unit.slot": "slots",
+  "skill.tyzs_skills.unit.spell_slot": "spell slots",
   "skill.tyzs_skills.unit.power": "block/t",
   "skill.tyzs_skills.unit.durability": "durability",
 
   "skill.tyzs_skills.health_boost.displayName": "Health Boost",
   "skill.tyzs_skills.health_boost.description": "Increases maximum health by {value} half hearts.",
 
-  "skill.tyzs_skills.oxygen_boost.displayName": "Oxygen Boost",
+  "skill.tyzs_skills.oxygen_boost.displayName": "Iron Lungs",
   "skill.tyzs_skills.oxygen_boost.description": "Increases underwater breathing time by {value}%.",
 
-  "skill.tyzs_skills.block_reach.displayName": "Block Reach",
-  "skill.tyzs_skills.block_reach.description": "Increases the range at which the player can place and destroy by {value} blocks.",
+  "skill.tyzs_skills.block_reach.displayName": "Extended Reach",
+  "skill.tyzs_skills.block_reach.description": "Increases the distance at which you can place and break blocks by {value} blocks.",
 
-  "skill.tyzs_skills.attack_damage.displayName": "Attack Damage",
+  "skill.tyzs_skills.attack_damage.displayName": "Brawn",
   "skill.tyzs_skills.attack_damage.description": "Increases melee damage by {value}.",
 
   "skill.tyzs_skills.sneak_speed.displayName": "Sneaking Speed",
@@ -112,8 +116,8 @@
   "skill.tyzs_skills.speed_boost.displayName": "Speed",
   "skill.tyzs_skills.speed_boost.description": "Increases movement speed by {value}%.",
 
-  "skill.tyzs_skills.step_height.displayName": "Step Height",
-  "skill.tyzs_skills.step_height.description": "Allows stepping up blocks up to {value} blocks high without jumping.",
+  "skill.tyzs_skills.step_height.displayName": "High Stride",
+  "skill.tyzs_skills.step_height.description": "Allows you to step onto blocks up to {value} blocks high without jumping.",
 
   "skill.tyzs_skills.swim_speed.displayName": "Swim Speed",
   "skill.tyzs_skills.swim_speed.description": "Increases swim speed by {value}%.",
@@ -122,113 +126,113 @@
   "skill.tyzs_skills.excavation.description": "Increases mining speed by {value}%.",
 
   "skill.tyzs_skills.venomous_attack.displayName": "Venomous Strike",
-  "skill.tyzs_skills.venomous_attack.description": "Adds a {success_probability}% chance to poison targets on hit.",
+  "skill.tyzs_skills.venomous_attack.description": "Grants a {success_probability}% chance to poison targets on hit.",
 
-  "skill.tyzs_skills.critical_hit.displayName": "Critical Strike",
-  "skill.tyzs_skills.critical_hit.description": "Adds a {success_probability}% chance to deal a critical hit.",
+  "skill.tyzs_skills.critical_hit.displayName": "Weak Point",
+  "skill.tyzs_skills.critical_hit.description": "Grants a {success_probability}% chance to deal a critical hit.",
 
   "skill.tyzs_skills.damage_deal.displayName": "Deflection",
-  "skill.tyzs_skills.damage_deal.description": "Adds a {success_probability}% chance to negate and reflect incoming melee damage.",
+  "skill.tyzs_skills.damage_deal.description": "Grants a {success_probability}% chance to negate and reflect incoming melee damage.",
 
   "skill.tyzs_skills.bloodlust.displayName": "Bloodlust",
-  "skill.tyzs_skills.bloodlust.description": "Killing a hostile mob regenerates {health_percentage}% of its max health.",
+  "skill.tyzs_skills.bloodlust.description": "Killing a hostile mob restores {health_percentage}% of its maximum health.",
 
-  "skill.tyzs_skills.resistance.displayName": "Resistance",
+  "skill.tyzs_skills.resistance.displayName": "Grit",
   "skill.tyzs_skills.resistance.description": "Reduces incoming combat damage by {damage_resistance}%.",
 
   "skill.tyzs_skills.backstab.displayName": "Backstab",
   "skill.tyzs_skills.backstab.description": "Increases damage dealt from behind by {damage_buff}%.",
 
-  "skill.tyzs_skills.rage.displayName": "Rage",
+  "skill.tyzs_skills.rage.displayName": "Berserker",
   "skill.tyzs_skills.rage.description": "Increases damage by {damage_buff}% when health is below {health_threshold}%.",
 
   "skill.tyzs_skills.resilience.displayName": "Resilience",
   "skill.tyzs_skills.resilience.description": "Reduces the duration of negative status effects by {effect_time_reduction}%.",
 
-  "skill.tyzs_skills.jinxed.displayName": "Jinxed",
-  "skill.tyzs_skills.jinxed.description": "Adds a {success_probability}% chance to scramble the target's hotbar on hit.",
+  "skill.tyzs_skills.jinxed.displayName": "Jinx",
+  "skill.tyzs_skills.jinxed.description": "Grants a {success_probability}% chance to scramble the target's hotbar on hit.",
 
   "skill.tyzs_skills.true_strike.displayName": "True Strike",
-  "skill.tyzs_skills.true_strike.description": "Adds a {success_probability}% chance to deal true damage on hit.",
+  "skill.tyzs_skills.true_strike.description": "Grants a {success_probability}% chance to deal true damage on hit.",
 
   "skill.tyzs_skills.sunder_armor.displayName": "Sunder Armor",
-  "skill.tyzs_skills.sunder_armor.description": "Adds a {success_probability}% chance for attacks to deal {damage_percentage}% extra durability damage to armor.",
+  "skill.tyzs_skills.sunder_armor.description": "Grants a {success_probability}% chance for attacks to deal {damage_percentage}% extra durability damage to armor.",
 
-  "skill.tyzs_skills.stealth.displayName": "Stealth",
-  "skill.tyzs_skills.stealth.description": "Reduces the detection range of hostile mobs by {range_reduction}%.",
+  "skill.tyzs_skills.stealth.displayName": "Low Profile",
+  "skill.tyzs_skills.stealth.description": "Reduces detection range of hostile mobs by {range_reduction}%.",
 
-  "skill.tyzs_skills.swift_learn.displayName": "Swift Learning",
-  "skill.tyzs_skills.swift_learn.description": "Increases Skill XP gain by {value}%.",
+  "skill.tyzs_skills.swift_learn.displayName": "Quick Study",
+  "skill.tyzs_skills.swift_learn.description": "Increases skill XP gain by {value}%.",
 
-  "skill.tyzs_skills.nutrition.displayName": "Cuistot",
-  "skill.tyzs_skills.nutrition.description": "Increases nutritional benefits from food by {nutrition_bonus}%.",
+  "skill.tyzs_skills.nutrition.displayName": "Gourmet",
+  "skill.tyzs_skills.nutrition.description": "Increases nutritional value of food by {nutrition_bonus}%.",
 
   "skill.tyzs_skills.experience_boost.displayName": "Wisdom",
-  "skill.tyzs_skills.experience_boost.description": "Increases Vanilla XP gain by {bonus_percentage}%.",
+  "skill.tyzs_skills.experience_boost.description": "Increases XP gain by {bonus_percentage}%.",
 
-  "skill.tyzs_skills.magnet.displayName": "Magnet",
-  "skill.tyzs_skills.magnet.description": "Attracts items within a {block_radius} block radius.\n\n[sneak to avoid].",
+  "skill.tyzs_skills.magnet.displayName": "Lodestone",
+  "skill.tyzs_skills.magnet.description": "Attracts nearby items within a {block_radius}-block radius.",
 
   "skill.tyzs_skills.spare_parts.displayName": "Spare Parts",
-  "skill.tyzs_skills.spare_parts.description": "Grants a {refund_chance}% chance for each ingredient to be recovered when crafting.\n\nUp to {max_materials} item(s) per craft.",
+  "skill.tyzs_skills.spare_parts.description": "Grants a {refund_chance}% chance to recover each ingredient.\n\nUp to {max_materials} items per craft.",
 
-  "skill.tyzs_skills.twist_of_fate.displayName": "Twist Of Fate",
+  "skill.tyzs_skills.twist_of_fate.displayName": "Twist of Fate",
   "skill.tyzs_skills.twist_of_fate.description": "Increases the quantity of items found in structure loot chests by {loot_multiplier}%.",
 
-  "skill.tyzs_skills.keepsake.displayName": "Safekept",
-  "skill.tyzs_skills.keepsake.description": "Safeguards the first {saved_slots} slot(s) of your inventory upon death.",
+  "skill.tyzs_skills.keepsake.displayName": "Keepsake",
+  "skill.tyzs_skills.keepsake.description": "Safeguards the first {saved_slots} slots of your inventory upon death.",
 
-  "skill.tyzs_skills.haggler.displayName": "Haggler",
-  "skill.tyzs_skills.haggler.description": "Holding an Emerald attracts villagers within a {block_radius} block radius.\n\nThey will follow you with a {villager_speed}% speed bonus.",
+  "skill.tyzs_skills.haggler.displayName": "Pied Piper",
+  "skill.tyzs_skills.haggler.description": "Holding an emerald attracts nearby villagers within a {block_radius}-block radius.\n\nThey follow you with a {villager_speed}% speed bonus.",
 
   "skill.tyzs_skills.green_thumb.displayName": "Green Thumb",
-  "skill.tyzs_skills.green_thumb.description": "Adds a {success_probability}% chance to double drops when harvesting crops and plants.",
+  "skill.tyzs_skills.green_thumb.description": "Grants a {success_probability}% chance to double drops when harvesting crops and plants.",
 
-  "skill.tyzs_skills.shepherd_s_blessing.displayName": "Shepherd’s Blessing",
+  "skill.tyzs_skills.shepherd_s_blessing.displayName": "Shepherd's Blessing",
   "skill.tyzs_skills.shepherd_s_blessing.description": "Baby animals grow {growth_speed}% faster.",
 
-  "skill.tyzs_skills.impulse.displayName": "Impulse",
-  "skill.tyzs_skills.impulse.description": "Firing a crossbow knocks you backwards at {repulse_speed} block/t.\n\nExtra wear per shot: {durability_penalty} durability.\n\n[sneak to avoid]",
+  "skill.tyzs_skills.recoil.displayName": "Recoil",
+  "skill.tyzs_skills.recoil.description": "Firing a crossbow propels you backwards at {repulse_speed} block/t.\n\nCosts {durability_penalty} extra durability per shot.",
 
   "skill.tyzs_skills.divine_salvation.displayName": "Divine Salvation",
-  "skill.tyzs_skills.divine_salvation.description": "Prevents a fatal blow and pushes entities within a {repulse_radius} block radius at {repulse_power} block/t.\n\nGrants Reprieve for {reprieve_duration} sec.",
+  "skill.tyzs_skills.divine_salvation.description": "Prevents a fatal blow and knocks back entities within a {repulse_radius}-block radius with a force of {repulse_power} block/t.\n\nGrants Reprieve for {reprieve_duration} sec.",
 
   "skill.tyzs_skills.overload.displayName": "Overload",
   "skill.tyzs_skills.overload.description": "Increases the number of spell slots by {value}.",
 
   "skill.tyzs_skills.deep_rest.displayName": "Deep Rest",
-  "skill.tyzs_skills.deep_rest.description": "Waking up after a night's sleep restores {food_recovery}% of your hunger bar.",
+  "skill.tyzs_skills.deep_rest.description": "Upon waking from a night's sleep, restores {food_recovery}% of your hunger bar.",
 
-  "skill.tyzs_skills.climb_speed.displayName": "Climb Speed",
-  "skill.tyzs_skills.climb_speed.description": "Increases climb speed by {value}%.",
+  "skill.tyzs_skills.mountaineer.displayName": "Mountaineer",
+  "skill.tyzs_skills.mountaineer.description": "Increases climb speed by {value}%.",
 
-  "spell.tyzs_skills.dash.displayName": "Dash",
-  "spell.tyzs_skills.dash.description": "Launches you forward in the direction you are looking.",
+  "spell.tyzs_skills.burst.displayName": "Burst",
+  "spell.tyzs_skills.burst.description": "Launches you forward in the direction you are looking.",
 
   "spell.tyzs_skills.void_link.displayName": "Void Link",
   "spell.tyzs_skills.void_link.description": "Opens your Ender Chest from anywhere.",
 
   "spell.tyzs_skills.retreat.displayName": "Retreat",
-  "spell.tyzs_skills.retreat.description": "Teleports you to your spawn point after a delay. Canceled if you move.\n\nCannot be used to travel between dimensions.",
+  "spell.tyzs_skills.retreat.description": "Teleports you to your respawn point after a delay.\n\nCanceled if you move.",
 
-  "spell.tyzs_skills.rewind.displayName": "Rewind",
-  "spell.tyzs_skills.rewind.description": "Teleports you back to the cast position after a delay.",
+  "spell.tyzs_skills.deja_vu.displayName": "Déjà Vu",
+  "spell.tyzs_skills.deja_vu.description": "Teleports you back to your casting position after a delay.",
 
-  "spell.tyzs_skills.foresight.displayName": "Foresight",
-  "spell.tyzs_skills.foresight.description": "Makes all living entities within a radius glow for a short time.",
+  "spell.tyzs_skills.sixth_sense.displayName": "Sixth Sense",
+  "spell.tyzs_skills.sixth_sense.description": "Makes all living entities within a radius glow for a short time.",
 
   "property.tyzs_skills.global.cooldown.displayName": "Cooldown",
   "property.tyzs_skills.global.cooldown.description": "Time before the spell can be cast again.",
 
-  "property.tyzs_skills.dash_speed.displayName": "Dash Speed",
-  "property.tyzs_skills.dash_speed.description": "Launch strength.",
+  "property.tyzs_skills.burst.speed.displayName": "Burst Speed",
+  "property.tyzs_skills.burst.speed.description": "Launch strength.",
 
-  "property.tyzs_skills.teleportation_delay.displayName": "Delay",
-  "property.tyzs_skills.teleportation_delay.description": "Delay before teleportation.",
+  "property.tyzs_skills.global.teleportation_delay.displayName": "Delay",
+  "property.tyzs_skills.global.teleportation_delay.description": "Delay before teleportation.",
 
-  "property.tyzs_skills.foresight_radius.displayName": "Radius",
-  "property.tyzs_skills.foresight_radius.description": "Activation radius.",
+  "property.tyzs_skills.sixth_sense.radius.displayName": "Radius",
+  "property.tyzs_skills.sixth_sense.radius.description": "Activation radius.",
 
-  "property.tyzs_skills.foresight_glow_duration.displayName": "Glow Duration",
-  "property.tyzs_skills.foresight_glow_duration.description": "Duration of the applied glow effect."
+  "property.tyzs_skills.sixth_sense.glow_duration.displayName": "Glow Duration",
+  "property.tyzs_skills.sixth_sense.glow_duration.description": "Duration of the applied glow effect."
 }

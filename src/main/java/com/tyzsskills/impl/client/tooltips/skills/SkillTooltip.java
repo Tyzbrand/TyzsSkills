@@ -71,9 +71,20 @@ public class SkillTooltip extends UITooltip {
                 .withShadow(2f)
                 .withScale(1.3f, Enums.ScalePivot.CENTER));
 
-        this.addChild(new UIText(38, 5, () -> title)
-                .withScale(1.2f, Enums.ScalePivot.TOP_LEFT));
-        this.addChild(new UIText(2, 40, () -> fullBodyText, true).withWrapWidth(150));
+        var titleText = new UIText(38, 5, () -> title)
+                .withScale(1.2f, Enums.ScalePivot.TOP_LEFT);
+
+        titleText.updatePosition(0, 0);
+        tagContainer.updatePosition(0, 0);
+
+        var titleRight = titleText.getVisualX() + titleText.getVisualWidth();
+        var tagRight = tagContainer.getVisualX() + tagContainer.getVisualWidth();
+        var headerRight = Math.round(Math.max(tagRight, titleRight));
+
+        var wrapWidth = Math.max(headerRight - 2, 150);
+
+        this.addChild(titleText);
+        this.addChild(new UIText(2, 40, () -> fullBodyText, true).withWrapWidth(wrapWidth));
     }
 
     @Override
