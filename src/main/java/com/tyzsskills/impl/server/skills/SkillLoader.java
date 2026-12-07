@@ -13,12 +13,15 @@ import com.tyzsskills.api.records.SkillTag;
 import com.tyzsskills.api.records.ValueSet;
 import com.tyzsskills.api.tools.JsonLoadTools;
 import com.tyzsskills.impl.server.core.ErrorManager;
+import com.tyzsskills.impl.server.core.JsonCleaner;
+import com.tyzsskills.impl.server.core.JsonMerger;
 import com.tyzsskills.impl.server.registries.TagRegistry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -27,31 +30,46 @@ public class SkillLoader {
 
     private final static Map<String, JsonObject> skillQueue = new HashMap<>();
 
-    public static void preLoadSkill(JsonObject source, @NotNull String filename, boolean isDefault){
-        if(source == null) {
+    public static @Nullable JsonObject preLoadSkill(JsonObject source, @NotNull String filename, boolean isDefault){
+        if (source == null) {
             ErrorManager.registerSkillError(filename, "file is empty", false);
-            return;
+            return null;
         }
 
-        var id = JsonLoadTools.getSafeElement(source, "id", JsonPrimitive::getAsString);
-        if(id == null || id.isBlank()) {ErrorManager.registerSkillError(filename, "invalid id", false); return;}
-        id = id.toLowerCase();
+        var id = JsonLoadTools.resolveId(source, filename);
+        if (id == null) {
+            ErrorManager.registerSkillError(filename, "invalid id", false);
+            return null;
+        }
 
+        var originalSnapshot = isDefault ? null : source.deepCopy();
         applyTransitions(source, id);
 
-        if(isDefault) skillQueue.putIfAbsent(id, source);
-        else{
-            var type = JsonLoadTools.getSafeElement(source, "type", JsonPrimitive::getAsString);
-            boolean isCustom = type != null && type.equalsIgnoreCase(Enums.SkillType.CUSTOM.name());
-
-            if(isCustom) {
-                skillQueue.put(id, source);
-                return;
-            }
-
-            if(skillQueue.containsKey(id)) skillQueue.put(id, source);
-            else  ErrorManager.registerSkillError(filename, "unable to find the skill to overwrite", false);
+        if(isDefault) {
+            skillQueue.putIfAbsent(id, source);
+            return null;
         }
+
+        var type = JsonLoadTools.getSafeElement(source, "type", JsonPrimitive::getAsString);
+        var isCustom = type != null && type.equalsIgnoreCase(Enums.SkillType.CUSTOM.name());
+
+        if(isCustom) {
+            skillQueue.put(id, source);
+            return source.equals(originalSnapshot) ? null : source;
+        }
+
+        if(!skillQueue.containsKey(id)) {
+            ErrorManager.registerSkillError(filename, "unable to find the skill to overwrite", false);
+            return null;
+        }
+
+        var defaultSkill = skillQueue.get(id);
+        var cleaned = JsonCleaner.cleanSkill(defaultSkill, source);
+        var effectiveCustom = cleaned != null ? cleaned : source;
+
+        skillQueue.put(id, JsonMerger.mergeSkill(defaultSkill, effectiveCustom));
+
+        return (cleaned != null && !cleaned.equals(originalSnapshot)) ? cleaned : null;
     }
 
     public static void finalizePreLoading() {

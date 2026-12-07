@@ -112,6 +112,8 @@ public class LevelManager {
 
     //UTILS
     public static void parsePool(@NotNull JsonObject obj) {
+        POOL.clear();
+
         for (var key : obj.keySet()) {
             try {
                 int level = Integer.parseInt(key);

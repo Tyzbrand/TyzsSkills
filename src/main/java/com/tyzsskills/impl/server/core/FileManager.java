@@ -2,9 +2,11 @@ package com.tyzsskills.impl.server.core;
 
 import com.google.gson.*;
 import com.tyzsskills.Settings;
+import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.model.SkillConfiguration;
 import com.tyzsskills.api.records.SkillPrefab;
 import com.tyzsskills.api.records.SpellPrefab;
+import com.tyzsskills.api.tools.JsonLoadTools;
 import com.tyzsskills.impl.server.Level.LevelManager;
 import com.tyzsskills.impl.server.Level.LevelPoolPreset;
 import com.tyzsskills.impl.server.categories.CategoryLoader;
@@ -136,13 +138,16 @@ public class FileManager {
     private static void writeDefaultData(@NotNull MinecraftServer server) throws IOException {
         Path targetPath = getDefaultDataPath(server);
 
-        writeFile(XpValuePresets.getBlockValuesPreset(), targetPath, BLOCK_VALUES_KEY);
-        writeFile(XpValuePresets.getEntityValuesPreset(), targetPath, ENTITY_VALUES_KEY);
-        writeFile(XpValuePresets.getFoodValuesPreset(), targetPath, FOOD_VALUES_KEY);
+        writeDefaultDataMap(XpValuePresets.getBlockValuesPreset(), targetPath, BLOCK_VALUES_KEY);
+        writeDefaultDataMap(XpValuePresets.getEntityValuesPreset(), targetPath, ENTITY_VALUES_KEY);
+        writeDefaultDataMap(XpValuePresets.getFoodValuesPreset(), targetPath, FOOD_VALUES_KEY);
 
-        writeFile(LevelPoolPreset.getLevelDataPreset(), targetPath, LEVEL_POOL_KEY);
+        writeDefaultDataMap(LevelPoolPreset.getLevelDataPreset(), targetPath, LEVEL_POOL_KEY);
 
-        writeFile(CategoryPreset.getCategoryPreset(), targetPath, CATEGORIES_KEY);
+        var categoriesObj = new JsonObject();
+        categoriesObj.addProperty("behavior", Enums.FileBehavior.MERGE.name());
+        categoriesObj.add("categories", gson.toJsonTree(CategoryPreset.getCategoryPreset()));
+        writeFile(categoriesObj, targetPath, CATEGORIES_KEY);
     }
 
     //READING
@@ -162,25 +167,31 @@ public class FileManager {
         var customPath = getCustomDataPath(server);
 
         var blockFile = Path.of(BLOCK_VALUES_KEY + ".json");
-        readExclusiveData(customPath.resolve(blockFile), defaultPath.resolve(blockFile), XpGainRegistry::loadBlockMap);
+        readDataObject(customPath.resolve(blockFile), defaultPath.resolve(blockFile), XpGainRegistry::loadBlockMap);
 
         var entityFile = Path.of(ENTITY_VALUES_KEY + ".json");
-        readExclusiveData(customPath.resolve(entityFile), defaultPath.resolve(entityFile), XpGainRegistry::loadEntityMap);
+        readDataObject(customPath.resolve(entityFile), defaultPath.resolve(entityFile), XpGainRegistry::loadEntityMap);
 
         var foodFile = Path.of(FOOD_VALUES_KEY + ".json");
-        readExclusiveData(customPath.resolve(foodFile), defaultPath.resolve(foodFile), XpGainRegistry::loadFoodMap);
+        readDataObject(customPath.resolve(foodFile), defaultPath.resolve(foodFile), XpGainRegistry::loadFoodMap);
 
         var levelFile = Path.of(LEVEL_POOL_KEY + ".json");
-        readExclusiveData(customPath.resolve(levelFile), defaultPath.resolve(levelFile), LevelManager::parsePool);
+        readDataObject(customPath.resolve(levelFile), defaultPath.resolve(levelFile), LevelManager::parsePool);
 
         var categoryFile = Path.of(CATEGORIES_KEY + ".json");
-        readExclusiveArray(customPath.resolve(categoryFile), defaultPath.resolve(categoryFile), CategoryLoader::loadCategories);
+        readCategoriesData(customPath.resolve(categoryFile), defaultPath.resolve(categoryFile), CategoryLoader::loadCategories);
     }
 
     //UTILS
     private static <T> void writeFile(@NotNull T obj, @NotNull Path path, @NotNull String fileName) throws IOException {
         if(!Files.exists(path) || obj instanceof String) return;
         Files.writeString(path.resolve(fileName + ".json"), gson.toJson(obj));
+    }
+    private static void writeJsonObject(@NotNull JsonObject obj, @NotNull Path file) {
+        try {Files.writeString(file, gson.toJson(obj));}
+        catch (IOException ex) {
+            ErrorManager.registerLoadError("cleaning " + file.getFileName(), ex.getMessage(), false);
+        }
     }
     private static @Nullable JsonElement readFile(@NotNull Path path) throws IOException {
         if (!Files.exists(path)) return null;
@@ -201,31 +212,121 @@ public class FileManager {
     private static void walkThroughSkills(@NotNull Path path, boolean isDefault) throws IOException {
         if(!Files.exists(path)) return;
 
-        try(var stream = Files.walk(path)){
+        try(var stream = Files.walk(path)) {
             stream.filter(Files::isRegularFile).filter(p -> p.toString().endsWith(".json"))
-                    .forEach(file -> processFile(file, (obj) ->
-                            SkillLoader.preLoadSkill(obj, String.valueOf(file.getFileName()), isDefault)));
-            }
+                    .forEach(file -> processFile(file, (obj) -> {
+                        var cleaned = SkillLoader.preLoadSkill(obj, String.valueOf(file.getFileName()), isDefault);
+                        if (!isDefault && cleaned != null) writeJsonObject(cleaned, file);
+                    }));
+        }
     }
     private static void walkThroughSpells(@NotNull Path path, boolean isDefault) throws IOException {
         if(!Files.exists(path)) return;
 
-        try(var stream = Files.walk(path)){
+        try(var stream = Files.walk(path)) {
             stream.filter(Files::isRegularFile).filter(p -> p.toString().endsWith(".json"))
-                    .forEach(file -> processFile(file, (obj) ->
-                            SpellLoader.preloadSpell(obj, String.valueOf(file.getFileName()), isDefault)));
+                    .forEach(file -> processFile(file, (obj) -> {
+                        var cleaned = SpellLoader.preloadSpell(obj, String.valueOf(file.getFileName()), isDefault);
+                        if (!isDefault && cleaned != null) writeJsonObject(cleaned, file);
+                    }));
         }
     }
-    private static void readExclusiveData(@NotNull Path customFile, @NotNull Path defaultFile, @NotNull Consumer<JsonObject> action) throws IOException {
-        var source = Files.exists(customFile) ? readFile(customFile) : readFile(defaultFile);
-        if (source != null && source.isJsonObject()) {
-            action.accept(source.getAsJsonObject());
+    private static void readDataObject(@NotNull Path customFile, @NotNull Path defaultFile, @NotNull Consumer<JsonObject> action) throws IOException {
+        var defaultElem = readFile(defaultFile);
+        if(defaultElem == null || !defaultElem.isJsonObject()) return;
+        var defaultObj = defaultElem.getAsJsonObject();
+
+        if(!Files.exists(customFile)) {
+            action.accept(stripMetaKeys(defaultObj));
+            return;
+        }
+
+        try {
+            var customElem = readFile(customFile);
+            if(customElem == null || !customElem.isJsonObject()) {
+                ErrorManager.registerLoadError("loading " + customFile.getFileName(), "Expected a JSON object", false);
+                action.accept(stripMetaKeys(defaultObj));
+                return;
+            }
+
+            var customObj = customElem.getAsJsonObject();
+            var behavior = resolveBehavior(customObj, String.valueOf(customFile.getFileName()));
+
+            if(behavior == Enums.FileBehavior.OVERWRITE) {
+                action.accept(stripMetaKeys(customObj));
+                return;
+            }
+
+            var cleaned = JsonCleaner.cleanData(defaultObj, customObj);
+            if(cleaned != null && !cleaned.equals(customObj)) writeJsonObject(cleaned, customFile);
+
+            var effectiveCustom = cleaned != null ? cleaned : customObj;
+            var merged = JsonMerger.mergeData(defaultObj, effectiveCustom);
+            action.accept(stripMetaKeys(merged));
+        }
+        catch(JsonSyntaxException ex) {
+            ErrorManager.registerLoadError("parsing " + customFile.getFileName(), "JSON Syntax error", false);
+            action.accept(stripMetaKeys(defaultObj));
         }
     }
-    private static void readExclusiveArray(@NotNull Path customFile, @NotNull Path defaultFile, @NotNull Consumer<JsonArray> action) throws IOException {
-        var source = Files.exists(customFile) ? readFile(customFile) : readFile(defaultFile);
-        if (source != null && source.isJsonArray()) {
-            action.accept(source.getAsJsonArray());
+    private static void readCategoriesData(@NotNull Path customFile, @NotNull Path defaultFile, @NotNull Consumer<JsonArray> action) throws IOException {
+        var defaultElem = readFile(defaultFile);
+        if(defaultElem == null || !defaultElem.isJsonObject()) return;
+
+        var defaultObj = defaultElem.getAsJsonObject();
+        var defaultArray = defaultObj.getAsJsonArray("categories");
+
+        if(!Files.exists(customFile)) {
+            action.accept(defaultArray);
+            return;
+        }
+
+        try {
+            var customElem = readFile(customFile);
+            if(customElem == null) {
+                action.accept(defaultArray);
+                return;
+            }
+
+            if(customElem.isJsonArray()) {
+                ErrorManager.registerSkillWarn(String.valueOf(customFile.getFileName()), "legacy array format detected, loaded as OVERWRITE", false);
+                action.accept(customElem.getAsJsonArray());
+                return;
+            }
+
+            if(!customElem.isJsonObject()) {
+                ErrorManager.registerLoadError("loading " + customFile.getFileName(), "Invalid categories format", false);
+                action.accept(defaultArray);
+                return;
+            }
+
+            var customObj = customElem.getAsJsonObject();
+            var behavior = resolveBehavior(customObj, String.valueOf(customFile.getFileName()));
+
+            if(behavior == Enums.FileBehavior.OVERWRITE) {
+                if(customObj.has("categories") && customObj.get("categories").isJsonArray()) {
+                    action.accept(customObj.getAsJsonArray("categories"));
+                }
+                else {
+                    ErrorManager.registerLoadError("loading " + customFile.getFileName(), "Missing 'categories' array", false);
+                    action.accept(defaultArray);
+                }
+                return;
+            }
+
+            var cleaned = JsonCleaner.cleanCategories(defaultObj, customObj);
+            if(cleaned != null && !cleaned.equals(customObj)) writeJsonObject(cleaned, customFile);
+
+            var effectiveCustom = cleaned != null ? cleaned : customObj;
+            if(effectiveCustom.has("categories") && effectiveCustom.get("categories").isJsonArray()) {
+                action.accept(JsonMerger.mergeArrayByKey(defaultArray, effectiveCustom.getAsJsonArray("categories"), "id"));
+            }
+            else action.accept(defaultArray);
+
+        }
+        catch (JsonSyntaxException ex) {
+            ErrorManager.registerLoadError("parsing " + customFile.getFileName(), "JSON Syntax error", false);
+            action.accept(defaultArray);
         }
     }
     private static void clearDefaultPath(@NotNull MinecraftServer server) throws IOException {
@@ -240,5 +341,29 @@ public class FileManager {
                         .forEach(File::delete);
             }
         }
+    }
+    private static <T> void writeDefaultDataMap(@NotNull T preset, @NotNull Path path, @NotNull String fileName) throws IOException {
+        var obj = new JsonObject();
+        obj.addProperty("behavior", Enums.FileBehavior.MERGE.name());
+        for(var entry : gson.toJsonTree(preset).getAsJsonObject().entrySet()) {
+            obj.add(entry.getKey(), entry.getValue());
+        }
+
+        writeFile(obj, path, fileName);
+    }
+    private static @NotNull Enums.FileBehavior resolveBehavior(@NotNull JsonObject obj, @NotNull String filename) {
+        if(!obj.has("behavior")) return Enums.FileBehavior.MERGE;
+
+        var parsed = JsonLoadTools.getSafeEnum(obj, "behavior", Enums.FileBehavior.class);
+        if(parsed != null) return parsed;
+
+        ErrorManager.registerSkillWarn(filename, "invalid behavior (expected MERGE or OVERWRITE), defaulting to OVERWRITE", false);
+        return Enums.FileBehavior.OVERWRITE;
+    }
+    private static @NotNull JsonObject stripMetaKeys(@NotNull JsonObject obj) {
+        var copy = obj.deepCopy();
+        copy.remove("behavior");
+        copy.remove("lock");
+        return copy;
     }
 }

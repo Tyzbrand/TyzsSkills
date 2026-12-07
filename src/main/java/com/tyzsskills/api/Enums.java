@@ -16,6 +16,8 @@ public class Enums {
 
     public enum LimitType {REAL_TIME, GAME_TIME}
 
+    public enum FileBehavior {MERGE, OVERWRITE}
+
     public enum PermissionLevel{
         NONE(0), MODERATOR(1), OPERATOR(2), ADMIN(3), OWNER(4);
 

@@ -5,7 +5,10 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.tyzsskills.api.records.SpellProperty;
 import com.tyzsskills.api.tools.JsonLoadTools;
+import com.tyzsskills.impl.server.core.JsonCleaner;
+import com.tyzsskills.impl.server.core.JsonMerger;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,19 +18,36 @@ import java.util.Map;
 public class SpellLoader {
     private final static Map<String, JsonObject> spellQueue = new HashMap<>();
 
-    public static void preloadSpell(JsonObject source, @NotNull String filename, boolean isDefault){
-        if(source == null) {
-            //ErrorManager.registerSkillError(filename, "file is empty");
-            return;
+    public static @Nullable JsonObject preloadSpell(JsonObject source, @NotNull String filename, boolean isDefault) {
+        if (source == null) {
+            //ErrorManager.registerSkillError(filename, "file is empty", false);
+            return null;
         }
 
-        var id = JsonLoadTools.getSafeElement(source, "id", JsonPrimitive::getAsString);
-        if(id == null || id.isBlank()) {/*ErrorManager.registerSkillError(filename, "invalid id");*/ return;}
-        id = id.toLowerCase();
+        var id = JsonLoadTools.resolveId(source, filename);
+        if (id == null) {
+            //ErrorManager.registerSkillError(filename, "invalid id", false);
+            return null;
+        }
 
-        if(isDefault) spellQueue.putIfAbsent(id, source);
-        else if(spellQueue.containsKey(id)) spellQueue.put(id, source);
-        else  return;//ErrorManager.registerSkillError(filename, "unable to find the spell to overwrite");
+        if(isDefault) {
+            spellQueue.putIfAbsent(id, source);
+            return null;
+        }
+
+        if(!spellQueue.containsKey(id)) {
+            //ErrorManager.registerSkillError(filename, "unable to find the spell to overwrite", false);
+            return null;
+        }
+
+        var originalSnapshot = source.deepCopy();
+        var defaultSpell = spellQueue.get(id);
+        var cleaned = JsonCleaner.cleanSpell(defaultSpell, source);
+        var effectiveCustom = cleaned != null ? cleaned : source;
+
+        spellQueue.put(id, JsonMerger.mergeSpell(defaultSpell, effectiveCustom));
+
+        return (cleaned != null && !cleaned.equals(originalSnapshot)) ? cleaned : null;
     }
 
     public static void finalizePreloading() {

@@ -44,15 +44,16 @@ public class XpGainRegistry {
 
     //LOAD
     public static void loadBlockMap(@NotNull JsonObject obj){
-        blockValues.clear(); blockTagValues.clear();
+
+        blockValues.clear(); blockCacheValues.clear(); blockTagValues.clear();
         parseMap(obj, FileManager.BLOCK_VALUES_KEY, blockValues, blockTagValues, Registries.BLOCK);
     }
     public static void loadEntityMap(@NotNull JsonObject obj){
-        entityValues.clear(); entityTagValues.clear();
+        entityValues.clear(); entityCacheValues.clear(); entityTagValues.clear();
         parseMap(obj, FileManager.ENTITY_VALUES_KEY, entityValues, entityTagValues, Registries.ENTITY_TYPE);
     }
     public static void loadFoodMap(@NotNull JsonObject obj){
-        foodValues.clear();
+        foodValues.clear(); foodCacheValues.clear();
         parseMap(obj, FileManager.FOOD_VALUES_KEY, foodValues, null, null);
     }
 
@@ -129,6 +130,7 @@ public class XpGainRegistry {
 
 
         for (String categoryKey : obj.keySet()) {
+            if(!obj.get(categoryKey).isJsonObject()) continue;
             JsonObject category = obj.getAsJsonObject(categoryKey);
 
             if (!category.has("xp")) {

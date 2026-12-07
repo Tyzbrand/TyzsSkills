@@ -3,6 +3,7 @@ package com.tyzsskills.api.tools;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -87,4 +88,15 @@ public class JsonLoadTools {
             return null;
         }
     }
+
+    public static @Nullable String resolveId(@NotNull JsonObject source, @NotNull String filename) {
+        var id = getSafeElement(source, "id", JsonPrimitive::getAsString);
+        if(id == null || id.isBlank()) {
+            id = filename.endsWith(".json") ? filename.substring(0, filename.length() - 5) : filename;
+        }
+        return id.isBlank() ? null : id.toLowerCase();
+    }
 }
+
+
+
