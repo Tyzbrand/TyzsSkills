@@ -14,17 +14,19 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * ReadOnly interface used to access skill information
+ * ReadOnly interface used to access skill information.
  */
 public interface ISkill {
 
     @NotNull String getId();
 
+    /**
+     * @return The maximum level this skill can reach.
+     */
     int getMaximumLevel();
 
     /**
-     * Gets a view of the skill prices list.
-     * @return a list of prices (1st price in the list is the price from lvl 0 to lvl 1).
+     * @return An Unmodifiable view of prices (1st price in the list is the price from lvl 0 to lvl 1).
      */
     @NotNull @UnmodifiableView List<Integer> getPrices();
 
@@ -38,15 +40,17 @@ public interface ISkill {
     int getPrice(int lvl);
 
 
+    /**
+     * @return The {@link Enums.SkillType} of the skill ({@code GENERIC}, {@code CUSTOM} or {@code IMMUTABLE}).
+     */
     Enums.SkillType getType();
 
-
+    /**
+     * @return The category ID this skill belongs to.
+     */
     String getCategory();
 
 
-    /**
-     * @return an icon
-     */
     @NotNull ResourceLocation getIcon();
 
     /**
@@ -87,27 +91,56 @@ public interface ISkill {
      */
     @NotNull @UnmodifiableView List<String> getRawIncompatibilities();
 
+    /**
+     * @return An unmodifiable map of prerequisite skill IDs to their required minimum levels.
+     */
     @NotNull @UnmodifiableView Map<String, Integer> getRawPrerequisites();
 
+    /**
+     * @return An unmodifiable list of {@link SkillTag}s attached to this skill.
+     */
     @NotNull @UnmodifiableView List<SkillTag> getTags();
 
+    /**
+     * @return {@code true} if players are allowed to purchase this skill, {@code false} otherwise.
+     */
     boolean isPurchasable();
 
+    /**
+     * @return {@code true} if players are allowed to refund this skill, {@code false} otherwise.
+     */
     boolean isRefundable();
 
+    /**
+     * @return {@code true} if the skill is displayed in the skill menu, {@code false} otherwise.
+     * @apiNote A skill is always visible if its level > 0.
+     */
     boolean isVisible();
 
+    /**
+     * @return {@code true} if the skill cannot be deactivated once owned, {@code false} otherwise.
+     */
     boolean isPermanent();
 
+    /**
+     * @return {@code true} if this skill has a tag matching the specified tag ID.
+     */
     default boolean hasTag(@NotNull String tagId){return getTags().stream().anyMatch(tag -> tag.is(tagId));}
+
+    /**
+     * @return {@code true} if this skill has the specified {@link SkillTag}.
+     */
     default boolean hasTag(@NotNull SkillTag tag){return hasTag(tag.id());}
 
     /**
      * Gets the global player level required to purchase this skill.
-     * @return The level requirement for the skill, {@code -1} if the skill doesn't have one.
+     * @return The level requirement for the skill, {@code 0} if the skill doesn't have one.
      */
     int getRequiredLevel();
 
+    /**
+     * @return Custom skill-specific parameters.
+     */
     @NotNull CompoundTag getSpecificParameters();
 
 }

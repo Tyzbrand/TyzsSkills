@@ -13,10 +13,10 @@ import java.util.List;
  * Interface used to manage player and server skills.
  * Client sync is handled automatically when not specified.
  */
-
-//TODO: javadoc
 public interface ISkillManager {
-
+    /**
+     * @return An unmodifiable view of all skills loaded on the server.
+     */
     @NotNull @UnmodifiableView Collection<? extends ISkill> getServerSkills();
 
     //======================SKILL ACTIONS======================
@@ -130,6 +130,10 @@ public interface ISkillManager {
     @NotNull @Unmodifiable List<String> getBookmarkedSkillIDs(@NotNull ServerPlayer player);
 
     //======================DEACTIVATION======================
+    /**
+     * Tries to deactivate the skill.
+     * @return {@code true} if the state changed, {@code false} otherwise (e.g. skill is permanent or not owned).
+     */
     boolean tryToggleSkillDeactivation(@NotNull ServerPlayer player, @NotNull ISkill skill);
 
     //======================MISC======================

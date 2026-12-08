@@ -1,5 +1,6 @@
 package com.tyzsskills.impl.client.tooltips.spells;
 
+import com.tyzsskills.Settings;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.interfaces.ISpell;
 import com.tyzsskills.api.tools.ColorTools;
@@ -23,7 +24,7 @@ public class SpellTooltip extends UITooltip {
     private final ISpell spell;
 
     private int latestCacheVersion = -1;
-    private boolean lastShiftState;
+    private boolean lastExtendedState;
 
     private final UITexture spellIcon;
     private final UIContainer tagContainer;
@@ -68,11 +69,21 @@ public class SpellTooltip extends UITooltip {
                 .withShadow(2f)
                 .withScale(1.27f, Enums.ScalePivot.CENTER));
 
-        this.addChild(new UIText(38, 5, () -> title)
-                .withScale(1.2f, Enums.ScalePivot.TOP_LEFT));
+        var titleText = new UIText(38, 5, () -> title)
+                .withScale(1.2f, Enums.ScalePivot.TOP_LEFT);
 
+        titleText.updatePosition(0, 0);
+        tagContainer.updatePosition(0, 0);
+
+        var titleRight = titleText.getVisualX() + titleText.getVisualWidth();
+        var tagRight = tagContainer.getVisualX() + tagContainer.getVisualWidth();
+        var headerRight = Math.round(Math.max(tagRight, titleRight));
+
+        var wrapWidth = Math.max(headerRight - 2, 140);
+
+        this.addChild(titleText);
         this.addChild(new UIText(2, 40, () -> fullBodyText, true)
-                .withWrapWidth(150));
+                .withWrapWidth(wrapWidth));
     }
 
     @Override
@@ -84,12 +95,12 @@ public class SpellTooltip extends UITooltip {
     //UPDATES
     private void updateData(){
         var currentCacheVersion = cache.getVersion();
-        var currentShiftState = Screen.hasShiftDown();
+        var isExtended = Settings.Client.EXTEND_TOOLTIPS.get() || Screen.hasShiftDown();
 
         var cacheChanged = currentCacheVersion != latestCacheVersion;
-        var shiftChanged = currentShiftState != lastShiftState;
+        var extendChanged = isExtended != lastExtendedState;
 
-        if(!cacheChanged && !shiftChanged) return;
+        if(!cacheChanged && !extendChanged) return;
 
         if(cacheChanged){
             latestCacheVersion = currentCacheVersion;
@@ -100,7 +111,7 @@ public class SpellTooltip extends UITooltip {
             description = Component.translatable(spell.getDescription()).withStyle(ChatFormatting.GRAY);
         }
 
-        lastShiftState = currentShiftState;
+        lastExtendedState = isExtended;
 
         updateProperties();
         fullBodyText = Component.empty().append(description).append("\n\n").append(properties);
@@ -108,7 +119,7 @@ public class SpellTooltip extends UITooltip {
 
     //IMPL
     private void updateProperties(){
-        if(!lastShiftState){
+        if(!lastExtendedState){
             properties = Component.translatable("gui.tyzs_skills.hold_properties").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
             return;
         }

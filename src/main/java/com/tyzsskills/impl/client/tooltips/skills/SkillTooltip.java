@@ -1,5 +1,6 @@
 package com.tyzsskills.impl.client.tooltips.skills;
 
+import com.tyzsskills.Settings;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.interfaces.ISkill;
 import com.tyzsskills.api.tools.ColorTools;
@@ -24,7 +25,7 @@ public class SkillTooltip extends UITooltip {
     private final ISkill skill;
 
     private int latestCacheVersion = -1;
-    private boolean lastShiftState;
+    private boolean lastExtendedState;
 
     private final UITexture skillIcon;
     private final UIContainer tagContainer;
@@ -81,7 +82,7 @@ public class SkillTooltip extends UITooltip {
         var tagRight = tagContainer.getVisualX() + tagContainer.getVisualWidth();
         var headerRight = Math.round(Math.max(tagRight, titleRight));
 
-        var wrapWidth = Math.max(headerRight - 2, 150);
+        var wrapWidth = Math.max(headerRight - 2, 140);
 
         this.addChild(titleText);
         this.addChild(new UIText(2, 40, () -> fullBodyText, true).withWrapWidth(wrapWidth));
@@ -96,12 +97,12 @@ public class SkillTooltip extends UITooltip {
     //UPDATES
     private void updateData(){
         var currentCacheVersion = cache.getVersion();
-        var currentShiftState = Screen.hasShiftDown();
+        var isExtended = Settings.Client.EXTEND_TOOLTIPS.get() || Screen.hasShiftDown();
 
         var cacheChanged = currentCacheVersion != latestCacheVersion;
-        var shiftChanged = currentShiftState != lastShiftState;
+        var extendChanged = isExtended != lastExtendedState;
 
-        if(!cacheChanged && !shiftChanged) return;
+        if(!cacheChanged && !extendChanged) return;
 
         if(cacheChanged){
             latestCacheVersion = currentCacheVersion;
@@ -117,7 +118,7 @@ public class SkillTooltip extends UITooltip {
             updateTags();
         }
 
-        lastShiftState = currentShiftState;
+        lastExtendedState = isExtended;
 
         updateRequirements();
 
@@ -193,7 +194,7 @@ public class SkillTooltip extends UITooltip {
         var hasInfos = requiredLvl != 0 || !incompatibilities.isEmpty() || !prerequisites.isEmpty();
         if(!hasInfos) {currentRequirements = null; return;}
 
-        if(!lastShiftState){
+        if(!lastExtendedState){
             currentRequirements = Component.translatable("gui.tyzs_skills.requirements").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
             return;
         }

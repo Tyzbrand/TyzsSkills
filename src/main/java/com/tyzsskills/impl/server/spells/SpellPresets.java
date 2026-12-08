@@ -34,7 +34,6 @@ public class SpellPresets {
 
     private static final SpellPrefab VOID_LINK =
             SpellPrefab.builder("void_link", 32)
-                    .withIcon("minecraft:textures/item/ender_pearl.png")
                     .withBehavior(new VoidLinkEffect())
                     .addProperty(new SpellProperty(
                             "cooldown",

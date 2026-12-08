@@ -2,6 +2,7 @@ package com.tyzsskills.impl.client.cache;
 
 import com.tyzsskills.Settings;
 import com.tyzsskills.api.records.LevelData;
+import com.tyzsskills.impl.client.SoundPlayer;
 import com.tyzsskills.impl.client.overlay.MetadataOverlay;
 import com.tyzsskills.impl.server.payloads.UpdatePayloads;
 import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
@@ -138,6 +139,7 @@ public class DataCache {
     }
     public void triggerLevelOverlay(int currentLvl, int spGain){
         getOrCreateStack().addLevel(currentLvl, spGain);
+        SoundPlayer.PlayLevelUpSound();
     }
 
     //Quotas

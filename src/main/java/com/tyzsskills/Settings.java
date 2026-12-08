@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 @ApiStatus.Internal
 public final class Settings {
-    public static final String CONFIG_VERSION = "7.13";
+    public static final String CONFIG_VERSION = "7.15";
 
     private static final Map<String, Setting<?, ?>> SERVER_REGISTRY = new LinkedHashMap<>();
     private static final Collection<Setting<?, ?>> SERVER_REGISTRY_VIEW = Collections.unmodifiableCollection(SERVER_REGISTRY.values());
@@ -129,6 +129,10 @@ public final class Settings {
         public static final BoolSetting CREATIVE_SPELL_CASTS =
                 bool("cast_spells_in_creative", Enums.SettingCategory.SERVER_GENERAL, true)
                         .withComment("Trigger spell casts while in creative.");
+
+        public static final BoolSetting AUTO_CLEAN_FILES =
+                bool("auto_clean_custom_files", Enums.SettingCategory.SERVER_GENERAL, true)
+                        .withComment("Automatically remove unchanged default fields from custom JSON files.");
 
         //DEATH PENALTIES
         public static final FloatSetting DEATH_XP_LOSS =
@@ -278,6 +282,9 @@ public final class Settings {
         public static final IntSetting INVENTORY_Y =
                 integer("inventory_button_y", Enums.SettingCategory.CLIENT_GENERAL, 3, -1000, 1000)
                         .withComment("Inventory button y position.");
+        public static final FloatSetting INVENTORY_SCALE =
+                fl("inventory_button_scale", Enums.SettingCategory.CLIENT_GENERAL, .75f, .1f, 30f)
+                        .withComment("Inventory button scale.");
 
         //OVERLAYS
         public static final BoolSetting OVERLAY_CREATIVE =
@@ -361,6 +368,10 @@ public final class Settings {
         public static final FloatSetting MENU_SCROLL_SPEED =
                 fl("menu_scroll_speed", Enums.SettingCategory.ACCESSIBILITY, 20f, 1f, 100f)
                         .withComment("Scroll bar speed in the menu.");
+
+        public static final BoolSetting EXTEND_TOOLTIPS =
+                bool("auto_extend_tooltips", Enums.SettingCategory.ACCESSIBILITY, false)
+                        .withComment("Skill and Spells tooltips are automatically extended.");
 
         //PERFORMANCES
         public static final BoolSetting RENDER_PLAYER =

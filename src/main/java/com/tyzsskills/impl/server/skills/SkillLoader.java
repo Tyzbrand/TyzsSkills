@@ -32,13 +32,13 @@ public class SkillLoader {
 
     public static @Nullable JsonObject preLoadSkill(JsonObject source, @NotNull String filename, boolean isDefault){
         if (source == null) {
-            ErrorManager.registerSkillError(filename, "file is empty", false);
+            ErrorManager.registerCompError(filename, "file is empty", false);
             return null;
         }
 
         var id = JsonLoadTools.resolveId(source, filename);
         if (id == null) {
-            ErrorManager.registerSkillError(filename, "invalid id", false);
+            ErrorManager.registerCompError(filename, "invalid id", false);
             return null;
         }
 
@@ -59,7 +59,7 @@ public class SkillLoader {
         }
 
         if(!skillQueue.containsKey(id)) {
-            ErrorManager.registerSkillError(filename, "unable to find the skill to overwrite", false);
+            ErrorManager.registerCompError(filename, "unable to find the skill to overwrite", false);
             return null;
         }
 
@@ -87,25 +87,25 @@ public class SkillLoader {
         if(!state) return; //Les skills désactivés ne sont pas chargés
 
         List<Integer> prices = JsonLoadTools.getSafeList(source, "prices", JsonElement::getAsInt);
-        if(prices == null || prices.isEmpty()) {ErrorManager.registerSkillError(id, "invalid price list", false); return;}
+        if(prices == null || prices.isEmpty()) {ErrorManager.registerCompError(id, "invalid price list", false); return;}
         if(prices.size() > Constants.SKILL_MAX_LEVEL) {
-            ErrorManager.registerSkillError(id, String.format("prices list is too long, current : %d, limit : %d", prices.size(), Constants.SKILL_MAX_LEVEL), false); return;
+            ErrorManager.registerCompError(id, String.format("prices list is too long, current : %d, limit : %d", prices.size(), Constants.SKILL_MAX_LEVEL), false); return;
         }
 
         Enums.SkillType type = JsonLoadTools.getSafeEnum(source, "type", Enums.SkillType.class);
-        if(type == null) {ErrorManager.registerSkillError(id, "invalid skill type", false); return;}
+        if(type == null) {ErrorManager.registerCompError(id, "invalid skill type", false); return;}
 
         String category = JsonLoadTools.getSafeElement(source, "category", JsonPrimitive::getAsString);
-        if(category == null) {ErrorManager.registerSkillWarn(id, "invalid category", false); category = "misc";}
+        if(category == null) {ErrorManager.registerCompWarn(id, "invalid category", false); category = "misc";}
 
         String icon = JsonLoadTools.getSafeElement(source, "icon", JsonPrimitive::getAsString);
-        if(icon == null) {ErrorManager.registerSkillWarn(id, "invalid icon", false); icon = "tyzs_skills:textures/gui/skills/default.png";}
+        if(icon == null) {ErrorManager.registerCompWarn(id, "invalid icon", false); icon = "tyzs_skills:textures/gui/skills/default.png";}
 
         String displayName = JsonLoadTools.getSafeElement(source, "displayName", JsonPrimitive::getAsString);
-        if(displayName == null) {ErrorManager.registerSkillWarn(id, "invalid display name", false); displayName = "Unknown skill";}
+        if(displayName == null) {ErrorManager.registerCompWarn(id, "invalid display name", false); displayName = "Unknown skill";}
 
         String description = JsonLoadTools.getSafeElement(source, "description", JsonPrimitive::getAsString);
-        if(description == null) {ErrorManager.registerSkillWarn(id, "invalid description", false); description = "Missing description";}
+        if(description == null) {ErrorManager.registerCompWarn(id, "invalid description", false); description = "Missing description";}
 
         SkillConfiguration config = JsonLoadTools.getSafeObject(source, "config", obj -> parseConfig(obj, id));
         if(config == null) config = new SkillConfiguration();
@@ -113,29 +113,29 @@ public class SkillLoader {
 
         if(type == Enums.SkillType.CUSTOM || type == Enums.SkillType.GENERIC){
             if(!source.has("modifiers")) {
-                ErrorManager.registerSkillError(id, "one modifier is required", false);
+                ErrorManager.registerCompError(id, "one modifier is required", false);
                 return;
             }
 
-            if(!source.get("modifiers").isJsonArray()) {ErrorManager.registerSkillError(id, "invalid modifier structure", false);return;}
+            if(!source.get("modifiers").isJsonArray()) {ErrorManager.registerCompError(id, "invalid modifier structure", false);return;}
 
             var modifiers = new ArrayList<Modifier>();
             var attributeArray = source.getAsJsonArray("modifiers");
             for(var element : attributeArray){
-                if(!element.isJsonObject()) {ErrorManager.registerSkillError(id, "invalid modifier structure", false);return;}
+                if(!element.isJsonObject()) {ErrorManager.registerCompError(id, "invalid modifier structure", false);return;}
 
                 var obj = element.getAsJsonObject();
 
                 var attribute = JsonLoadTools.getSafeElement(obj, "attribute", JsonPrimitive::getAsString);
-                if(attribute == null){ErrorManager.registerSkillError(id, "invalid attribute", false); return;}
+                if(attribute == null){ErrorManager.registerCompError(id, "invalid attribute", false); return;}
 
                 var operation = JsonLoadTools.getSafeEnum(obj, "operation", AttributeModifier.Operation.class);
                 if(operation == null) operation = AttributeModifier.Operation.ADD_VALUE;
 
                 var values = JsonLoadTools.getSafeList(obj, "values", JsonElement::getAsFloat);
-                if(values == null) {ErrorManager.registerSkillError(id, "invalid values", false); return;}
+                if(values == null) {ErrorManager.registerCompError(id, "invalid values", false); return;}
                 if(values.size() < prices.size()) {
-                    ErrorManager.registerSkillError(id, String.format("value set is too small, current : %d, expected : %d", values.size(), prices.size()), false);
+                    ErrorManager.registerCompError(id, String.format("value set is too small, current : %d, expected : %d", values.size(), prices.size()), false);
                     return;
                 }
 
@@ -145,7 +145,7 @@ public class SkillLoader {
                 modifiers.add(new Modifier(attribute, operation, values, unit));
             }
 
-            if(modifiers.isEmpty()) {ErrorManager.registerSkillError(id, "one modifier is required", false); return;}
+            if(modifiers.isEmpty()) {ErrorManager.registerCompError(id, "one modifier is required", false); return;}
 
             //Not to erase JSON tags
             var finalTags = new ArrayList<>(config.tags());
@@ -159,21 +159,21 @@ public class SkillLoader {
         }
 
         if(type == Enums.SkillType.IMMUTABLE){
-            if(!source.has("customValues")) {ErrorManager.registerSkillError(id, "one value set is required", false);return;}
-            if(!source.get("customValues").isJsonObject()) {ErrorManager.registerSkillError(id, "invalid value set structure", false);return;}
+            if(!source.has("customValues")) {ErrorManager.registerCompError(id, "one value set is required", false);return;}
+            if(!source.get("customValues").isJsonObject()) {ErrorManager.registerCompError(id, "invalid value set structure", false);return;}
 
             var valueSet = new HashMap<String, ValueSet>();
             var obj = source.getAsJsonObject("customValues");
             for(var entry : obj.entrySet()){
                 String key = entry.getKey();
 
-                if(!entry.getValue().isJsonObject()){ErrorManager.registerSkillError(id, "invalid value set structure", false);return;}
+                if(!entry.getValue().isJsonObject()){ErrorManager.registerCompError(id, "invalid value set structure", false);return;}
                 var iterationObj = entry.getValue().getAsJsonObject();
 
                 var values = JsonLoadTools.getSafeList(iterationObj, "values", JsonElement::getAsFloat);
-                if(values == null) {ErrorManager.registerSkillError(id, "invalid values", false); return;}
+                if(values == null) {ErrorManager.registerCompError(id, "invalid values", false); return;}
                 if(values.size() < prices.size()) {
-                    ErrorManager.registerSkillError(id, String.format("value set is too small, current : %d, expected : %d", values.size(), prices.size()), false);
+                    ErrorManager.registerCompError(id, String.format("value set is too small, current : %d, expected : %d", values.size(), prices.size()), false);
                     return;
                 }
 
@@ -183,7 +183,7 @@ public class SkillLoader {
                 valueSet.put(key, new ValueSet(values, unit));
             }
 
-            if(valueSet.isEmpty()){ErrorManager.registerSkillError(id, "one value set is required", false);return;}
+            if(valueSet.isEmpty()){ErrorManager.registerCompError(id, "one value set is required", false);return;}
 
             SkillManager.registerSkill(new Skill(true, id, prices, type, category,
                     icon, displayName, description, null, valueSet, config));
@@ -225,7 +225,7 @@ public class SkillLoader {
             for(var id : rawTags){
                 var tag = TagRegistry.getTag(id);
                 if(tag != null) tags.add(tag);
-                else ErrorManager.registerSkillWarn(skillId, String.format("unknown tag '%s'", id), false);
+                else ErrorManager.registerCompWarn(skillId, String.format("unknown tag '%s'", id), false);
             }
         }
         if(tags != null && !tags.isEmpty()) skillConfig.withTags(tags);
@@ -263,14 +263,14 @@ public class SkillLoader {
                 configObject.remove("skillPrerequisites");
                 configObject.add("skillPrerequisites", newPrerequisites);
 
-                ErrorManager.registerSkillWarn(skillId, "the field 'skillPrerequisite' has a new format: {skillID, requiredLevel}", false);
+                ErrorManager.registerCompWarn(skillId, "the field 'skillPrerequisite' has a new format: {skillID, requiredLevel}", false);
             }
         }
 
         //MIGRATION FOR MAXIMUM LEVEL: Removal
         if(source.has("maximumLevel")){
             source.remove("maximumLevel");
-            ErrorManager.registerSkillWarn(skillId, "the field 'maximumLevel' is obsolete", false);
+            ErrorManager.registerCompWarn(skillId, "the field 'maximumLevel' is obsolete", false);
         }
     }
 

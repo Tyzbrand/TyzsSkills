@@ -17,6 +17,11 @@ public interface ITyzsSkillsCommonRegistration {
      */
     void registerSkill(@NotNull SkillPrefab prefab);
 
+    /**
+     * Registers a custom spell into the mod.
+     * This method handles both providing the default fallback JSON data for the disk and registering the associated logic.
+     * @param prefab A {@link SpellPrefab} containing all the spell's definitions, including its properties behavior.
+     */
     void registerSpell(@NotNull SpellPrefab prefab);
 
 

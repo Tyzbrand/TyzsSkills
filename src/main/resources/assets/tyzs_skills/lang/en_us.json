@@ -64,7 +64,7 @@
   "stag.tyzs_skills.attribute" : "attribute",
   "stag.tyzs_skills.sneak_prevention" : "sneak to bypass",
 
-  "button.tyzs_skills.inventory_btn": "Open Skill Menu",
+  "button.tyzs_skills.inventory_btn": "Skill Menu",
 
   "key.categories.tyzs_skills": "Tyz's Skills",
   "key.tyzs_skills.open_menu": "Open Skill Menu",

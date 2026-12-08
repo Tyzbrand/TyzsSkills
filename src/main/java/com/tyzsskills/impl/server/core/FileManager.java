@@ -6,6 +6,7 @@ import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.model.SkillConfiguration;
 import com.tyzsskills.api.records.SkillPrefab;
 import com.tyzsskills.api.records.SpellPrefab;
+import com.tyzsskills.api.records.SpellProperty;
 import com.tyzsskills.api.tools.JsonLoadTools;
 import com.tyzsskills.impl.server.Level.LevelManager;
 import com.tyzsskills.impl.server.Level.LevelPoolPreset;
@@ -39,6 +40,7 @@ public class FileManager {
             .registerTypeAdapter(Skill.class, Skill.SKILL_SERIALIZER)
             .registerTypeAdapter(SkillConfiguration.class, SkillConfiguration.CONFIG_SERIALIZER)
             .registerTypeAdapter(Spell.class, Spell.SPELL_SERIALIZER)
+            .registerTypeAdapter(SpellProperty.class, SpellProperty.SERIALIZER)
             .create();
 
     private static final List<SkillPrefab> skillPrefabQueue = new ArrayList<>();
@@ -289,7 +291,7 @@ public class FileManager {
             }
 
             if(customElem.isJsonArray()) {
-                ErrorManager.registerSkillWarn(String.valueOf(customFile.getFileName()), "legacy array format detected, loaded as OVERWRITE", false);
+                ErrorManager.registerCompWarn(String.valueOf(customFile.getFileName()), "legacy array format detected, loaded as OVERWRITE", false);
                 action.accept(customElem.getAsJsonArray());
                 return;
             }
@@ -357,7 +359,7 @@ public class FileManager {
         var parsed = JsonLoadTools.getSafeEnum(obj, "behavior", Enums.FileBehavior.class);
         if(parsed != null) return parsed;
 
-        ErrorManager.registerSkillWarn(filename, "invalid behavior (expected MERGE or OVERWRITE), defaulting to OVERWRITE", false);
+        ErrorManager.registerCompWarn(filename, "invalid behavior (expected MERGE or OVERWRITE), defaulting to OVERWRITE", false);
         return Enums.FileBehavior.OVERWRITE;
     }
     private static @NotNull JsonObject stripMetaKeys(@NotNull JsonObject obj) {

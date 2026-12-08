@@ -3,6 +3,7 @@ package com.tyzsskills.impl.server.core;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import com.tyzsskills.Settings;
 import com.tyzsskills.api.tools.JsonLoadTools;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -131,6 +132,7 @@ public class JsonCleaner {
 
     //Utils
     private static boolean isLocked(@NotNull JsonObject obj) {
+        if (!Settings.Server.AUTO_CLEAN_FILES.get()) return true;
         var lock = JsonLoadTools.getSafeElement(obj, "lock", JsonPrimitive::getAsBoolean);
         return lock != null && lock;
     }

@@ -19,4 +19,9 @@ public class XpWrapper implements IXpManager {
 
     @Override
     public void resetXp(@NotNull ServerPlayer player) {XpManager.resetXp(player);}
+
+    @Override
+    public boolean earnXp(@NotNull ServerPlayer player, float rawAmount) {
+        return XpManager.earnXp(player, rawAmount);
+    }
 }

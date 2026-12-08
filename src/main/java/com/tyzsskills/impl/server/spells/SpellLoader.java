@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.tyzsskills.api.records.SpellProperty;
 import com.tyzsskills.api.tools.JsonLoadTools;
+import com.tyzsskills.impl.server.core.ErrorManager;
 import com.tyzsskills.impl.server.core.JsonCleaner;
 import com.tyzsskills.impl.server.core.JsonMerger;
 import org.jetbrains.annotations.NotNull;
@@ -20,13 +21,13 @@ public class SpellLoader {
 
     public static @Nullable JsonObject preloadSpell(JsonObject source, @NotNull String filename, boolean isDefault) {
         if (source == null) {
-            //ErrorManager.registerSkillError(filename, "file is empty", false);
+            ErrorManager.registerCompError(filename, "file is empty", false);
             return null;
         }
 
         var id = JsonLoadTools.resolveId(source, filename);
         if (id == null) {
-            //ErrorManager.registerSkillError(filename, "invalid id", false);
+            ErrorManager.registerCompError(filename, "invalid id", false);
             return null;
         }
 
@@ -36,7 +37,7 @@ public class SpellLoader {
         }
 
         if(!spellQueue.containsKey(id)) {
-            //ErrorManager.registerSkillError(filename, "unable to find the spell to overwrite", false);
+            ErrorManager.registerCompError(filename, "unable to find the spell to overwrite", false);
             return null;
         }
 
@@ -61,7 +62,7 @@ public class SpellLoader {
         else if (!state) return;
 
         Integer price = JsonLoadTools.getSafeElement(source, "price", JsonPrimitive::getAsInt);
-        if(price == null) {/*ErrorManager.registerSkillError(id, "invalid modifier structure");*/return;}
+        if(price == null) {ErrorManager.registerCompError(id, "invalid price structure", false);return;}
 
         String icon = JsonLoadTools.getSafeElement(source, "icon", JsonPrimitive::getAsString);
         if(icon == null) icon = "tyzs_skills:textures/gui/spells/default.png";
@@ -74,29 +75,37 @@ public class SpellLoader {
 
 
         if(!source.has("properties") || !source.get("properties").isJsonArray()) {
-            /*ErrorManager.registerSkillError(id, "invalid modifier structure");*/return;}
+            ErrorManager.registerCompError(id, "invalid properties structure", false);
+            return;
+        }
 
         var properties = new ArrayList<SpellProperty>();
         boolean hasCooldown = false;
 
         var propertiesArray = source.getAsJsonArray("properties");
         for(var property : propertiesArray){
-            if(!property.isJsonObject()) {/*ErrorManager.registerSkillError(id, "invalid modifier structure");*/continue;}
+            if(!property.isJsonObject()) {ErrorManager.registerCompError(id, "invalid property structure", false); continue;}
 
             var obj = property.getAsJsonObject();
 
             String key = JsonLoadTools.getSafeElement(obj, "key", JsonPrimitive::getAsString);
-            if(key == null) /*REGISTER AN ERROR*/continue;
+            if(key == null) continue;
             if(key.equals("cooldown")) hasCooldown = true;
 
             Float baseValue = JsonLoadTools.getSafeElement(obj, "baseValue", JsonPrimitive::getAsFloat);
             if(baseValue == null) baseValue = 0f;
 
             List<Integer> prices = JsonLoadTools.getSafeList(obj, "prices", JsonElement::getAsInt);
-            if(prices == null) /*REGISTER AN ERROR*/continue;
+            if(prices == null) {
+                ErrorManager.registerPropertyError(id, key, "invalid price structure", false);
+                continue;
+            }
 
             List<Float> values = JsonLoadTools.getSafeList(obj, "values", JsonElement::getAsFloat);
-            if(values == null || values.size() < prices.size()) /*REGISTER AN ERROR*/continue;
+            if(values == null || values.size() < prices.size()) {
+                ErrorManager.registerPropertyError(id, key, "invalid values structure", false);
+                continue;
+            }
 
             String propDisplayName = JsonLoadTools.getSafeElement(obj, "displayName", JsonPrimitive::getAsString);
             if(propDisplayName == null) propDisplayName = "Unknown property";
@@ -109,7 +118,11 @@ public class SpellLoader {
 
             properties.add(new SpellProperty(key, id, prices, baseValue, values, propDisplayName, propDescription, propUnit));
         }
-        if(!hasCooldown) /*REGISTER AN ERROR*/return;
+        if(!hasCooldown) {
+            ErrorManager.registerCompError(id, "missing cooldown property", false);
+            return;
+        }
+
         SpellManager.registerSpell(new Spell(true, id, price, icon, displayName, description, properties));
     }
 }

@@ -1,98 +1,98 @@
 package com.tyzsskills.impl.client.models;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.Settings;
 import com.tyzsskills.Tyzsskills;
-import com.tyzsskills.impl.client.SoundPlayer;
+import com.tyzsskills.api.Enums;
+import com.tyzsskills.impl.client.Styles;
+import com.tyzsskills.impl.client.screen.MainMenu;
+import com.tyzsskills.integration.ui.models.UIContainer;
+import com.tyzsskills.integration.ui.models.UIImage;
+import com.tyzsskills.integration.ui.models.UIImageButton;
+import com.tyzsskills.integration.ui.models.UITooltip;
+import com.tyzsskills.integration.ui.records.UIStyles;
+import com.tyzsskills.integration.ui.records.UITexture;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-public class InventoryButton extends AbstractWidget {
+public class InventoryButton extends UIContainer {
+    private static final UITexture ICON =
+            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/crown.png"), 18, 18);
+
+    private static final UIStyles.ImageStyle ICON_STYLE =
+            new UIStyles.ImageStyle(16, 15, 1, 2, ICON);
+
+    private static final UIStyles.ButtonStyle BUTTON =
+            new UIStyles.ButtonStyle(24, 24, 137, 353, 161, 353, Styles.MAIN_TEXTURE);
 
 
-    private static final ResourceLocation TEXTURE_NORMAL = ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/background.png");
+    private final int screenWidth, screenHeight;
+    private int dragOffsetX = 0, dragOffsetY = 0;
 
-    private final Runnable onPress;
-    private boolean isDragging = false;
-    private int dragOffsetX = 0;
-    private int dragOffsetY = 0;
+    private boolean isDragging;
 
-    public InventoryButton(int x, int y, Runnable onPress) {
-        super(x, y, 20, 19, Component.literal("Skills Button"));
-        this.onPress = onPress;
+    public InventoryButton(int x, int y, int screenWidth, int screenHeight){
+        super(clampX(x, screenWidth), clampY(y, screenHeight));
+
+        this.screenWidth = screenWidth;
+        this.screenHeight = screenHeight;
+
+        var tooltip = new UITooltip(Component.translatable("button.tyzs_skills.inventory_btn"));
+        this.addChild(new UIImageButton(0, 0, () -> BUTTON, this::openMenu)
+                .withTooltip(() -> isDragging ? null : tooltip)
+                .withScale(Settings.Client.INVENTORY_SCALE.get(), Enums.ScalePivot.TOP_LEFT));
+
+        this.addChild(new UIImage(3, 3, () -> ICON_STYLE)
+                .withShadow(.5f)
+                .withScale(Settings.Client.INVENTORY_SCALE.get(), Enums.ScalePivot.TOP_LEFT));
+
+        this.updatePosition(0, 0);
     }
 
     @Override
-    public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        if (this.isDragging) {
-            this.setX(mouseX - this.dragOffsetX);
-            this.setY(mouseY - this.dragOffsetY);
-        }
+    protected boolean onDrag(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (!isDragging || button != 1) return false;
 
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        int newX = clampX((int) mouseX - dragOffsetX, screenWidth);
+        int newY = clampY((int) mouseY - dragOffsetY, screenHeight);
 
-        guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
-
-
-        int currentU = this.isHovered ? 256 : 232;
-
-
-        guiGraphics.blit(TEXTURE_NORMAL, this.getX(), this.getY(), currentU, 211, 20, 19, 325, 325);
-
-        guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
-        RenderSystem.disableBlend();
-
-        if (this.isHovered() && !this.isDragging) {
-            guiGraphics.renderTooltip(Minecraft.getInstance().font,
-                    Component.translatable("button.tyzs_skills.inventory_btn"), mouseX, mouseY);
-        }
+        setOffsets(newX, newY);
+        updatePosition(0, 0);
+        return true;
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (this.isHoveredOrFocused()) {
-            if (button == 1) {
-                this.isDragging = true;
-                this.dragOffsetX = (int) (mouseX - this.getX());
-                this.dragOffsetY = (int) (mouseY - this.getY());
-                this.playDownSound(Minecraft.getInstance().getSoundManager());
-                return true;
-            } else if (button == 0) {
-                this.playDownSound(Minecraft.getInstance().getSoundManager());
-                this.onPress.run();
-                return true;
-            }
-        }
-        return false;
+    protected boolean onRelease(double mouseX, double mouseY, int button) {
+        if (!isDragging || button != 1) return false;
+
+        isDragging = false;
+        Settings.Client.INVENTORY_X.set(getOffsetX());
+        Settings.Client.INVENTORY_Y.set(getOffsetY());
+        Settings.Client.saveSettings();
+        return true;
     }
 
-    @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (this.isDragging) {
-            this.isDragging = false;
-            Settings.Client.INVENTORY_X.set(this.getX());
-            Settings.Client.INVENTORY_Y.set(this.getY());
-            Settings.Client.saveSettings();
-            return true;
-        }
-        return false;
+
+    public boolean tryStartDrag(int mouseX, int mouseY) {
+        if (!isVisible() || !isInteractive() || !isHovering(mouseX, mouseY)) return false;
+
+        this.isDragging = true;
+        this.dragOffsetX = mouseX - getRawX();
+        this.dragOffsetY = mouseY - getRawY();
+        return true;
     }
 
-    @Override
-    protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
-        this.defaultButtonNarrationText(narrationElementOutput);
+
+    private boolean openMenu(){
+        Minecraft.getInstance().setScreen(new MainMenu());
+        return true;
     }
 
-    @Override
-    public void playDownSound(SoundManager handler) {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if(player != null) SoundPlayer.PlayUIClick();
+    private static int clampX(int x, int screenWidth){
+        return Math.clamp(x, 0, Math.max(0, screenWidth - BUTTON.width()));
+    }
+
+    private static int clampY(int y, int screenHeight){
+        return Math.clamp(y, 0, Math.max(0, screenHeight - BUTTON.height()));
     }
 }

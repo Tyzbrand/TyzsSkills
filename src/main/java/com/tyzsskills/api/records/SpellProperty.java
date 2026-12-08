@@ -1,5 +1,7 @@
 package com.tyzsskills.api.records;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonSerializer;
 import net.minecraft.network.FriendlyByteBuf;
 
 import java.util.ArrayList;
@@ -80,4 +82,17 @@ public record SpellProperty(String key, String spellId, List<Integer> prices, fl
 
         return new SpellProperty(readKey, readSkillId, readPrices, readBaseValue, readValues, readDisplayName, readDescription, readUnit);
     }
+
+    //JSON
+    public static final JsonSerializer<SpellProperty> SERIALIZER = (src, typeOfSrc, ctx) -> {
+        var obj = new JsonObject();
+        obj.addProperty("key", src.key());
+        obj.add("prices", ctx.serialize(src.prices()));
+        obj.addProperty("baseValue", src.baseValue());
+        obj.add("values", ctx.serialize(src.values()));
+        obj.addProperty("displayName", src.displayName());
+        obj.addProperty("description", src.description());
+        obj.addProperty("unit", src.unit());
+        return obj;
+    };
 }

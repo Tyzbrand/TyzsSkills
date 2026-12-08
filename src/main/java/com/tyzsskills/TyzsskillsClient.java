@@ -5,8 +5,6 @@ import com.tyzsskills.api.events.client.TyzsSkillsClientSetupEvent;
 import com.tyzsskills.impl.client.active.SortingManager;
 import com.tyzsskills.impl.client.cache.ClientCache;
 import com.tyzsskills.impl.client.key.Keybinds;
-import com.tyzsskills.impl.client.models.InventoryButton;
-import com.tyzsskills.impl.client.screen.MainMenu;
 import com.tyzsskills.impl.client.wrappers.TyzsSkillsClientRegistrationWrapper;
 import com.tyzsskills.impl.server.core.ErrorManager;
 import com.tyzsskills.impl.server.mob_effects.ReprieveMobEffect;
@@ -16,10 +14,6 @@ import com.tyzsskills.integration.ui.records.UITexture;
 import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
 import com.tyzsskills.integration.ui.renderers.UIShadowRenderer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
@@ -101,40 +95,6 @@ public class TyzsskillsClient {
         var player = Minecraft.getInstance().player;
         if(player == null) return;
         if(ReprieveMobEffect.isAffected(player)) event.setCanceled(true);
-    }
-
-    @SubscribeEvent
-    public static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (event.getScreen() instanceof InventoryScreen || event.getScreen() instanceof CreativeModeInventoryScreen) {
-
-            if(!Settings.Client.INVENTORY_BUTTON.get()) return;
-
-            AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) event.getScreen();
-
-            int savedX = Settings.Client.INVENTORY_X.get();
-            int savedY = Settings.Client.INVENTORY_Y.get();
-
-            InventoryButton myButton = new InventoryButton(
-                    savedX,
-                    savedY,
-                    () -> Minecraft.getInstance().setScreen(new MainMenu())
-
-            );
-
-            if (savedX == 10 && savedY == 10) {
-                boolean overlap = event.getListenersList().stream()
-                        .filter(l -> l instanceof AbstractWidget)
-                        .map(l -> (AbstractWidget) l)
-                        .anyMatch(w -> w.getX() < savedX + 20 && w.getX() + w.getWidth() > savedX
-                                && w.getY() < savedY + 20 && w.getY() + w.getHeight() > savedY);
-
-                if (overlap) {
-                    myButton.setX(screen.getGuiLeft() + screen.getXSize() + 5);
-                    myButton.setY(screen.getGuiTop() + 5);
-                }
-            }
-            event.addListener(myButton);
-        }
     }
 
     //UTILS

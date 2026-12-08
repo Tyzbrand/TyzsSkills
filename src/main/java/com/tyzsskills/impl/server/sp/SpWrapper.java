@@ -20,4 +20,9 @@ public class SpWrapper implements ISpManager {
 
     @Override
     public void resetSp(@NotNull ServerPlayer player) {SpManager.resetSp(player);}
+
+    @Override
+    public int earnSp(@NotNull ServerPlayer player, int rawAmount) {
+        return SpManager.earnSp(player, rawAmount);
+    }
 }

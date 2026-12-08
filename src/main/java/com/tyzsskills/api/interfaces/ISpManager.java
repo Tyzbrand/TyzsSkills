@@ -40,5 +40,12 @@ public interface ISpManager {
      */
     void resetSp(@NotNull ServerPlayer player);
 
+    /**
+     * Way to add sp to players using default gameplay rules (multipliers, quotas, attributes...).
+     * @param rawAmount Raw amount of sp, without any multiplier.
+     * @return The actual amount added, taking quotas into account.
+     */
+    int earnSp(@NotNull ServerPlayer player, int rawAmount);
+
 
 }

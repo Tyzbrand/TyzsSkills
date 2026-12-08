@@ -83,10 +83,21 @@ public class ErrorManager {
         errors.add(message);
     }
 
-    public static void registerSkillError(@NotNull String source, @NotNull String error, boolean isClient){
+    public static void registerCompError(@NotNull String source, @NotNull String error, boolean isClient){
         var message = HEADER.copy().withStyle(ERROR)
                 .append(Component.literal("Error in ").withStyle(ERROR))
                 .append(Component.literal("[" + source + "]").withStyle(ID))
+                .append(Component.literal(": " + error + ".").withStyle(ChatFormatting.WHITE));
+
+        var errors = isClient ? CLIENT_ERRORS : SERVER_ERRORS;
+        errors.add(message);
+    }
+
+    public static void registerPropertyError(@NotNull String spellSource, @NotNull String propertyKey, @NotNull String error, boolean isClient){
+        var message = HEADER.copy().withStyle(ERROR)
+                .append(Component.literal("Error with property ").withStyle(ERROR))
+                .append(Component.literal("' " + propertyKey + "'").withStyle(ID))
+                .append(Component.literal(" [" + spellSource + "]").withStyle(ID))
                 .append(Component.literal(": " + error + ".").withStyle(ChatFormatting.WHITE));
 
         var errors = isClient ? CLIENT_ERRORS : SERVER_ERRORS;
@@ -105,7 +116,7 @@ public class ErrorManager {
     }
 
 
-    public static void registerSkillWarn(@NotNull String source, @NotNull String warn, boolean isClient){
+    public static void registerCompWarn(@NotNull String source, @NotNull String warn, boolean isClient){
         var message = HEADER.copy().withStyle(WARNING)
                 .append(Component.literal("Warn in ").withStyle(WARNING))
                 .append(Component.literal("[" + source + "]").withStyle(ID))
