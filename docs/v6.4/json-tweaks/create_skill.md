@@ -16,11 +16,15 @@ layout:
     visible: true
   tags:
     visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - json
 ---
 
-# Create a Custom Skill for Tyz's Skills 6.4+
+# Create a Custom Skill with Tyz's Skills
 
 ## Disclaimer
 

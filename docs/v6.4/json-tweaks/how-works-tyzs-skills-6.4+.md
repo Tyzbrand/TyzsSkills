@@ -16,11 +16,15 @@ layout:
     visible: true
   tags:
     visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - json
 ---
 
-# How  Works Tyz's Skills 6.4+
+# How Tyz's Skills Works
 
 ## JSON Architecture
 
@@ -57,6 +61,8 @@ This folder is **never modified or cleared** by the mod.&#x20;
 It acts as an **override layer**. Any file placed here with a matching identifier will be loaded _instead_ of the default one.
 {% endcolumn %}
 {% endcolumns %}
+
+
 
 
 
