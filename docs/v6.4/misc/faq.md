@@ -56,7 +56,7 @@ Here you'll find <mark style="color:violet;">**answers**</mark> to the most <mar
 
 <summary><i class="fa-message-question" style="color:blue;">:message-question:</i>  How configurable is the mod?</summary>
 
-<i class="fa-message-dots" style="color:blue;">:message-dots:</i>  The mod is <mark style="color:violet;">**99%**</mark> Data-Driven. It means that you can configure <mark style="color:violet;">**almost everything**</mark> you want! ([more details](../))
+<i class="fa-message-dots" style="color:blue;">:message-dots:</i>  The mod is <mark style="color:violet;">**99%**</mark> Data-Driven. It means that you can configure <mark style="color:violet;">**almost everything**</mark> you want! ([more details](../..))
 
 </details>
 
@@ -64,7 +64,7 @@ Here you'll find <mark style="color:violet;">**answers**</mark> to the most <mar
 
 <summary><i class="fa-message-question" style="color:blue;">:message-question:</i>  Can I create an addon?</summary>
 
-<i class="fa-message-dots" style="color:blue;">:message-dots:</i>  Sure! The mod includes an <mark style="color:violet;">**API**</mark> you can use to build clean, <mark style="color:violet;">**native addons**</mark>. ([more details](../#java-api))
+<i class="fa-message-dots" style="color:blue;">:message-dots:</i>  Sure! The mod includes an <mark style="color:violet;">**API**</mark> you can use to build clean, <mark style="color:violet;">**native addons**</mark>. ([more details](../..#java-api))
 
 </details>
 
@@ -72,7 +72,7 @@ Here you'll find <mark style="color:violet;">**answers**</mark> to the most <mar
 
 <summary><i class="fa-message-question" style="color:blue;">:message-question:</i>  Is the mod compatible with KubeJS?</summary>
 
-<i class="fa-message-dots" style="color:blue;">:message-dots:</i>  <mark style="color:violet;">**Fully**</mark>. It features dedicated <mark style="color:violet;">**events**</mark>, <mark style="color:violet;">**bindings**</mark>, and <mark style="color:violet;">**classes**</mark> for KubeJS integration. ([more details](../#kubejs-integration))
+<i class="fa-message-dots" style="color:blue;">:message-dots:</i>  <mark style="color:violet;">**Fully**</mark>. It features dedicated <mark style="color:violet;">**events**</mark>, <mark style="color:violet;">**bindings**</mark>, and <mark style="color:violet;">**classes**</mark> for KubeJS integration. ([more details](../..#kubejs-integration))
 
 </details>
 
