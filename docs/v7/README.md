@@ -1,5 +1,5 @@
 ---
-description: Start with Tyz's Skills 6.4+
+description: Start with Tyz's Skills 7.0+
 ---
 
 # Get Started
