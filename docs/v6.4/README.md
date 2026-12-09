@@ -43,7 +43,7 @@ What you can configure via JSON:
 * <mark style="color:purple;">**Leveling & Scaling**</mark>: Balance how much XP is required per level and customize the rewards gained upon leveling up.
 * <mark style="color:purple;">**Categories**</mark>: Create new GUI tabs or modify existing ones to structure your experience your way.
 
-<p align="right"><a href="/broken/pages/xz7QxY9rDt2akUuDjPwm" class="button primary" data-icon="file-brackets-curly">Start with JSON</a></p>
+<p align="right"><a href="https://app.gitbook.com/s/63l8vhdCT54I7hoStwuK/json-tweaks" class="button primary" data-icon="file-brackets-curly">Start with JSON</a></p>
 
 ***
 
@@ -59,7 +59,7 @@ What you can achieve via KubeJS:
 * Read and modify <mark style="color:violet;">**player data**</mark> (SP, XP, levels) on both the <mark style="color:violet;">**client**</mark> and <mark style="color:violet;">**server**</mark> side.
 * Listen and react to specific <mark style="color:violet;">**mod events**</mark> (such as <mark style="color:violet;">**purchasing**</mark>, <mark style="color:violet;">**refunding**</mark>, <mark style="color:violet;">**earning XP**</mark><mark style="color:$primary;">**...**</mark>) to trigger custom code.
 
-<p align="right"><a href="/broken/pages/lq0LTUZHBsw6jmqgsifw" class="button primary" data-icon="square-js">Start with KubeJS</a></p>
+<p align="right"><a href="https://app.gitbook.com/s/63l8vhdCT54I7hoStwuK/kubejs" class="button primary" data-icon="square-js">Start with KubeJS</a></p>
 
 ***
 

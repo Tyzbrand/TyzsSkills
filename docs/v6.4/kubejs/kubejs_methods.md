@@ -15,11 +15,15 @@ layout:
     visible: true
   tags:
     visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
 tags:
   - js
 ---
 
-# Use KubeJS binding to change and access data for Tyz's Skills 6.2+
+# Use KubeJS binding to change and access data for Tyz's Skills
 
 You can also change and access data (sp amount, xp amount, skill lvl, skill list...) and trigger mechanics (purchase, refund...) by using the `TyzsSkills` global binding.
 
