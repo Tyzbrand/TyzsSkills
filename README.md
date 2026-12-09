@@ -1,4 +1,4 @@
-<img width="2048" height="990" alt="TITLE_BASE" src="https://github.com/user-attachments/assets/38693032-fc5d-4bd0-a24a-5158dbad8b0e" />
+<img width="951" height="582" alt="title-proche" src="https://github.com/user-attachments/assets/c53e7c62-d813-4376-b65d-280495c81764" />
 
 
 [![CurseForge](https://img.shields.io/badge/CurseForge-Download-orange.svg)](https://www.curseforge.com/minecraft/mc-mods/tyzs-skills) [![Modrinth](https://img.shields.io/badge/Modrinth-Download-00AF5C.svg)](https://modrinth.com/mod/tyzs-skills) [![Discord](https://img.shields.io/badge/Discord-Join-5865F2.svg)](https://discord.com/invite/NxCBfqGZKx)  [![Documentation](https://img.shields.io/badge/Documentation-GitBook-blue?style=flat)](https://tyzbrand.gitbook.io/docs.tyzs_skills/) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5f5f.svg)](https://ko-fi.com/tyzbrand) [![](https://jitpack.io/v/Tyzbrand/TyzsSkills.svg)](https://jitpack.io/#Tyzbrand/TyzsSkills) 
@@ -31,7 +31,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    implementation 'com.github.Tyzbrand:TyzsSkills:7.0.0b1'
+    implementation 'com.github.Tyzbrand:TyzsSkills:7.0.0'
 }
 ```
 
@@ -40,7 +40,7 @@ Add this to your `neoforge.mods.toml` for the dependency
 [[dependencies.your_mod_id]]
     modId="tyzs_skills"
     mandatory=true
-    versionRange="[7.0.0b1,)"
+    versionRange="[7.0.0,)"
     ordering="AFTER"
     side="BOTH"
 ```
