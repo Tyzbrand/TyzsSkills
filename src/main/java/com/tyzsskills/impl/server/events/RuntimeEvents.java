@@ -4,14 +4,14 @@ import com.tyzsskills.Settings;
 import com.tyzsskills.Tyzsskills;
 import com.tyzsskills.api.events.skills.SkillLoadEvent;
 import com.tyzsskills.impl.server.Level.LevelManager;
-import com.tyzsskills.impl.server.core.CompatibilityManager;
-import com.tyzsskills.impl.server.core.DeathPenaltiesManager;
-import com.tyzsskills.impl.server.core.ErrorManager;
-import com.tyzsskills.impl.server.core.FileManager;
 import com.tyzsskills.impl.server.attachments.BlockMarker;
 import com.tyzsskills.impl.server.attachments.PlayerData;
 import com.tyzsskills.impl.server.categories.CategoryLoader;
 import com.tyzsskills.impl.server.commands.MainCommand;
+import com.tyzsskills.impl.server.core.CompatibilityManager;
+import com.tyzsskills.impl.server.core.DeathPenaltiesManager;
+import com.tyzsskills.impl.server.core.ErrorManager;
+import com.tyzsskills.impl.server.core.FileManager;
 import com.tyzsskills.impl.server.debug.Repair;
 import com.tyzsskills.impl.server.effects.GenericEffects;
 import com.tyzsskills.impl.server.payloads.PayloadSecurity;
@@ -80,13 +80,13 @@ public class RuntimeEvents {
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event){
         if(!(event.getEntity() instanceof ServerPlayer player)) return;
 
+        PacketDistributor.sendToPlayer(player, UpdatePayloads.getInitPayload(player));
+
         CompatibilityManager.processMigration(player);
         CompatibilityManager.processMigrationV2(player);
         CompatibilityManager.processMigrationV4(player);
 
         Repair.repair(player);
-
-        PacketDistributor.sendToPlayer(player, UpdatePayloads.getInitPayload(player));
 
         if (player.hasPermissions(2) && ErrorManager.hasErrorsOrWarns(false)) {
             ErrorManager.printErrors(player, false);

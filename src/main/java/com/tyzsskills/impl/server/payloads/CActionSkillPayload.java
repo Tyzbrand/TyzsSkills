@@ -6,7 +6,6 @@ import com.tyzsskills.impl.server.skills.SkillManager;
 import com.tyzsskills.impl.server.sp.SpManager;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -35,10 +34,7 @@ public record CActionSkillPayload(String id, Enums.SkillAction actionType) imple
         ctx.enqueueWork(() -> {
 
             if(ctx.player() instanceof ServerPlayer player){
-                if(PayloadSecurity.isSpamming(player)) {
-                    player.sendSystemMessage(Component.literal("ANTI DDOS"));
-                    return;
-                }
+                if(PayloadSecurity.isSpamming(player)) return;
 
                 var skill = SkillManager.getSkill(payload.id());
                 if(skill == null) return;

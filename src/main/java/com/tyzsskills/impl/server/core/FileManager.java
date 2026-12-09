@@ -354,7 +354,7 @@ public class FileManager {
         writeFile(obj, path, fileName);
     }
     private static @NotNull Enums.FileBehavior resolveBehavior(@NotNull JsonObject obj, @NotNull String filename) {
-        if(!obj.has("behavior")) return Enums.FileBehavior.MERGE;
+        if(!obj.has("behavior")) return Enums.FileBehavior.OVERWRITE;
 
         var parsed = JsonLoadTools.getSafeEnum(obj, "behavior", Enums.FileBehavior.class);
         if(parsed != null) return parsed;

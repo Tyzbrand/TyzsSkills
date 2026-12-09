@@ -75,11 +75,14 @@ public class SpellManager {
             NeoForge.EVENT_BUS.post(preEvent);
             if(preEvent.isCanceled()) return false;
 
-            if(setPropertyLevelInternal(player, property, currentLvl + 1, true)) {
-                SpManager.tryRemoveSp(player, price);
-                NeoForge.EVENT_BUS.post(new SpellPropertyPurchaseEvent.Post(player, spell, property, currentLvl, currentLvl+1));
-                return true;
+            if(price > 0 && !SpManager.tryRemoveSp(player, price)) return false;
+
+            if(!setPropertyLevelInternal(player, property, currentLvl + 1, true)) {
+                if(price > 0) SpManager.tryAddSp(player, price);
+                return false;
             }
+            NeoForge.EVENT_BUS.post(new SpellPropertyPurchaseEvent.Post(player, spell, property, currentLvl, currentLvl + 1));
+            return true;
         }
         return false;
     }
@@ -96,11 +99,10 @@ public class SpellManager {
             NeoForge.EVENT_BUS.post(preEvent);
             if(preEvent.isCanceled()) return false;
 
-            SpManager.tryRemoveSp(player, price);
+            if(price > 0 && !SpManager.tryRemoveSp(player, price)) return false;
 
             player.getData(PlayerData.DATA).purchaseSpell(spell.getId());
             PacketDistributor.sendToPlayer(player, new UpdatePayloads.SpellPurchasePayload(spell.getId(), true));
-
             NeoForge.EVENT_BUS.post(new SpellPurchaseEvent.Post(player, spell));
             return true;
         }

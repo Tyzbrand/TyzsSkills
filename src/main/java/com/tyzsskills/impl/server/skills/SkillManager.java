@@ -68,22 +68,25 @@ public class SkillManager {
         for(var skill : SKILL_COLLECTION.values()) setSkillLevelInternal(player, skill, 0, false);
     }
     public static boolean tryBuySkill(@NotNull ServerPlayer player, @NotNull ISkill skill) {
-        int currentLvl = getSkillLevel(player, skill);
+        var currentLvl = getSkillLevel(player, skill);
 
-        if(SkillRules.canBuy(getSkillContext(player, skill), getPlayerContext(player), Settings.Server.PURCHASE_SYSTEM.get())){
-            var price = skill.getPrices().get(currentLvl);
+        if(!SkillRules.canBuy(getSkillContext(player, skill), getPlayerContext(player), Settings.Server.PURCHASE_SYSTEM.get()))
+            return false;
 
-            var event = new SkillPurchaseEvent.Pre(player, skill, currentLvl, currentLvl + 1);
-            NeoForge.EVENT_BUS.post(event);
-            if(event.isCanceled()) return false;
+        var price = skill.getPrices().get(currentLvl);
 
-            if(setSkillLevelInternal(player, skill, currentLvl + 1, true)) {
-                SpManager.tryRemoveSp(player, price);
-                NeoForge.EVENT_BUS.post(new SkillPurchaseEvent.Post(player, skill, currentLvl, currentLvl + 1));
-                return true;
-            }
+        var event = new SkillPurchaseEvent.Pre(player, skill, currentLvl, currentLvl + 1);
+        NeoForge.EVENT_BUS.post(event);
+        if(event.isCanceled()) return false;
+
+        if(price > 0 && !SpManager.tryRemoveSp(player, price)) return false;
+        if(!setSkillLevelInternal(player, skill, currentLvl + 1, true)) {
+            if(price > 0) SpManager.tryAddSp(player, price);
+            return false;
         }
-        return false;
+
+        NeoForge.EVENT_BUS.post(new SkillPurchaseEvent.Post(player, skill, currentLvl, currentLvl + 1));
+        return true;
     }
     public static boolean tryBulkBuy(@NotNull ServerPlayer player, @NotNull ISkill skill){
         var currentLvl = player.getData(PlayerData.DATA).getSkillLevel(skill.getId());
@@ -97,12 +100,17 @@ public class SkillManager {
             NeoForge.EVENT_BUS.post(event);
             if(event.isCanceled()) return false;
 
-            if(setSkillLevelInternal(player, skill, currentLvl + bulkResult.levelToAdd(), true)){
-                SpManager.tryRemoveSp(player, bulkResult.spToWithdraw());
-                NeoForge.EVENT_BUS.post(new SkillPurchaseEvent.Post(player, skill, currentLvl, currentLvl + bulkResult.levelToAdd()));
+            var cost = bulkResult.spToWithdraw();
+            var newLvl = currentLvl + bulkResult.levelToAdd();
 
-                return true;
+            if(cost > 0 && !SpManager.tryRemoveSp(player, cost)) return false;
+
+            if(!setSkillLevelInternal(player, skill, newLvl, true)) {
+                if(cost > 0) SpManager.tryAddSp(player, cost);
+                return false;
             }
+            NeoForge.EVENT_BUS.post(new SkillPurchaseEvent.Post(player, skill, currentLvl, newLvl));
+            return true;
         }
         return false;
     }

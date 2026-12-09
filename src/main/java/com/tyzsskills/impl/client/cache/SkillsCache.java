@@ -113,8 +113,6 @@ public class SkillsCache {
                 success = true;
             }
             case DEACTIVATION -> success = predictDeactivation(skill);
-
-
         }
 
         if(success){

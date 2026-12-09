@@ -6,7 +6,6 @@ import com.tyzsskills.impl.server.sp.SpManager;
 import com.tyzsskills.impl.server.spells.SpellManager;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -37,10 +36,8 @@ public record CActionSpellPayload(String id, String propertyKey, Enums.SpellActi
         ctx.enqueueWork(() -> {
 
             if(ctx.player() instanceof ServerPlayer player){
-                if(PayloadSecurity.isSpamming(player)) {
-                    player.sendSystemMessage(Component.literal("ANTI DDOS"));
-                    return;
-                }
+                if(PayloadSecurity.isSpamming(player)) return;
+
                 var spell = SpellManager.getSpell(payload.id());
                 if (spell == null) return;
 
