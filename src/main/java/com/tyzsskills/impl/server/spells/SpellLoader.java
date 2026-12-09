@@ -90,7 +90,7 @@ public class SpellLoader {
 
             String key = JsonLoadTools.getSafeElement(obj, "key", JsonPrimitive::getAsString);
             if(key == null) continue;
-            if(key.equals("cooldown")) hasCooldown = true;
+            if(key.equalsIgnoreCase(SpellProperty.COOLDOWN_KEY)) hasCooldown = true;
 
             Float baseValue = JsonLoadTools.getSafeElement(obj, "baseValue", JsonPrimitive::getAsFloat);
             if(baseValue == null) baseValue = 0f;

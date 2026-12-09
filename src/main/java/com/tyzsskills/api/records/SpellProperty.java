@@ -2,7 +2,11 @@ package com.tyzsskills.api.records;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializer;
+import com.tyzsskills.api.tools.FormatTools;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,7 +58,32 @@ public record SpellProperty(String key, String spellId, List<Integer> prices, fl
 
     public int getMaximumLevel(){return Math.min(values.size(), prices.size());}
 
-    //Network
+    //region COOLDOWN
+    public static final String COOLDOWN_KEY = "cooldown";
+    public boolean isCooldown(){return key.equalsIgnoreCase(COOLDOWN_KEY);}
+    public MutableComponent getFormatedCooldown(float value){
+        if(!isCooldown()) return Component.literal("Not a Cooldown.");
+
+        var decoupledTime = FormatTools.decoupledTime((int)value);
+        var root = Component.empty();
+
+        if(decoupledTime.hours() > 0)
+            root.append(Component.literal(" " + decoupledTime.hours()))
+                    .append(Component.translatable("skill.tyzs_skills.unit.hours"));
+
+        if(decoupledTime.minutes() > 0)
+            root.append(Component.literal(" " + decoupledTime.minutes()))
+                    .append(Component.translatable("skill.tyzs_skills.unit.minutes"));
+
+        if(decoupledTime.seconds() > 0 || (decoupledTime.hours() <= 0 && decoupledTime.minutes() <= 0))
+            root.append(Component.literal(" " + decoupledTime.seconds()))
+                    .append(Component.translatable("skill.tyzs_skills.unit.seconds"));
+
+        return root.withStyle(ChatFormatting.GREEN);
+    }
+    //endregion
+
+    //region NETWORK
     public void writeToBuffer(FriendlyByteBuf buffer){
         buffer.writeUtf(key);
         buffer.writeUtf(spellId());
@@ -82,8 +111,9 @@ public record SpellProperty(String key, String spellId, List<Integer> prices, fl
 
         return new SpellProperty(readKey, readSkillId, readPrices, readBaseValue, readValues, readDisplayName, readDescription, readUnit);
     }
+    //endregion
 
-    //JSON
+    //region JSON
     public static final JsonSerializer<SpellProperty> SERIALIZER = (src, typeOfSrc, ctx) -> {
         var obj = new JsonObject();
         obj.addProperty("key", src.key());
@@ -95,4 +125,5 @@ public record SpellProperty(String key, String spellId, List<Integer> prices, fl
         obj.addProperty("unit", src.unit());
         return obj;
     };
+    //endregion
 }

@@ -84,11 +84,19 @@ public class PropertyPurchaseTooltip extends UITooltip {
         var currentStat = currentLvl == 0 ? property.baseValue() : property.getValue(currentLvl);
         var targetedStat = property.getValue(currentLvl + 1);
 
-        currentDataLine = Component.empty()
-                .append(Component.literal("◆ "))
-                .append(Component.literal(FormatTools.defaultFloat(currentStat)).withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.literal(" -> "))
-                .append(Component.literal(FormatTools.defaultFloat(targetedStat) + " ").withStyle(ChatFormatting.GREEN))
+        var currentLine = property.isCooldown()
+                ? property.getFormatedCooldown(currentStat).withStyle(ChatFormatting.DARK_GRAY)
+                : Component.literal(" " + FormatTools.defaultFloat(currentStat)).withStyle(ChatFormatting.DARK_GRAY);
+
+        var targetedLine = property.isCooldown()
+                ? property.getFormatedCooldown(targetedStat).withStyle(ChatFormatting.GREEN)
+                : Component.literal(" " + FormatTools.defaultFloat(targetedStat) + " ").withStyle(ChatFormatting.GREEN)
                 .append(Component.translatable(property.unit()));
+
+        currentDataLine = Component.empty()
+                .append(Component.literal("◆"))
+                .append(currentLine)
+                .append(Component.literal(" ->"))
+                .append(targetedLine);
     }
 }

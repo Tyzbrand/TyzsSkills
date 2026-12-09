@@ -28,6 +28,17 @@ public class FormatTools {
         return String.format("%02d:%02d:%02d", hours, minutes, seconds);
     }
 
+    public record DecoupledTime(int hours, int minutes, int seconds){ public static final DecoupledTime EMPTY = new DecoupledTime(0, 0, 0);}
+    public static DecoupledTime decoupledTime(int totalSeconds){
+        if(totalSeconds < 0) return DecoupledTime.EMPTY;
+
+        var hours = totalSeconds / 3600;
+        var mins = (totalSeconds % 3600) / 60;
+        var secs = totalSeconds % 60;
+
+        return new DecoupledTime(hours, mins, secs);
+    }
+
     private static final ThreadLocal<DecimalFormat> FORMATER = ThreadLocal.withInitial(() -> {
         DecimalFormatSymbols symbols = new DecimalFormatSymbols();
         symbols.setDecimalSeparator('.');

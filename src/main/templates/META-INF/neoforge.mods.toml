@@ -46,7 +46,8 @@ authors="Tyzbrand"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Increase your level passively to unlock a variety of skills and customize your gameplay in Minecraft. Enhance your abilities, become more powerful, and get extra features. All this with a deep and flexible skill system.
+Level up naturally as you play, earn Skill Points, and shape your playstyle with passive skills and active spells. Built with a sleek custom interface and a deeply customizable system for both players and modpack makers.
+
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

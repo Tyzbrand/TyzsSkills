@@ -32,7 +32,7 @@ public class SkillPresets {
         List<SkillPrefab> finalList = new ArrayList<>();
         var category = "abilities";
 
-        finalList.add(SkillPrefab.generic("health_boost", category, List.of(5, 6, 7, 9, 10, 12, 15, 17, 19, 22))
+        finalList.add(SkillPrefab.generic("health_boost", category, List.of(4, 5, 6, 8, 10, 12, 15, 17, 20, 23))
                         .addModifier(new Modifier("minecraft:generic.max_health",
                                 AttributeModifier.Operation.ADD_VALUE,
                                 List.of(2.0f, 4.0f, 6.0f, 8.0f, 10.0f, 12.0f, 14.0f, 16.0f, 18.0f, 20.0f),
@@ -40,7 +40,7 @@ public class SkillPresets {
                         .withConfig(new SkillConfiguration().withPermanent(true))
                 .build());
 
-        finalList.add(SkillPrefab.generic("oxygen_boost", category, List.of(3, 3, 5, 8))
+        finalList.add(SkillPrefab.generic("oxygen_boost", category, List.of(2, 3, 5, 8))
                 .addModifier(new Modifier("minecraft:generic.oxygen_bonus",
                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
                         List.of(25f, 50f, 75f, 100f),
@@ -90,10 +90,10 @@ public class SkillPresets {
                         "skill.tyzs_skills.unit.percentage"))
                 .build());
 
-        finalList.add(SkillPrefab.generic("excavation", category, List.of(4, 5, 6, 7, 8, 10, 11, 13, 15, 17))
+        finalList.add(SkillPrefab.generic("excavation", category, List.of(3, 3, 4, 4, 4, 5, 5, 6, 7, 7, 8, 9, 9, 10, 11))
                 .addModifier(new Modifier("minecraft:player.block_break_speed",
                         AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
-                        List.of(20f, 40f, 60f, 80f, 100f, 120f, 140f, 160f, 180f, 200f),
+                        List.of(10f, 20f, 30f, 40f, 50f, 60f, 70f, 80f, 90f, 100f, 110f, 120f, 130f, 140f, 150f),
                         "skill.tyzs_skills.unit.percentage"))
                 .build());
 

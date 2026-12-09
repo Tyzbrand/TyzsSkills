@@ -23,7 +23,7 @@ public class InventoryButton extends UIContainer {
             new UIStyles.ImageStyle(16, 15, 1, 2, ICON);
 
     private static final UIStyles.ButtonStyle BUTTON =
-            new UIStyles.ButtonStyle(24, 24, 137, 353, 161, 353, Styles.MAIN_TEXTURE);
+            new UIStyles.ButtonStyle(24, 24, 137, 353, Styles.MAIN_TEXTURE);
 
 
     private final int screenWidth, screenHeight;

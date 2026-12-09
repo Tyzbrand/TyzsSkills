@@ -130,15 +130,18 @@ public class SpellTooltip extends UITooltip {
             var propertyLabel = Component.empty()
                     .append(Component.literal("- "))
                     .append(Component.translatable(property.displayName()))
-                    .append(Component.literal(": "))
+                    .append(Component.literal(":"))
                     .withStyle(ChatFormatting.GRAY);
 
 
             var value = property.getValue(cache.SPELLS.getPropertyLevel(spell.getId(), property.key()));
-            var valueLabel = Component.empty()
-                    .append(Component.literal(FormatTools.defaultFloat(value)).withStyle(ChatFormatting.GREEN))
-                    .append(Component.literal(" "))
-                    .append(Component.translatable(property.unit()).withStyle(ChatFormatting.GREEN));
+            MutableComponent valueLabel = property.isCooldown()
+                    ? property.getFormatedCooldown(value).withStyle(ChatFormatting.GREEN)
+                    : Component.empty()
+                        .append(Component.literal(" " + FormatTools.defaultFloat(value)).withStyle(ChatFormatting.GREEN))
+                        .append(Component.literal(" "))
+                        .append(Component.translatable(property.unit()).withStyle(ChatFormatting.GREEN));
+
 
             tempComponent.append("\n").append(propertyLabel).append(valueLabel);
         }
