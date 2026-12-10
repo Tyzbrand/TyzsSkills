@@ -13,5 +13,6 @@ site:
       key: space-2
       title: v7.0.0 - UNDER CONSTRUCTION
       path: docs-v7
+      draft: true
       content:
         directory: ./v7
