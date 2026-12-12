@@ -6,14 +6,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import javax.annotation.Nullable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -32,7 +31,7 @@ public abstract class LivingEntityMixin {
     }
 
     @Inject(method = "handleRelativeFrictionAndCalculateMovement", at = @At("RETURN"), cancellable = true)
-    private void tyzsSkills$changeClimbUpSpeed(Vec3 deltaMovement, float friction, CallbackInfoReturnable<Vec3> cir){
+    private void tyzsSkills$changeClimbUpSpeed(Vec3 input, float friction, CallbackInfoReturnable<Vec3> cir){
         var self = (LivingEntity)(Object)this;
         if(!self.onClimbable()) return;
 
@@ -49,7 +48,7 @@ public abstract class LivingEntityMixin {
     }
 
     @Inject(method = "handleOnClimbable", at = @At("RETURN"), cancellable = true)
-    private void tyzsSkills$modifyClimbDownSpeed(Vec3 originalMovement, CallbackInfoReturnable<Vec3> cir) {
+    private void tyzsSkills$modifyClimbDownSpeed(Vec3 delta, CallbackInfoReturnable<Vec3> cir) {
         var self = (LivingEntity)(Object)this;
         if(!self.onClimbable()) return;
 

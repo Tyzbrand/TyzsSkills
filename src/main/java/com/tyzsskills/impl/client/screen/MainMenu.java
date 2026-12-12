@@ -16,10 +16,9 @@ import com.tyzsskills.integration.ui.models.*;
 import com.tyzsskills.integration.ui.records.UIStyles;
 import com.tyzsskills.integration.ui.records.UITexture;
 import com.tyzsskills.integration.ui.renderers.UITooltipRenderer;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class MainMenu extends Screen {
     public static final int WIDTH = 352, HEIGHT = 139;
@@ -82,7 +81,7 @@ public class MainMenu extends Screen {
         //Background Icon
         mainPanel.addChild(new UIImage(0, 0, () -> BACKGROUND));
 
-        var decoration = new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/cadre_decoration.png"), 52, 80);
+        var decoration = new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/cadre_decoration.png"), 52, 80);
         mainPanel.addChild(new UIImage(7, 7, decoration.width(), decoration.height(), () -> decoration));
 
         //Helpers

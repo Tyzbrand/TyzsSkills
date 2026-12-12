@@ -1,22 +1,23 @@
 package com.tyzsskills.impl.server.attachments;
 
+import com.mojang.serialization.Codec;
 import com.tyzsskills.Tyzsskills;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.LongTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.jspecify.annotations.NonNull;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 
-public class BlockMarker implements INBTSerializable<ListTag> {
+public class BlockMarker implements ValueIOSerializable {
 
     private final Set<Long> placedBLocks = new HashSet<>();
 
@@ -26,17 +27,19 @@ public class BlockMarker implements INBTSerializable<ListTag> {
     public boolean isPlacedByPlayer(BlockPos pos){return placedBLocks.contains(pos.asLong());}
 
     @Override
-    public ListTag serializeNBT(HolderLookup.Provider provider) {
-        var list = new ListTag();
-        for(var pos : placedBLocks){list.add(LongTag.valueOf(pos));}
-        return list;
+    public void serialize(@NonNull ValueOutput out) {
+        if(placedBLocks.isEmpty()) return;
+
+        var list = out.list("placed_blocks", Codec.LONG);
+        for(var pos : placedBLocks){list.add(pos);}
     }
 
     @Override
-    public void deserializeNBT(HolderLookup.Provider provider, ListTag tags) {
+    public void deserialize(ValueInput in){
         placedBLocks.clear();
-        for(var tag : tags){
-            if(tag instanceof LongTag longTag){placedBLocks.add(longTag.getAsLong());}
+
+        for(var pos : in.listOrEmpty("placed_blocks", Codec.LONG)){
+            placedBLocks.add(pos);
         }
     }
 
@@ -47,22 +50,22 @@ public class BlockMarker implements INBTSerializable<ListTag> {
     );
 
     public static void MarkBlock(Level level, BlockPos pos){
-        if(level.isClientSide) return;
+        if(level.isClientSide()) return;
         LevelChunk chunk = level.getChunkAt(pos);
         chunk.getData(PLACED_BLOCKS).addBlock(pos);
-        chunk.setUnsaved(true);
+        chunk.markUnsaved();
     }
 
     public static void RemoveBlock(Level level, BlockPos pos){
-        if(level.isClientSide) return;
+        if(level.isClientSide()) return;
         LevelChunk chunk = level.getChunkAt(pos);
         chunk.getData(PLACED_BLOCKS).removeBlock(pos);
-        chunk.setUnsaved(true);
+        chunk.markUnsaved();
     }
 
 
     public static boolean IsPlayerPlaced(Level level, BlockPos pos){
-        if(level.isClientSide) return false;
+        if(level.isClientSide()) return false;
         LevelChunk chunk = level.getChunkAt(pos);
         return chunk.getData(PLACED_BLOCKS).isPlacedByPlayer(pos);
     }

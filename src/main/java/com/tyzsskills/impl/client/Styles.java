@@ -6,7 +6,7 @@ import com.tyzsskills.integration.ui.records.UIStyles;
 import com.tyzsskills.integration.ui.records.UITexture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Styles {
 
@@ -21,24 +21,24 @@ public class Styles {
     public static final int TOOLTIP_BORDER_END = 0xFFD0D0D0;
 
     //MISC
-    public static final Font FONT = Minecraft.getInstance().font;
+    public static Font font(){return Minecraft.getInstance().font;}
     public static final int TEXT_HEIGHT = 9;
 
     //Styles
     public static final UITexture MAIN_TEXTURE =
-            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/main_texture.png"), 400, 400);
+            new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/main_texture.png"), 400, 400);
 
     public static final UITexture MAIN_TEXTURE_BACKGROUNDS =
-            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/main_texture_backgrounds.png"), 500, 500);
+            new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/main_texture_backgrounds.png"), 500, 500);
 
     public static final UITexture LOCKED_ICON =
-            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/lock_icon.png"), 16, 16);
+            new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/lock_icon.png"), 16, 16);
 
     public static final UITexture STATS_ICON=
-            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/tracker_icon.png"), 14, 14);
+            new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/tracker_icon.png"), 14, 14);
 
     public static final UITexture QUOTA_ICON=
-            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/quota_icon.png"), 10, 14);
+            new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/quota_icon.png"), 10, 14);
 
 
 

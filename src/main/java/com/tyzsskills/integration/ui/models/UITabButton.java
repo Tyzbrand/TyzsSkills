@@ -3,8 +3,7 @@ package com.tyzsskills.integration.ui.models;
 import com.tyzsskills.impl.client.SoundPlayer;
 import com.tyzsskills.integration.ui.abstracts.UIElement;
 import com.tyzsskills.integration.ui.records.UIStyles;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Supplier;
 
@@ -12,12 +11,12 @@ public class UITabButton extends UIElement {
 
     private Supplier<UIStyles.ButtonStyle> style;
     private final Supplier<Boolean> onClick;
-    private final ResourceLocation icon;
+    private final Identifier icon;
 
     //Fluent
     public UITabButton withStyle(Supplier<UIStyles.ButtonStyle> style){this.style = style; return this;}
 
-    public UITabButton(int offsetX, int offsetY, int width, int height, Supplier<Boolean> onClick, ResourceLocation icon) {
+    public UITabButton(int offsetX, int offsetY, int width, int height, Supplier<Boolean> onClick, Identifier icon) {
         super(offsetX, offsetY, width, height);
 
         this.onClick = onClick;

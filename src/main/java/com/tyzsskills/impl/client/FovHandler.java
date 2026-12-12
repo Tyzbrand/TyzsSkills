@@ -48,7 +48,7 @@ public class FovHandler {
             if(skill == null) continue;
 
             for(var modifier : skill.getModifiers()){
-                if(modifier.attribute().equals("minecraft:generic.movement_speed")) {
+                if(modifier.attribute().equals("minecraft:movement_speed")) {
                     if(cache.SKILLS.isSkillDeactivated(skill.getId())) continue;
                     total += (modifier.getValue(level) / 100f);
                     break;

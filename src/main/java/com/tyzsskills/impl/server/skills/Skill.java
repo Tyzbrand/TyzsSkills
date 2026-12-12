@@ -12,7 +12,7 @@ import com.tyzsskills.api.records.ValueSet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -33,7 +33,7 @@ public class Skill implements ISkill {
         this.type = type;
         this.category = category;
 
-        var tempIcon = ResourceLocation.tryParse(icon);
+        var tempIcon = Identifier.tryParse(icon);
         if(tempIcon == null) tempIcon = Constants.DEFAULT_ICON.texture();
         this.icon = tempIcon;
 
@@ -62,7 +62,7 @@ public class Skill implements ISkill {
     protected final String category;
 
     //Visual -----------------------
-    protected final ResourceLocation icon;
+    protected final Identifier icon;
     protected final String displayName;
     protected final String description;
 
@@ -106,7 +106,7 @@ public class Skill implements ISkill {
     @Override
     public boolean isPermanent() {return config.permanent();}
     @Override
-    public @NotNull ResourceLocation getIcon(){return icon;}
+    public @NotNull Identifier getIcon(){return icon;}
     @Override
     public @NotNull String getDisplayName(){return displayName;}
     @Override

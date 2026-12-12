@@ -1,21 +1,20 @@
 package com.tyzsskills.impl.server.attachments;
 
+import com.mojang.serialization.Codec;
 import com.tyzsskills.Tyzsskills;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 
-public class ExplorationProgression implements INBTSerializable<CompoundTag> {
+public class ExplorationProgression implements ValueIOSerializable {
 
     private final Set<String> visitedBiomes = new HashSet<>();
     private final Set<String> visitedDimensions = new HashSet<>();
@@ -54,42 +53,26 @@ public class ExplorationProgression implements INBTSerializable<CompoundTag> {
         lastSleepDay = -1L;
     }
 
-
     @Override
-    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
-        CompoundTag tag = new CompoundTag();
+    public void serialize(@NotNull ValueOutput out) {
+        var biomeList = out.list("biomes", Codec.STRING);
+        visitedBiomes.forEach(biomeList::add);
 
-        ListTag biomeList = new ListTag();
-        visitedBiomes.forEach(b -> biomeList.add(StringTag.valueOf(b)));
-        tag.put("biomes", biomeList);
+        var dimensionList = out.list("dimensions", Codec.STRING);
+        visitedDimensions.forEach(dimensionList::add);
 
-        ListTag dimensionList = new ListTag();
-        visitedDimensions.forEach(b -> dimensionList.add(StringTag.valueOf(b)));
-        tag.put("dimensions", dimensionList);
-
-        tag.putLong("last_sleep_day", lastSleepDay);
-
-        return tag;
+        out.putLong("last_sleep_day", lastSleepDay);
     }
 
     @Override
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
+    public void deserialize(@NotNull ValueInput in) {
         visitedBiomes.clear();
         visitedDimensions.clear();
 
-        if(compoundTag.contains("biomes")){
-            for(var biome : compoundTag.getList("biomes", Tag.TAG_STRING)){
-                visitedBiomes.add(biome.getAsString());
-            }
-        }
+        in.listOrEmpty("biomes", Codec.STRING).forEach(visitedBiomes::add);
+        in.listOrEmpty("dimensions", Codec.STRING).forEach(visitedDimensions::add);
 
-        if(compoundTag.contains("dimensions")){
-            for(var dimension : compoundTag.getList("dimensions", Tag.TAG_STRING)){
-                visitedDimensions.add(dimension.getAsString());
-            }
-        }
-
-        if(compoundTag.contains("last_sleep_day")) lastSleepDay = compoundTag.getLong("last_sleep_day");
+        lastSleepDay = in.getLongOr("last_sleep_day", -1L);
     }
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Tyzsskills.MODID);

@@ -3,7 +3,6 @@ package com.tyzsskills.integration.ui.models;
 import com.tyzsskills.integration.ui.abstracts.UIButton;
 import com.tyzsskills.integration.ui.interfaces.IShadowRenderable;
 import com.tyzsskills.integration.ui.records.UIStyles.ButtonStyle;
-import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.function.Supplier;
 

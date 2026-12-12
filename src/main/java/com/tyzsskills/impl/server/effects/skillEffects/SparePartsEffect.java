@@ -2,7 +2,7 @@ package com.tyzsskills.impl.server.effects.skillEffects;
 
 import com.tyzsskills.api.interfaces.ISkill;
 import com.tyzsskills.api.model.SkillBehavior;
-import com.tyzsskills.impl.client.active.TagMatchManager;
+import com.tyzsskills.impl.server.core.TagMatchManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -107,7 +107,7 @@ public class SparePartsEffect extends SkillBehavior {
 
     //Utils
     private boolean isEligibleForRefund(ItemStack ingredient, CompoundTag parameters) {
-        if (ingredient.isEmpty() || ingredient.getItem().hasCraftingRemainingItem(ingredient)) return false;
+        if (ingredient.isEmpty() || !ingredient.getCraftingRemainingItem().isEmpty()) return false;
         if (ingredient.isDamaged() || !ingredient.isComponentsPatchEmpty()) return false;
         return !TagMatchManager.isItemInList(parameters, "ingredient_blacklist", ingredient);
     }

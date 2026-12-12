@@ -14,7 +14,7 @@ import com.tyzsskills.integration.ui.records.UITexture;
 import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
 import com.tyzsskills.integration.ui.renderers.UIShadowRenderer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -62,7 +62,7 @@ public class TyzsskillsClient {
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event){
         event.registerAbove(VanillaGuiLayers.CROSSHAIR,
-                ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "overlay_renderer"),
+                Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "overlay_renderer"),
                 new UIOverlayRenderer());
     }
 
@@ -105,7 +105,7 @@ public class TyzsskillsClient {
             return player != null && ReprieveMobEffect.isAffected(Minecraft.getInstance().player);
         });
 
-        var image = new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/control_icon.png"), 16, 16);
+        var image = new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/control_icon.png"), 16, 16);
         overlay.addChild(new UIImage(0, 0, 16, 16, () -> image)
                 .withScale(.85f, Enums.ScalePivot.CENTER)
                 .withAlpha(() -> .5f));

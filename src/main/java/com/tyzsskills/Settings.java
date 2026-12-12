@@ -4,6 +4,7 @@ import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.model.settings.*;
 import com.tyzsskills.api.records.SettingMeta;
 import com.tyzsskills.impl.server.core.ErrorManager;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.neoforged.fml.loading.FMLPaths;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -19,7 +20,7 @@ import java.util.stream.Collectors;
 
 @ApiStatus.Internal
 public final class Settings {
-    public static final String CONFIG_VERSION = "7.15";
+    public static final String CONFIG_VERSION = "7.16";
 
     private static final Map<String, Setting<?, ?>> SERVER_REGISTRY = new LinkedHashMap<>();
     private static final Collection<Setting<?, ?>> SERVER_REGISTRY_VIEW = Collections.unmodifiableCollection(SERVER_REGISTRY.values());
@@ -224,25 +225,25 @@ public final class Settings {
                         .withComment("Send a packet when a skill is triggered (may increase network traffic on big servers). If false, skill overlays will not be displayed on clients.");
 
         //PERMISSIONS
-        public static final EnumSetting<Enums.PermissionLevel> DATA_CHANGES_PERM =
-                enumerator("data_changes_perm", Enums.SettingCategory.PERMISSIONS, Enums.PermissionLevel.OPERATOR)
+        public static final EnumSetting<PermissionLevel> DATA_CHANGES_PERM =
+                enumerator("data_changes_perm", Enums.SettingCategory.PERMISSIONS, PermissionLevel.GAMEMASTERS)
                         .withComment("Permission level required to use the xp/skill/level/points command.");
 
-        public static final EnumSetting<Enums.PermissionLevel> RELOAD_PERM =
-                enumerator("mod_reload_perm", Enums.SettingCategory.PERMISSIONS, Enums.PermissionLevel.ADMIN)
+        public static final EnumSetting<PermissionLevel> RELOAD_PERM =
+                enumerator("mod_reload_perm", Enums.SettingCategory.PERMISSIONS, PermissionLevel.ADMINS)
                         .withComment("Permission level required to use the reload command.");
 
-        public static final EnumSetting<Enums.PermissionLevel> RESET_PERM =
-                enumerator("data_reset_perm", Enums.SettingCategory.PERMISSIONS, Enums.PermissionLevel.ADMIN)
+        public static final EnumSetting<PermissionLevel> RESET_PERM =
+                enumerator("data_reset_perm", Enums.SettingCategory.PERMISSIONS, PermissionLevel.ADMINS)
                         .withComment("Permission level required to use the reset command.");
 
-        public static final EnumSetting<Enums.PermissionLevel> SERVER_SETTINGS_PERM =
-                enumerator("server_settings_perm", Enums.SettingCategory.PERMISSIONS, Enums.PermissionLevel.ADMIN)
+        public static final EnumSetting<PermissionLevel> SERVER_SETTINGS_PERM =
+                enumerator("server_settings_perm", Enums.SettingCategory.PERMISSIONS, PermissionLevel.ADMINS)
                         .withComment("Permission level required to change settings in the menu.")
                         .withTags(Enums.SettingTag.EXPERIMENTAL);
 
-        public static final EnumSetting<Enums.PermissionLevel> PEEK_PERM =
-                enumerator("peek_perm", Enums.SettingCategory.PERMISSIONS, Enums.PermissionLevel.MODERATOR)
+        public static final EnumSetting<PermissionLevel> PEEK_PERM =
+                enumerator("peek_perm", Enums.SettingCategory.PERMISSIONS, PermissionLevel.MODERATORS)
                         .withComment("Permission level required to use the peek command.");
     }
     public static final class Client {

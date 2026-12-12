@@ -7,7 +7,6 @@ import com.tyzsskills.impl.client.overlay.SkillOverlay;
 import com.tyzsskills.integration.ui.models.UIOverlay;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import org.jetbrains.annotations.NotNull;
 

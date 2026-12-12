@@ -6,7 +6,6 @@ import com.tyzsskills.integration.ui.records.UIStyles;
 import com.tyzsskills.integration.ui.renderers.UIBackgroundRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -18,10 +17,11 @@ import java.util.function.Supplier;
 
 public class UIText extends UIElement {
 
-    private final Font FONT = Minecraft.getInstance().font;
+
+    private final Font font(){return Minecraft.getInstance().font;}
     private final Supplier<MutableComponent> textExtractor;
 
-    private final int LINE_SPACE = FONT.lineHeight + 1;
+    private final int LINE_SPACE = font().lineHeight + 1;
 
     private Supplier<UIStyles.BackgroundStyle> backgroundStyle = () -> UIStyles.BackgroundStyle.NONE;
 
@@ -75,18 +75,18 @@ public class UIText extends UIElement {
             var currentY = drawY;
 
             for (var line : lines) {
-                var lineW = Math.max(0, FONT.width(line) - emptyRightPixels);
+                var lineW = Math.max(0, font().width(line) - emptyRightPixels);
                 var lineX = switch (alignment) {
                     case LEFT -> drawX;
                     case CENTER -> drawX + (textWidth - lineW) / 2;
                     case RIGHT -> drawX + (textWidth - lineW);
                 };
 
-                gui.drawString(FONT, line, lineX, currentY, 0xFFFFFFFF, shadow);
+                gui.drawString(font(), line, lineX, currentY, 0xFFFFFFFF, shadow);
                 currentY += LINE_SPACE;
             }
         }
-        else gui.drawString(FONT, finalText, drawX, drawY, 0xFFFFFFFF, shadow);
+        else gui.drawString(font(), finalText, drawX, drawY, 0xFFFFFFFF, shadow);
     }
 
 
@@ -146,10 +146,10 @@ public class UIText extends UIElement {
             cachedComponent = text;
             cachedLanguage = currentLang;
             cachedEffectiveWrap = effectiveWrap;
-            cachedLines = FONT.split(text, effectiveWrap);
+            cachedLines = font().split(text, effectiveWrap);
 
             var maxW = 0;
-            for (var line : cachedLines) maxW = Math.max(maxW, FONT.width(line));
+            for (var line : cachedLines) maxW = Math.max(maxW, font().width(line));
 
             cachedMaxLineWidth = maxW;
         }
@@ -167,7 +167,7 @@ public class UIText extends UIElement {
             return cachedMaxLineWidth > 0 ? cachedMaxLineWidth - emptyRightPixels : 0;
         }
 
-        var w = FONT.width(finalText);
+        var w = font().width(finalText);
         return w > 0 ? w - emptyRightPixels : 0;
     }
     private int getTextRawHeight() {
@@ -179,7 +179,7 @@ public class UIText extends UIElement {
             var lines = getWrappedLines(finalText);
             return Math.max(LINE_SPACE, lines.size() * LINE_SPACE) - emptyBottomPixels;
         }
-        return FONT.lineHeight - emptyBottomPixels;
+        return font().lineHeight - emptyBottomPixels;
     }
     private int getTextRawX() {
         var baseX = super.getRawX();

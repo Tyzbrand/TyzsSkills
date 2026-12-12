@@ -12,8 +12,8 @@ public class SkillTooltipLegacy {
 //    }
 //
 //    private final ISkill skill;
-//    protected static final ResourceLocation DEFAULT_ICON = ResourceLocation.parse("minecraft:textures/item/barrier.png");
-//    protected static final ResourceLocation LOCK_ICON = ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/lock_icon.png");
+//    protected static final Identifier DEFAULT_ICON = Identifier.parse("minecraft:textures/item/barrier.png");
+//    protected static final Identifier LOCK_ICON = Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/lock_icon.png");
 //
 //
 //    private final Component displayName;
@@ -103,7 +103,7 @@ public class SkillTooltipLegacy {
 //    }
 //
 //    private void renderSkillIcon(GuiGraphics gui, int x, int y){
-//        ResourceLocation icon = SkillRules.isAvailable(cache.getSkillContext(skill.getID()), cache.getPlayerContext()) ? ResourceLocation.tryParse(skill.getIcon()) : LOCK_ICON;
+//        Identifier icon = SkillRules.isAvailable(cache.getSkillContext(skill.getID()), cache.getPlayerContext()) ? Identifier.tryParse(skill.getIcon()) : LOCK_ICON;
 //        if(icon == null) icon = DEFAULT_ICON;
 //
 //        var borderStartColor = isMaxed() ? 0xFFD6AD55 : 0xFFD6D6D6;
@@ -192,7 +192,7 @@ public class SkillTooltipLegacy {
 //            var glintX = (int)(x + 22 - (44 * offset));
 //            var glintY = (int)(y + 22 - (44 * offset));
 //
-//            ResourceLocation glintTexture = ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/glint_sweep.png");
+//            Identifier glintTexture = Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/glint_sweep.png");
 //            gui.blit(glintTexture, glintX, glintY, 0, 0, 22, 22, 22, 22);
 //
 //            gui.disableScissor();

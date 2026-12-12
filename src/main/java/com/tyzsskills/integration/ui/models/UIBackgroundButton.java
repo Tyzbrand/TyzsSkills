@@ -3,7 +3,7 @@ package com.tyzsskills.integration.ui.models;
 import com.tyzsskills.integration.ui.abstracts.UIButton;
 import com.tyzsskills.integration.ui.records.UIStyles;
 import com.tyzsskills.integration.ui.renderers.UIBackgroundRenderer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.function.Supplier;
 

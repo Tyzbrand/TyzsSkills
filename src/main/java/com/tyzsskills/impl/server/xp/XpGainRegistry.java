@@ -4,10 +4,11 @@ import com.google.gson.JsonObject;
 import com.tyzsskills.impl.server.core.ErrorManager;
 import com.tyzsskills.impl.server.core.FileManager;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -108,7 +109,7 @@ public class XpGainRegistry {
 
         if(foodValues.containsKey(itemId)) {cacheValue = foodValues.get(itemId);}
         else {
-            var itemStats = item.getFoodProperties(itemStack, player);
+            var itemStats = itemStack.get(DataComponents.FOOD);
             if(itemStats == null) return 0f;
 
             var itemNutrition = itemStats.nutrition();
@@ -150,11 +151,11 @@ public class XpGainRegistry {
                 if (entry.startsWith("#") && tagMap != null && registryKey != null) {
                     String tag = entry.substring(1);
                     try {
-                        var location = ResourceLocation.parse(tag);
+                        var location = Identifier.parse(tag);
                         var tagKey = TagKey.create(registryKey, location);
                         tagMap.put(tagKey, xpValue);
                     } catch (Exception ex) {
-                        ErrorManager.registerLoadError("parsing on [" + filename + "]: " + entry + "' in xp values", "Invalid ResourceLocation format", false);
+                        ErrorManager.registerLoadError("parsing on [" + filename + "]: " + entry + "' in xp values", "Invalid Identifier format", false);
                     }
                 } else {
                     valueMap.put(entry, xpValue);

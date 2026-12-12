@@ -13,11 +13,11 @@ import com.tyzsskills.integration.ui.records.UIStyles;
 import com.tyzsskills.integration.ui.records.UITexture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class InventoryButton extends UIContainer {
     private static final UITexture ICON =
-            new UITexture(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/crown.png"), 18, 18);
+            new UITexture(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "textures/gui/icons/crown.png"), 18, 18);
 
     private static final UIStyles.ImageStyle ICON_STYLE =
             new UIStyles.ImageStyle(16, 15, 1, 2, ICON);

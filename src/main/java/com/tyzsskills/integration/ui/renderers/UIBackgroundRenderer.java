@@ -1,7 +1,7 @@
 package com.tyzsskills.integration.ui.renderers;
 
 import com.tyzsskills.integration.ui.records.UIStyles;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderType;
 
 public class UIBackgroundRenderer {

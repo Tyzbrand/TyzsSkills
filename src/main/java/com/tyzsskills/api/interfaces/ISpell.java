@@ -1,7 +1,7 @@
 package com.tyzsskills.api.interfaces;
 
 import com.tyzsskills.api.records.SpellProperty;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
@@ -20,7 +20,7 @@ public interface ISpell {
      */
     int getPrice();
 
-    @NotNull ResourceLocation getIcon();
+    @NotNull Identifier getIcon();
 
     /**
      * @return A localization key for the spell's display name.

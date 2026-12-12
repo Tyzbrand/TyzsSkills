@@ -21,7 +21,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
@@ -95,7 +95,7 @@ public class UpdatePayloads {
     //INIT
     public record InitPayload(ServerSyncData serverData, PlayerSyncData playerData, PlayerSyncSkillData playerSkillData, PlayerSyncSpellData playerSpellData, LevelData levelData) implements CustomPacketPayload{
 
-        public static final Type<InitPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "init_update_payload"));
+        public static final Type<InitPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "init_update_payload"));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, InitPayload> STREAM_CODEC = StreamCodec.composite(
                 ServerSyncData.STREAM_CODEC, InitPayload::serverData,
@@ -124,7 +124,7 @@ public class UpdatePayloads {
     //PUNCTUAL
     //-----metadata-----
     public record LevelPayload(int level) implements CustomPacketPayload {
-            public static final Type<LevelPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "level_update_payload"));
+            public static final Type<LevelPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "level_update_payload"));
 
 
             public static final StreamCodec<ByteBuf, LevelPayload> STREAM_CODEC = StreamCodec.composite(
@@ -143,7 +143,7 @@ public class UpdatePayloads {
 
     }
     public record SpPayload(int sp) implements CustomPacketPayload{
-        public static final Type<SpPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "sp_update_payload"));
+        public static final Type<SpPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "sp_update_payload"));
 
         public static final StreamCodec<ByteBuf, SpPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.INT, SpPayload::sp,
@@ -160,7 +160,7 @@ public class UpdatePayloads {
         }
     }
     public record XpPayload(float xp, float gained, boolean triggersOverlay) implements CustomPacketPayload{
-            public static final Type<XpPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "xp_update_payload"));
+            public static final Type<XpPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "xp_update_payload"));
 
             public static final StreamCodec<ByteBuf, XpPayload> STREAM_CODEC = StreamCodec.composite(
                     ByteBufCodecs.FLOAT, XpPayload::xp,
@@ -180,7 +180,7 @@ public class UpdatePayloads {
 
     }
     public record LevelDataPayload(LevelData data) implements CustomPacketPayload {
-        public static final Type<LevelDataPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "level_data_update_payload"));
+        public static final Type<LevelDataPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "level_data_update_payload"));
 
         public static final StreamCodec<ByteBuf, LevelDataPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.FLOAT, (payload) -> payload.data.goal(),
@@ -199,7 +199,7 @@ public class UpdatePayloads {
         }
     }
     public record LimitsPayload(float xpQuota, int spQuota, long lastResetBucket) implements CustomPacketPayload {
-        public static final Type<LimitsPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "limits_update_payload"));
+        public static final Type<LimitsPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "limits_update_payload"));
 
         public static final StreamCodec<ByteBuf, LimitsPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.FLOAT, LimitsPayload::xpQuota,
@@ -220,7 +220,7 @@ public class UpdatePayloads {
     }
     //-----skills-----
     public record SkillLevelPayload(String id, int level) implements CustomPacketPayload{
-        public static final Type<SkillLevelPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "skill_level_sync_payload"));
+        public static final Type<SkillLevelPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "skill_level_sync_payload"));
 
         public static final StreamCodec<ByteBuf, SkillLevelPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, SkillLevelPayload::id,
@@ -239,7 +239,7 @@ public class UpdatePayloads {
 
     }
     public record BookmarksPayload(String id, boolean state) implements CustomPacketPayload{
-        public static final Type<BookmarksPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "skill_bookmark_payload"));
+        public static final Type<BookmarksPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "skill_bookmark_payload"));
 
         public static final StreamCodec<ByteBuf, BookmarksPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, BookmarksPayload::id,
@@ -258,7 +258,7 @@ public class UpdatePayloads {
 
     }
     public record DeactivationsPayload(String id, boolean state) implements CustomPacketPayload{
-        public static final Type<DeactivationsPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "skill_deactivation_payload"));
+        public static final Type<DeactivationsPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "skill_deactivation_payload"));
 
         public static final StreamCodec<ByteBuf, DeactivationsPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, DeactivationsPayload::id,
@@ -278,7 +278,7 @@ public class UpdatePayloads {
     }
     //-----spells-----
     public record SpellPurchasePayload(String id, boolean state) implements CustomPacketPayload{
-        public static final Type<SpellPurchasePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "spell_purchase_payload"));
+        public static final Type<SpellPurchasePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "spell_purchase_payload"));
 
         public static final StreamCodec<ByteBuf, SpellPurchasePayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, SpellPurchasePayload::id,
@@ -297,7 +297,7 @@ public class UpdatePayloads {
 
     }
     public record PropertyLevelPayload(String id, int level) implements CustomPacketPayload{
-        public static final Type<PropertyLevelPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "property_level_sync_payload"));
+        public static final Type<PropertyLevelPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "property_level_sync_payload"));
 
         public static final StreamCodec<ByteBuf, PropertyLevelPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, PropertyLevelPayload::id,
@@ -316,7 +316,7 @@ public class UpdatePayloads {
 
     }
     public record SpellSlotChange(int slot, String id) implements CustomPacketPayload{
-        public static final Type<SpellSlotChange> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "spell_slot_payload"));
+        public static final Type<SpellSlotChange> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "spell_slot_payload"));
 
         public static final StreamCodec<ByteBuf, SpellSlotChange> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.INT, SpellSlotChange::slot,
@@ -336,7 +336,7 @@ public class UpdatePayloads {
     }
 
     public record SpellCooldownChange(String id, Cooldown newCooldown) implements CustomPacketPayload{
-        public static final Type<SpellCooldownChange> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Tyzsskills.MODID, "spell_cooldown_payload"));
+        public static final Type<SpellCooldownChange> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Tyzsskills.MODID, "spell_cooldown_payload"));
 
         public static final StreamCodec<ByteBuf, SpellCooldownChange> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, SpellCooldownChange::id,

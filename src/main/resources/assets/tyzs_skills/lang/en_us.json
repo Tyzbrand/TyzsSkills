@@ -66,7 +66,7 @@
 
   "button.tyzs_skills.inventory_btn": "Skill Menu",
 
-  "key.categories.tyzs_skills": "Tyz's Skills",
+  "key.category.tyzs_skills.main": "Tyz's Skills",
   "key.tyzs_skills.open_menu": "Open Skill Menu",
   "key.tyzs_skills.open_wheel": "Open Spell Wheel",
   "key.tyzs_skills.open_settings": "Open Settings",

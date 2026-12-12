@@ -5,7 +5,6 @@ import com.tyzsskills.integration.ui.abstracts.UIElement;
 import com.tyzsskills.integration.ui.interfaces.IShadowRenderable;
 import com.tyzsskills.integration.ui.records.UIStyles.ImageStyle;
 import com.tyzsskills.integration.ui.records.UITexture;
-import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.function.Supplier;
 

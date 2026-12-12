@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.integration.ui.interfaces.IShadowRenderable;
 import com.tyzsskills.integration.ui.models.UITooltip;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
@@ -55,9 +55,9 @@ public abstract class UIElement {
     public UIElement withZOffset(float zOffset) { this.zOffset = zOffset; return this; }
 
     //Draws
-    protected abstract void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick);
+    protected abstract void render(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick);
 
-    public final void draw(GuiGraphics gui, int mouseX, int mouseY, float partialTick, boolean inheritedVisible, boolean inheritedShaded, float inheritedAlpha){
+    public final void draw(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick, boolean inheritedVisible, boolean inheritedShaded, float inheritedAlpha){
         var visible = inheritedVisible && visibleWhen.get();
         if(!visible) {
             currentHovered = false;
@@ -77,18 +77,15 @@ public abstract class UIElement {
         currentHovered = interactive && isHovering(effectiveMouseX, effectiveMouseY);
         currentShaded = inheritedShaded || shadedWhen.get();
 
-        if (zOffset != 0f) {
-            gui.pose().pushPose();
-            gui.pose().translate(0f, 0f, zOffset);
-        }
+        if (zOffset > 0f) gui.nextStratum();
 
         if (scale != 1f) drawScaled(gui, effectiveMouseX, effectiveMouseY, partialTick, currentShaded, currentAlpha);
         else drawShadedOrNot(gui, effectiveMouseX, effectiveMouseY, partialTick, currentShaded, currentAlpha);
 
-        if (zOffset != 0f) gui.pose().popPose();
+        if (zOffset != 0f) gui.pose().popMatrix();
     }
 
-    public final void draw(GuiGraphics gui, int mouseX, int mouseY, float partialTick){
+    public final void draw(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick){
         draw(gui, mouseX, mouseY, partialTick, true, false, 1f);
     }
 
@@ -191,7 +188,7 @@ public abstract class UIElement {
     }
 
     //Utils
-    private void drawShadedOrNot(GuiGraphics gui, int mouseX, int mouseY, float partialTick, boolean shaded, float alpha) {
+    private void drawShadedOrNot(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick, boolean shaded, float alpha) {
         if (this instanceof IShadowRenderable<?> shadowable) {
             var size = shadowSize.get();
             if (size != null && size > 0f) shadowable.renderShadow(gui, getRawX(), getRawY(), size, alpha);
@@ -207,18 +204,18 @@ public abstract class UIElement {
         render(gui, mouseX, mouseY, partialTick);
         gui.setColor(1f, 1f, 1f, 1f);
     }
-    private void drawScaled(GuiGraphics gui, int mouseX, int mouseY, float partialTick, boolean shaded, float alpha) {
+    private void drawScaled(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTick, boolean shaded, float alpha) {
         var pivotX = getPivotX();
         var pivotY = getPivotY();
 
-        gui.pose().pushPose();
-        gui.pose().translate(pivotX, pivotY, 0);
-        gui.pose().scale(scale, scale, 1.0f);
-        gui.pose().translate(-pivotX, -pivotY, 0);
+        gui.pose().pushMatrix();
+        gui.pose().translate(pivotX, pivotY);
+        gui.pose().scale(scale, scale);
+        gui.pose().translate(-pivotX, -pivotY);
 
         drawShadedOrNot(gui, mouseX, mouseY, partialTick, shaded, alpha);
 
-        gui.pose().popPose();
+        gui.pose().popMatrix();
     }
     protected float getPivotX(){
         return switch (scalePivot) {

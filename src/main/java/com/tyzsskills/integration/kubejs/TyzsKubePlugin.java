@@ -82,7 +82,7 @@ public class TyzsKubePlugin implements KubeJSPlugin {
         }
 
         if(isCancellable) handler.hasResult();
-        if (isClientPkg && !FMLEnvironment.dist.isClient()) return;
+        if (isClientPkg && !FMLEnvironment.getDist().isClient()) return;
 
         IEventBus bus = isModBus ? ModList.get().getModContainerById(Tyzsskills.MODID).orElseThrow().getEventBus() : NeoForge.EVENT_BUS;
         if(bus == null) return;

@@ -3,7 +3,7 @@ package com.tyzsskills.impl.server.effects.skillEffects;
 import com.tyzsskills.Settings;
 import com.tyzsskills.api.interfaces.ISkill;
 import com.tyzsskills.api.model.SkillBehavior;
-import com.tyzsskills.impl.client.active.TagMatchManager;
+import com.tyzsskills.impl.server.core.TagMatchManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.neoforged.bus.api.IEventBus;

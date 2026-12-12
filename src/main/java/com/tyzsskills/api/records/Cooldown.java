@@ -1,5 +1,7 @@
 package com.tyzsskills.api.records;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -32,7 +34,12 @@ public record Cooldown(long endTick, long duration) {
         return tag;
     }
     public static Cooldown fromNBT(CompoundTag tag) {
-        return new Cooldown(tag.getLong("end_tick"), tag.getLong("duration"));
+        return new Cooldown(tag.getLongOr("end_tick", 0L), tag.getLongOr("duration", 0L));
     }
+
+    public static final Codec<Cooldown> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.LONG.fieldOf("end_tick").forGetter(Cooldown::endTick),
+            Codec.LONG.fieldOf("duration").forGetter(Cooldown::duration)
+    ).apply(instance, Cooldown::new));
     //endregion
 }

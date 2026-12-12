@@ -84,7 +84,6 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="minecraft"
     type="required"
-    # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
@@ -92,7 +91,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
 modId="kubejs"
 type="optional"
-versionRange="[21.1.0,)"
+versionRange="[26.1,)"
 ordering="AFTER"
 side="BOTH"
 

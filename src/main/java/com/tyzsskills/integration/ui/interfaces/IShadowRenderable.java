@@ -2,14 +2,14 @@ package com.tyzsskills.integration.ui.interfaces;
 
 import com.tyzsskills.integration.ui.abstracts.UIElement;
 import com.tyzsskills.integration.ui.renderers.UIShadowRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
 public interface IShadowRenderable<T extends UIElement> {
-    record ShadowSource(ResourceLocation texture, int u, int v, int w, int h, int texW, int texH) {}
+    record ShadowSource(Identifier texture, int u, int v, int w, int h, int texW, int texH) {}
 
     T withShadow(Supplier<Float> sizeSupplier);
     @Nullable ShadowSource getShadowSource();

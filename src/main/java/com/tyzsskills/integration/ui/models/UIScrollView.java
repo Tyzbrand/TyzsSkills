@@ -2,7 +2,6 @@ package com.tyzsskills.integration.ui.models;
 
 import com.tyzsskills.Settings;
 import com.tyzsskills.integration.ui.abstracts.UIElement;
-import net.minecraft.client.gui.GuiGraphics;
 
 public class UIScrollView extends UIContainer{
     private int contentHeight;

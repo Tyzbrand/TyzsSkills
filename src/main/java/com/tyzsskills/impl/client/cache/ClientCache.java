@@ -76,9 +76,9 @@ public class ClientCache {
             if(!initialSynchronization) NeoForge.EVENT_BUS.post(new ClientUpdateEvent());
             else NeoForge.EVENT_BUS.post(new ClientInitSynchronizationEvent());
 
-            var player = Minecraft.getInstance().player;
-            if (player == null || !Settings.Client.SHOW_DEBUG.get()) return;
-            player.displayClientMessage(Component.literal(message), false);
+            var mc = Minecraft.getInstance();
+            if (mc.player == null || !Settings.Client.SHOW_DEBUG.get()) return;
+            Minecraft.getInstance().gui.getChat().addClientSystemMessage(Component.literal(message));
         }
     }
 

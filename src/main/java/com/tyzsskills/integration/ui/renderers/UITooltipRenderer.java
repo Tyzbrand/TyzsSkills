@@ -2,7 +2,7 @@ package com.tyzsskills.integration.ui.renderers;
 
 import com.tyzsskills.Settings;
 import com.tyzsskills.integration.ui.models.UITooltip;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class UITooltipRenderer {
     public static void render(GuiGraphics gui, UITooltip tooltip, int mouseX, int mouseY, int screenWidth, int screenHeight) {

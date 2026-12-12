@@ -7,7 +7,7 @@ import com.tyzsskills.api.interfaces.ISpell;
 import com.tyzsskills.api.records.SpellProperty;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
@@ -24,7 +24,7 @@ public class Spell implements ISpell {
         this.id = id;
         this.price = price;
 
-        var tempIcon = ResourceLocation.tryParse(icon);
+        var tempIcon = Identifier.tryParse(icon);
         if(tempIcon == null) tempIcon = Constants.DEFAULT_ICON.texture();
         this.icon = tempIcon;
 
@@ -39,7 +39,7 @@ public class Spell implements ISpell {
     protected String id;
     protected int price;
 
-    protected ResourceLocation icon;
+    protected Identifier icon;
     protected String displayName;
     protected String description;
 
@@ -48,7 +48,7 @@ public class Spell implements ISpell {
     @Override
     public @NotNull String getId() {return id;}
     @Override
-    public @NotNull ResourceLocation getIcon() {return icon;}
+    public @NotNull Identifier getIcon() {return icon;}
     @Override
     public @NotNull String getDisplayName() {return displayName;}
     @Override

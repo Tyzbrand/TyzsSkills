@@ -2,13 +2,12 @@ package com.tyzsskills.integration.ui.models;
 
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.integration.ui.abstracts.UIElement;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Consumer;
@@ -54,18 +53,18 @@ public class UIEditBox extends UIElement {
     @Override
     protected void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
         var drawX = getRawX();
-        var drawY = getRawY() + (getRawHeight() - Styles.FONT.lineHeight) / 2 + 1;
+        var drawY = getRawY() + (getRawHeight() - Styles.font.lineHeight) / 2 + 1;
 
         if (value.isEmpty() && !isFocused) {
-            if (placeholder != null) gui.drawString(Styles.FONT, placeholder, drawX, drawY, 0xFFFFFFFF, shadow);
+            if (placeholder != null) gui.drawString(Styles.font, placeholder, drawX, drawY, 0xFFFFFFFF, shadow);
             return;
         }
 
-        var availableWidth = Math.max(1, getRawWidth() - Styles.FONT.width("|") - 2);
+        var availableWidth = Math.max(1, getRawWidth() - Styles.font.width("|") - 2);
         updateDisplayOffset(availableWidth);
-        var visibleText = Styles.FONT.plainSubstrByWidth(value.substring(displayOffset), availableWidth);
+        var visibleText = Styles.font.plainSubstrByWidth(value.substring(displayOffset), availableWidth);
 
-        gui.drawString(Styles.FONT, visibleText, drawX, drawY, 0xFFFFFFFF, shadow);
+        gui.drawString(Styles.font, visibleText, drawX, drawY, 0xFFFFFFFF, shadow);
 
         if (!isFocused) return;
 
@@ -79,16 +78,16 @@ public class UIEditBox extends UIElement {
             var start = Mth.clamp(Math.min(cursorPos, selectionPos), visibleStart, visibleEnd);
             var end = Mth.clamp(Math.max(cursorPos, selectionPos), visibleStart, visibleEnd);
             if (start != end) {
-                var selX1 = drawX + Styles.FONT.width(value.substring(visibleStart, start));
-                var selX2 = drawX + Styles.FONT.width(value.substring(visibleStart, end));
-                gui.fill(selX1, drawY - 1, selX2, drawY + Styles.FONT.lineHeight, 0x803366FF);
+                var selX1 = drawX + Styles.font.width(value.substring(visibleStart, start));
+                var selX2 = drawX + Styles.font.width(value.substring(visibleStart, end));
+                gui.fill(selX1, drawY - 1, selX2, drawY + Styles.font.lineHeight, 0x803366FF);
             }
         }
 
         var showCursor = ((Util.getMillis() - lastActionTime) / 500L) % 2L == 0L;
         if (showCursor && cursorPos >= visibleStart && cursorPos <= visibleEnd) {
-            var cursorX = drawX + Styles.FONT.width(value.substring(visibleStart, cursorPos));
-            gui.drawString(Styles.FONT, "|", cursorX, drawY, 0xFFD0D0D0, shadow);
+            var cursorX = drawX + Styles.font.width(value.substring(visibleStart, cursorPos));
+            gui.drawString(Styles.font, "|", cursorX, drawY, 0xFFD0D0D0, shadow);
         }
     }
 
@@ -100,12 +99,12 @@ public class UIEditBox extends UIElement {
 
             var relativeX = Math.max(0, mouseX - getRawX());
             var visiblePart = value.substring(Mth.clamp(displayOffset, 0, value.length()));
-            var textBeforeClick = Styles.FONT.plainSubstrByWidth(visiblePart, relativeX);
+            var textBeforeClick = Styles.font.plainSubstrByWidth(visiblePart, relativeX);
             var clickedIndex = displayOffset + textBeforeClick.length();
 
             if (clickedIndex < value.length()) {
-                var distToChar = relativeX - Styles.FONT.width(textBeforeClick);
-                var charWidth = Styles.FONT.width(String.valueOf(value.charAt(clickedIndex)));
+                var distToChar = relativeX - Styles.font.width(textBeforeClick);
+                var charWidth = Styles.font.width(String.valueOf(value.charAt(clickedIndex)));
                 if (distToChar > charWidth / 2) clickedIndex++;
             }
             this.textHelper.setCursorPos(clickedIndex, Screen.hasShiftDown());
@@ -149,11 +148,11 @@ public class UIEditBox extends UIElement {
         if (displayOffset > value.length()) displayOffset = value.length();
         if (cursorPos < displayOffset) displayOffset = cursorPos;
 
-        while (displayOffset < cursorPos && Styles.FONT.width(value.substring(displayOffset, cursorPos)) > availableWidth) {
+        while (displayOffset < cursorPos && Styles.font.width(value.substring(displayOffset, cursorPos)) > availableWidth) {
             displayOffset++;
         }
 
-        while (displayOffset > 0 && Styles.FONT.width(value.substring(displayOffset - 1)) <= availableWidth) {
+        while (displayOffset > 0 && Styles.font.width(value.substring(displayOffset - 1)) <= availableWidth) {
             displayOffset--;
         }
     }

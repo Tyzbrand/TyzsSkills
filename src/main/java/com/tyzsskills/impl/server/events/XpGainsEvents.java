@@ -5,6 +5,7 @@ import com.tyzsskills.impl.server.attachments.BlockMarker;
 import com.tyzsskills.impl.server.attachments.ExplorationProgression;
 import com.tyzsskills.impl.server.xp.XpGainRegistry;
 import com.tyzsskills.impl.server.xp.XpManager;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
@@ -94,7 +95,7 @@ public class XpGainsEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if(player.isCreative() && !Settings.Server.EARN_XP_IN_CREATIVE.get()) return;
         if(!Settings.Server.EARN_FROM_EATING.get()) return;
-        if(event.getItem().getFoodProperties(player) == null) return;
+        if(event.getItem().get(DataComponents.FOOD) == null) return;
 
         var value = XpGainRegistry.getFoodValue(event.getItem(), player);
         if(value > 0) XpManager.earnXp(player, value);
@@ -161,7 +162,7 @@ public class XpGainsEvents {
         if(biomeValue > 0.0){
             var biomeKey = player.level().getBiome(player.blockPosition()).getKey();
             if(biomeKey != null){
-                String biomeID = biomeKey.location().toString();
+                String biomeID = biomeKey.identifier().toString();
 
                 if(!data.hasDiscoveredBiome(biomeID)){
                     data.addBiome(biomeID);
@@ -171,7 +172,7 @@ public class XpGainsEvents {
         }
 
         if(dimensionValue > 0.0){
-            String dimensionID = player.level().dimension().location().toString();
+            String dimensionID = player.level().dimension().identifier().toString();
 
             if(!data.hasDiscoveredAnyDimension()){
                 data.addDimension(dimensionID);

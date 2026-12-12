@@ -36,7 +36,7 @@ public class TyzsSkillsAPI {
     private static final class ClientHolder {private static final IClientCache INSTANCE = new ClientCacheWrapper();}
 
     public static @NotNull IClientCache client() {
-        if (!FMLEnvironment.dist.isClient()) {
+        if (!FMLEnvironment.getDist().isClient()) {
             throw new IllegalStateException("TyzsSkillsAPI#client can only be called on the client.");
         }
         return ClientHolder.INSTANCE;

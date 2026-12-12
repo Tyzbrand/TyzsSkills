@@ -82,7 +82,6 @@ public class RuntimeEvents {
 
         PacketDistributor.sendToPlayer(player, UpdatePayloads.getInitPayload(player));
 
-        CompatibilityManager.processMigration(player);
         CompatibilityManager.processMigrationV2(player);
         CompatibilityManager.processMigrationV4(player);
 
@@ -106,8 +105,7 @@ public class RuntimeEvents {
         if(!(event.getOriginal() instanceof ServerPlayer oldPlayer) ||
                 !(event.getEntity() instanceof ServerPlayer newPlayer)) return;
 
-        var oldData = oldPlayer.getData(PlayerData.DATA).serializeNBT(oldPlayer.registryAccess());
-        newPlayer.getData(PlayerData.DATA).deserializeNBT(newPlayer.registryAccess(), oldData);
+        newPlayer.getData(PlayerData.DATA).copyFrom(oldPlayer.getData(PlayerData.DATA));
 
         if(event.isWasDeath()) {
             DeathPenaltiesManager.applySpPenalty(newPlayer);

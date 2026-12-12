@@ -1,14 +1,13 @@
 package com.tyzsskills.impl.server.attachments;
 
+import com.mojang.serialization.Codec;
 import com.tyzsskills.Tyzsskills;
 import com.tyzsskills.api.records.Cooldown;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
+import com.tyzsskills.api.tools.Codecs;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.NotNull;
@@ -18,7 +17,7 @@ import org.jetbrains.annotations.UnmodifiableView;
 import java.util.*;
 import java.util.function.Supplier;
 
-public class PlayerData implements INBTSerializable<CompoundTag> {
+public class PlayerData implements ValueIOSerializable {
 
     //SKILLS
     private final Map<String, Integer> playerSkills = new HashMap<>();
@@ -51,6 +50,27 @@ public class PlayerData implements INBTSerializable<CompoundTag> {
     //COMPAT
     private final Set<String> compatibility_tags = new HashSet<>();
 
+    //IMPL
+    public void copyFrom(PlayerData old){
+        playerSkills.clear(); playerSkills.putAll(old.playerSkills);
+        playerBookmarks.clear(); playerBookmarks.addAll(old.playerBookmarks);
+        playerDeactivations.clear(); playerDeactivations.addAll(old.playerDeactivations);
+
+        playerSpells.clear(); playerSpells.addAll(old.playerSpells);
+        playerSpellsProperties.clear(); playerSpellsProperties.putAll(old.playerSpellsProperties);
+        playerSpellSlots.clear(); playerSpellSlots.putAll(old.playerSpellSlots);
+
+        playerSpellCooldowns.clear(); playerSpellCooldowns.putAll(old.playerSpellCooldowns);
+        playerLevel = old.playerLevel;
+        playerSP = old.playerSP;
+        playerXP = old.playerXP;
+
+        lastResetBucket = old.lastResetBucket;
+        xpQuota = old.xpQuota;
+        spQuota = old.spQuota;
+
+        compatibility_tags.clear(); compatibility_tags.addAll(old.compatibility_tags);
+    }
 
     //region SKILLS
     //-----------------Skill level-----------------
@@ -199,54 +219,36 @@ public class PlayerData implements INBTSerializable<CompoundTag> {
 
     //region SERIALIZATION
     @Override
-    public CompoundTag serializeNBT(HolderLookup.@NotNull Provider provider) {
-        var tag = new CompoundTag();
+    public void serialize(@NotNull ValueOutput out) {
+        out.store("skill_levels", Codecs.STRING_INT_MAP, playerSkills);
 
-        CompoundTag skillLevels = new CompoundTag();
-        for(var entry : playerSkills.entrySet()) skillLevels.putInt(entry.getKey(), entry.getValue());
-        tag.put("skill_levels", skillLevels);
+        var bookmarks = out.list("skill_bookmarks", Codec.STRING);
+        playerBookmarks.forEach(bookmarks::add);
 
-        ListTag bookmarks = new ListTag();
-        playerBookmarks.forEach(b -> bookmarks.add(StringTag.valueOf(b)));
-        tag.put("skill_bookmarks", bookmarks);
+        var deactivations = out.list("skill_deactivations", Codec.STRING);
+        playerDeactivations.forEach(deactivations::add);
 
-        ListTag deactivations = new ListTag();
-        playerDeactivations.forEach(b -> deactivations.add(StringTag.valueOf(b)));
-        tag.put("skill_deactivations", deactivations);
+        var spells = out.list("spells", Codec.STRING);
+        playerSpells.forEach(spells::add);
 
-        ListTag spells = new ListTag();
-        playerSpells.forEach(b -> spells.add(StringTag.valueOf(b)));
-        tag.put("spells", spells);
+        out.store("property_levels", Codecs.STRING_INT_MAP, playerSpellsProperties);
+        out.store("spell_slots", Codecs.INT_STRING_MAP, playerSpellSlots);
+        out.store("spell_cooldowns", Codecs.STRING_COOLDOWN_MAP, playerSpellCooldowns);
 
-        CompoundTag propertyLevels = new CompoundTag();
-        for(var entry : playerSpellsProperties.entrySet()) propertyLevels.putInt(entry.getKey(), entry.getValue());
-        tag.put("property_levels", propertyLevels);
+        out.putInt("skill_level", playerLevel);
+        out.putInt("skill_point", playerSP);
+        out.putFloat("skill_xp", playerXP);
 
-        CompoundTag spellSlots = new CompoundTag();
-        for(var entry : playerSpellSlots.entrySet()) spellSlots.putString(String.valueOf(entry.getKey()), entry.getValue());
-        tag.put("spell_slots", spellSlots);
+        var compatibilityTags = out.list("compatibility_tags", Codec.STRING);
+        compatibility_tags.forEach(compatibilityTags::add);
 
-        CompoundTag spellCooldowns = new CompoundTag();
-        for (var entry : playerSpellCooldowns.entrySet()) spellCooldowns.put(entry.getKey(), entry.getValue().toNBT());
-        tag.put("spell_cooldowns", spellCooldowns);
-
-        tag.putInt("skill_level", playerLevel);
-        tag.putInt("skill_point", playerSP);
-        tag.putFloat("skill_xp", playerXP);
-
-        ListTag compatTags = new ListTag();
-        compatibility_tags.forEach(b -> compatTags.add(StringTag.valueOf(b)));
-        tag.put("compatibility_tags", compatTags);
-
-        tag.putLong("last_reset_bucket", lastResetBucket);
-        tag.putFloat("xp_quota", xpQuota);
-        tag.putInt("sp_quota", spQuota);
-
-        return tag;
+        out.putLong("last_reset_bucket", lastResetBucket);
+        out.putFloat("xp_quota", xpQuota);
+        out.putInt("sp_quota", spQuota);
     }
 
     @Override
-    public void deserializeNBT(HolderLookup.@NotNull Provider provider, CompoundTag compoundTag) {
+    public void deserialize(@NotNull ValueInput in) {
         playerBookmarks.clear();
         playerDeactivations.clear();
         playerSkills.clear();
@@ -256,60 +258,24 @@ public class PlayerData implements INBTSerializable<CompoundTag> {
         playerSpellSlots.clear();
         playerSpellCooldowns.clear();
 
-        if(compoundTag.contains("skill_levels")) {
-            CompoundTag skillsTag = compoundTag.getCompound("skill_levels");
-            for(String key : skillsTag.getAllKeys()) playerSkills.put(key, skillsTag.getInt(key));
-        }
+        in.read("skill_levels", Codecs.STRING_INT_MAP).ifPresent(playerSkills::putAll);
+        in.listOrEmpty("skill_bookmarks", Codec.STRING).forEach(playerBookmarks::add);
+        in.listOrEmpty("skill_deactivations", Codec.STRING).forEach(playerDeactivations::add);
 
-        if(compoundTag.contains("skill_bookmarks")){
-            for (var id : compoundTag.getList("skill_bookmarks", Tag.TAG_STRING)){
-                playerBookmarks.add(id.getAsString());
-            }
-        }
+        in.listOrEmpty("spells", Codec.STRING).forEach(playerSpells::add);
+        in.read("property_levels", Codecs.STRING_INT_MAP).ifPresent(playerSpellsProperties::putAll);
+        in.read("spell_slots", Codecs.INT_STRING_MAP).ifPresent(playerSpellSlots::putAll);
+        in.read("spell_cooldowns", Codecs.STRING_COOLDOWN_MAP).ifPresent(playerSpellCooldowns::putAll);
 
-        if(compoundTag.contains("skill_deactivations")){
-            for (var id : compoundTag.getList("skill_deactivations", Tag.TAG_STRING)){
-                playerDeactivations.add(id.getAsString());
-            }
-        }
+        playerLevel = in.getIntOr("skill_level", 1);
+        playerSP = in.getIntOr("skill_point", 0);
+        playerXP = in.getFloatOr("skill_xp", 0f);
 
-        if(compoundTag.contains("spells")){
-            for (var id : compoundTag.getList("spells", Tag.TAG_STRING)){
-                playerSpells.add(id.getAsString());
-            }
-        }
+        in.listOrEmpty("compatibility_tags", Codec.STRING).forEach(compatibility_tags::add);
 
-        if(compoundTag.contains("property_levels")) {
-            CompoundTag propTag = compoundTag.getCompound("property_levels");
-            for(String key : propTag.getAllKeys()) playerSpellsProperties.put(key, propTag.getInt(key));
-        }
-
-        if(compoundTag.contains("spell_slots")) {
-            CompoundTag propTag = compoundTag.getCompound("spell_slots");
-            for(String key : propTag.getAllKeys()) playerSpellSlots.put(Integer.parseInt(key), propTag.getString(key));
-        }
-
-        if (compoundTag.contains("spell_cooldowns")) {
-            CompoundTag cooldownsTag = compoundTag.getCompound("spell_cooldowns");
-            for (String key : cooldownsTag.getAllKeys()) {
-                playerSpellCooldowns.put(key, Cooldown.fromNBT(cooldownsTag.getCompound(key)));
-            }
-        }
-
-        if(compoundTag.contains("skill_level")) playerLevel = compoundTag.getInt("skill_level");
-        if(compoundTag.contains("skill_point")) playerSP = compoundTag.getInt("skill_point");
-        if(compoundTag.contains("skill_xp")) playerXP = compoundTag.getFloat("skill_xp");
-
-
-        if(compoundTag.contains("compatibility_tags")){
-            for (var id : compoundTag.getList("compatibility_tags", Tag.TAG_STRING)){
-                compatibility_tags.add(id.getAsString());
-            }
-        }
-
-        if(compoundTag.contains("last_reset_bucket")) lastResetBucket = compoundTag.getLong("last_reset_bucket");
-        if(compoundTag.contains("xp_quota")) xpQuota = compoundTag.getFloat("xp_quota");
-        if(compoundTag.contains("sp_quota")) spQuota = compoundTag.getInt("sp_quota");
+        lastResetBucket = in.getLongOr("last_reset_bucket", -1L);
+        xpQuota = in.getFloatOr("xp_quota", 0f);
+        spQuota = in.getIntOr("sp_quota", 0);
     }
     //endregion
 

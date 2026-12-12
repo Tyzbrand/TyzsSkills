@@ -18,14 +18,6 @@ public class Enums {
 
     public enum FileBehavior {MERGE, OVERWRITE}
 
-    public enum PermissionLevel{
-        NONE(0), MODERATOR(1), OPERATOR(2), ADMIN(3), OWNER(4);
-
-        PermissionLevel(int level) {this.level = level;}
-        private final int level;
-        public int level(){return level;}
-    }
-
     //SETTINGS
     public enum SettingCategory {
         SERVER_GENERAL(0, false),

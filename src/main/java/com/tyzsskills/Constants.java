@@ -1,7 +1,7 @@
 package com.tyzsskills;
 
 import com.tyzsskills.integration.ui.records.UITexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Constants {
     public static final int SKILL_MAX_LEVEL = 99;
@@ -13,6 +13,6 @@ public class Constants {
     public static final int BASE_SLOTS = 3;
 
     public static final UITexture DEFAULT_ICON =
-            new UITexture(ResourceLocation.parse("minecraft:textures/item/barrier.png"), 16, 16);
+            new UITexture(Identifier.parse("minecraft:textures/item/barrier.png"), 16, 16);
 
 }

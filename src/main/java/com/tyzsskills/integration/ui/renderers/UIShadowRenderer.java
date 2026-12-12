@@ -4,9 +4,8 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.Settings;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,14 +15,14 @@ public class UIShadowRenderer {
     private static final float SHADOW_STRENGTH = .9f; // Valeur elevée = Ombre + présente/sombre (ombre plus marquée).
     private static final float SIGMA_FACTOR = .5f;    // Valeur elevée = Flou + large/diffus (ombre plus éloignée).
 
-    private record ShadowKey(ResourceLocation texture, int u, int v, int w, int h, int texW, int texH, int sizeTenths) {}
-    private record CachedShadow(ResourceLocation location, int texW, int texH, int padGui) {
+    private record ShadowKey(Identifier texture, int u, int v, int w, int h, int texW, int texH, int sizeTenths) {}
+    private record CachedShadow(Identifier location, int texW, int texH, int padGui) {
         static final CachedShadow EMPTY = new CachedShadow(null, 0, 0, 0);
     }
 
     private static final Map<ShadowKey, CachedShadow> CACHE = new HashMap<>();
 
-    public static void render(GuiGraphics gui, ResourceLocation texture, int x, int y, int u, int v, int w, int h, int texW, int texH, float shadowSize, float elementAlpha) {
+    public static void render(GuiGraphics gui, Identifier texture, int x, int y, int u, int v, int w, int h, int texW, int texH, float shadowSize, float elementAlpha) {
         if(texture == null || shadowSize <= 0f || elementAlpha <= .05f || !Settings.Client.RENDER_SHADOWS.get()) return;
         if(w <= 0 || h <= 0 || texW <= 0 || texH <= 0) return;
 
