@@ -169,6 +169,7 @@ public class SkillPresets {
         finalList.add(SkillPrefab.immutable("true_strike", category, List.of(10, 18, 32))
                 .addCustomValue("success_probability", new ValueSet(List.of(3f, 6f, 9f), "skill.tyzs_skills.unit.percentage"))
                 .withBehavior(new TrueStrikeEffect())
+                .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("entity_blacklist", new ListTag());})))
                 .build());
 
         finalList.add(SkillPrefab.immutable("sunder_armor", category, List.of(8, 10, 13, 17, 22))

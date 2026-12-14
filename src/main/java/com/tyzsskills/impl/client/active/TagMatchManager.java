@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -57,7 +58,9 @@ public class TagMatchManager {
     //ENTITIES
     private static final Map<String, Predicate<EntityType<?>>> ENTITY_CACHE = new ConcurrentHashMap<>();
 
-    public static boolean isEntityInList(@NotNull CompoundTag params, @NotNull String listKey, @NotNull EntityType<?> type){
+    public static boolean isEntityInList(@Nullable CompoundTag params, @NotNull String listKey, @NotNull EntityType<?> type){
+        if(params == null) return false;
+
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
@@ -69,6 +72,7 @@ public class TagMatchManager {
 
     public static boolean doesEntityMatch(@NotNull String entry, @NotNull EntityType<?> type){
         if(entry.isEmpty()) return false;
+
         var test = ENTITY_CACHE.computeIfAbsent(entry, TagMatchManager::entityTest);
         return test.test(type);
     }
@@ -94,7 +98,9 @@ public class TagMatchManager {
     //ITEMS
     private static final Map<String, Predicate<ItemStack>> ITEM_CACHE = new ConcurrentHashMap<>();
 
-    public static boolean isItemInList(@NotNull CompoundTag params, @NotNull String listKey, @NotNull ItemStack stack){
+    public static boolean isItemInList(@Nullable CompoundTag params, @NotNull String listKey, @NotNull ItemStack stack){
+        if(params == null) return false;
+
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
