@@ -16,10 +16,3 @@ site:
       draft: true
       content:
         directory: ./v7
-    - type: space
-      key: space-3
-      title: Imported content
-      path: imported-content
-      draft: true
-      content:
-        directory: ./imported-content
