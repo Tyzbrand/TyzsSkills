@@ -36,6 +36,7 @@ public class SkillPresets {
                                 AttributeModifier.Operation.ADD_VALUE,
                                 List.of(2.0f, 4.0f, 6.0f, 8.0f, 10.0f, 12.0f, 14.0f, 16.0f, 18.0f, 20.0f),
                                 "skill.tyzs_skills.unit.half_hearts"))
+                        .withConfig(new SkillConfiguration().withPermanent(true))
                 .build());
 
         finalList.add(SkillPrefab.generic("oxygen_boost", category, List.of(2, 3, 5, 8))
