@@ -14,7 +14,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 import java.util.Set;
 
-public class ResistanceEffect  extends SkillBehavior {
+public class GritEffect extends SkillBehavior {
 
     @Override
     public void registerEvent(IEventBus eventBus, ISkill skill) {

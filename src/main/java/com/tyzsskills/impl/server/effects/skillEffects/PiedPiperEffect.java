@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.List;
 
-public class HagglerEffect extends SkillBehavior {
+public class PiedPiperEffect extends SkillBehavior {
 
     @Override
     public void registerEvent(IEventBus eventBus, ISkill skill) {

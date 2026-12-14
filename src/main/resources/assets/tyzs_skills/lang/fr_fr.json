@@ -57,7 +57,7 @@
   "stag.tyzs_skills.attribute": "attribut",
   "stag.tyzs_skills.sneak_prevention": "s'accroupir pour ignorer",
   "button.tyzs_skills.inventory_btn": "Menu de compétences",
-  "key.categories.tyzs_skills": "Tyz's Skills",
+  "key.category.tyzs_skills.main": "Tyz's Skills",
   "key.tyzs_skills.open_menu": "Ouvrir le menu de compétences",
   "key.tyzs_skills.open_wheel": "Ouvrir la roue des sorts",
   "key.tyzs_skills.open_settings": "Ouvrir les paramètres",

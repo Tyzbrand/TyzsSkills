@@ -7,7 +7,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 
-public class StealthEffect extends SkillBehavior {
+public class LowProfileEffect extends SkillBehavior {
 
 
     @Override

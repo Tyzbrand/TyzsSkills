@@ -60,7 +60,7 @@ public class SkillConfiguration {
 
     //Specific Parameters
     private CompoundTag parameters = null;
-    public @NotNull CompoundTag parameters(){return parameters;}
+    public @NotNull CompoundTag parameters(){return parameters == null ? new CompoundTag() : parameters;}
 
     //Tags
     private @UnmodifiableView List<SkillTag> tags = null;

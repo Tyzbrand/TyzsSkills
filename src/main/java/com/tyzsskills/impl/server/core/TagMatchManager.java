@@ -1,4 +1,4 @@
-package com.tyzsskills.impl.client.active;
+package com.tyzsskills.impl.server.core;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -10,7 +10,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -25,7 +24,7 @@ public class TagMatchManager {
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
-                if(TagMatchManager.doesBlockMatch(blackList.getString(i), state)) return true;
+                if(doesBlockMatch(blackList.getString(i), state)) return true;
             }
         }
         return false;
@@ -58,13 +57,11 @@ public class TagMatchManager {
     //ENTITIES
     private static final Map<String, Predicate<EntityType<?>>> ENTITY_CACHE = new ConcurrentHashMap<>();
 
-    public static boolean isEntityInList(@Nullable CompoundTag params, @NotNull String listKey, @NotNull EntityType<?> type){
-        if(params == null) return false;
-
+    public static boolean isEntityInList(@NotNull CompoundTag params, @NotNull String listKey, @NotNull EntityType<?> type){
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
-                if(TagMatchManager.doesEntityMatch(blackList.getString(i), type)) return true;
+                if(doesEntityMatch(blackList.getString(i), type)) return true;
             }
         }
         return false;
@@ -98,13 +95,11 @@ public class TagMatchManager {
     //ITEMS
     private static final Map<String, Predicate<ItemStack>> ITEM_CACHE = new ConcurrentHashMap<>();
 
-    public static boolean isItemInList(@Nullable CompoundTag params, @NotNull String listKey, @NotNull ItemStack stack){
-        if(params == null) return false;
-
+    public static boolean isItemInList(@NotNull CompoundTag params, @NotNull String listKey, @NotNull ItemStack stack){
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
-                if(TagMatchManager.doesItemMatch(blackList.getString(i), stack)) return true;
+                if(doesItemMatch(blackList.getString(i), stack)) return true;
             }
         }
         return false;

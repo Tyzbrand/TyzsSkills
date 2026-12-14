@@ -2,7 +2,7 @@ package com.tyzsskills.impl.server.effects.skillEffects;
 
 import com.tyzsskills.api.interfaces.ISkill;
 import com.tyzsskills.api.model.SkillBehavior;
-import com.tyzsskills.impl.client.active.TagMatchManager;
+import com.tyzsskills.impl.server.core.TagMatchManager;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,7 +11,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-public class CriticalHitEffect extends SkillBehavior {
+public class WeakPointEffect extends SkillBehavior {
 
     @Override
     public void registerEvent(IEventBus eventBus, ISkill skill) {

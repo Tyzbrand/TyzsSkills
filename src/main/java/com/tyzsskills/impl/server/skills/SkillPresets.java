@@ -8,7 +8,6 @@ import com.tyzsskills.impl.server.effects.skillEffects.*;
 import com.tyzsskills.impl.server.registries.TagRegistry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import org.jetbrains.annotations.NotNull;
 
@@ -117,19 +116,19 @@ public class SkillPresets {
 
         finalList.add(SkillPrefab.immutable("venomous_attack", category, List.of(3, 4, 6, 8, 10))
                 .addCustomValue("success_probability", new ValueSet(List.of(3f, 8f, 14f, 25f, 40f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new VenomousAttackEffect())
+                .withBehavior(new VenomousStrikeEffect())
                 .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("entity_blacklist", new ListTag());})))
                 .build());
 
         finalList.add(SkillPrefab.immutable("critical_hit", category, List.of(5, 6, 8, 10, 13))
                 .addCustomValue("success_probability", new ValueSet(List.of(5f, 10f, 15f, 20f, 25f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new CriticalHitEffect())
+                .withBehavior(new WeakPointEffect())
                 .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("entity_blacklist", new ListTag());})))
                 .build());
 
         finalList.add(SkillPrefab.immutable("damage_deal", category, List.of(6, 7, 10, 13, 16))
                 .addCustomValue("success_probability", new ValueSet(List.of(3f, 7f, 11f, 15f, 20f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new DamageDealEffect())
+                .withBehavior(new DeflectionEffect())
                 .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("entity_blacklist", new ListTag());})))
                 .build());
 
@@ -141,7 +140,7 @@ public class SkillPresets {
 
         finalList.add(SkillPrefab.immutable("resistance", category, List.of(8, 10, 12, 16, 20, 24))
                 .addCustomValue("damage_resistance", new ValueSet(List.of(7f, 15f, 20f, 30f, 35f, 45f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new ResistanceEffect())
+                .withBehavior(new GritEffect())
                 .build());
 
         finalList.add(SkillPrefab.immutable("backstab", category, List.of(3, 4, 6, 8, 11))
@@ -153,7 +152,7 @@ public class SkillPresets {
         finalList.add(SkillPrefab.immutable("rage", category, List.of(4, 5, 7, 10, 13))
                 .addCustomValue("damage_buff", new ValueSet(List.of(10f, 20f, 30f, 40f, 50f), "skill.tyzs_skills.unit.percentage_damage"))
                 .addCustomValue("health_threshold", new ValueSet(List.of(10f, 10f, 20f, 20f, 30f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new RageEffect())
+                .withBehavior(new BerserkerEffect())
                 .build());
 
         finalList.add(SkillPrefab.immutable("resilience", category, List.of(2, 2, 2, 3, 3, 4, 4, 4, 5))
@@ -163,7 +162,7 @@ public class SkillPresets {
 
         finalList.add(SkillPrefab.immutable("jinxed", category, List.of(2, 4, 6))
                 .addCustomValue("success_probability", new ValueSet(List.of(3f, 5f, 7f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new JinxedEffect())
+                .withBehavior(new JinxEffect())
                 .build());
 
         finalList.add(SkillPrefab.immutable("true_strike", category, List.of(10, 18, 32))
@@ -180,7 +179,7 @@ public class SkillPresets {
 
         finalList.add(SkillPrefab.immutable("stealth", category, List.of(6, 7, 10, 13, 16))
                 .addCustomValue("range_reduction", new ValueSet(List.of(10f, 20f, 30f, 40f, 50f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new StealthEffect())
+                .withBehavior(new LowProfileEffect())
                 .build());
 
         return finalList;
@@ -199,19 +198,19 @@ public class SkillPresets {
 
         finalList.add(SkillPrefab.immutable("nutrition", category, List.of(5, 6, 8, 10, 13))
                 .addCustomValue("nutrition_bonus", new ValueSet(List.of(5f, 10f, 15f, 20f, 25f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new NutritionEffect())
+                .withBehavior(new GourmetEffect())
                 .withConfig(new SkillConfiguration().withParameters(makeTag(tag -> {tag.put("food_blacklist", new ListTag());})))
                 .build());
 
         finalList.add(SkillPrefab.immutable("experience_boost", category, List.of(8, 10, 14, 18, 23))
                 .addCustomValue("bonus_percentage", new ValueSet(List.of(20f, 40f, 60f, 80f, 100f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new ExperienceBoostEffect())
+                .withBehavior(new WisdomEffect())
                 .build());
 
 
         finalList.add(SkillPrefab.immutable("magnet", category, List.of(9, 13, 20, 29))
                 .addCustomValue("block_radius", new ValueSet(List.of(3f, 5f, 7f, 10f), "skill.tyzs_skills.unit.block_radius"))
-                .withBehavior(new MagnetEffect())
+                .withBehavior(new LodestoneEffect())
                 .withConfig(new SkillConfiguration()
                         .withTags(List.of(TagRegistry.SNEAK_PREVENTION))
                         .withParameters(makeTag(tag -> {tag.put("item_blacklist", new ListTag());})))
@@ -243,7 +242,7 @@ public class SkillPresets {
         finalList.add(SkillPrefab.immutable("haggler", category, List.of(2, 3, 5, 8))
                 .addCustomValue("block_radius", new ValueSet(List.of(10f, 15f, 20f, 25f), "skill.tyzs_skills.unit.block_radius"))
                 .addCustomValue("villager_speed", new ValueSet(List.of(0f, 5f, 5f, 10f), "skill.tyzs_skills.unit.percentage"))
-                .withBehavior(new HagglerEffect())
+                .withBehavior(new PiedPiperEffect())
                 .build());
 
         finalList.add(SkillPrefab.immutable("green_thumb", category, List.of(6, 8, 11, 15, 19))
@@ -261,7 +260,7 @@ public class SkillPresets {
         finalList.add(SkillPrefab.immutable("recoil", category, List.of(8, 12, 18, 25))
                 .addCustomValue("repulse_speed", new ValueSet(List.of(1.25f, 1.75f, 2.25f, 2.75f), "skill.tyzs_skills.unit.power"))
                 .addCustomValue("durability_penalty", new ValueSet(List.of(-2f, -5f, -8f, -11f), "skill.tyzs_skills.unit.durability"))
-                .withBehavior(new ImpulseEffect())
+                .withBehavior(new RecoilEffect())
                 .withConfig(new SkillConfiguration()
                         .withTags(List.of(TagRegistry.SNEAK_PREVENTION))
                         .withParameters(makeTag(tag -> {tag.put("item_blacklist", new ListTag());})))
@@ -288,10 +287,5 @@ public class SkillPresets {
         var specificParameters = new CompoundTag();
         populator.accept(specificParameters);
         return specificParameters;
-    }
-    private static @NotNull ListTag buildList (List<String> source){
-        var tagList = new ListTag();
-        for (var entry : source) tagList.add(StringTag.valueOf(entry));
-        return tagList;
     }
 }
