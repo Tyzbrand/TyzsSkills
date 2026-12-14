@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class JinxedEffect extends SkillBehavior {
+public class JinxEffect extends SkillBehavior {
 
     @Override
     public void registerEvent(IEventBus eventBus, ISkill skill) {

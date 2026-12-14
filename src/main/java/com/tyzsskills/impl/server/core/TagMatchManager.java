@@ -1,4 +1,4 @@
-package com.tyzsskills.impl.client.active;
+package com.tyzsskills.impl.server.core;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -24,7 +24,7 @@ public class TagMatchManager {
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
-                if(TagMatchManager.doesBlockMatch(blackList.getString(i), state)) return true;
+                if(doesBlockMatch(blackList.getString(i), state)) return true;
             }
         }
         return false;
@@ -61,7 +61,7 @@ public class TagMatchManager {
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
-                if(TagMatchManager.doesEntityMatch(blackList.getString(i), type)) return true;
+                if(doesEntityMatch(blackList.getString(i), type)) return true;
             }
         }
         return false;
@@ -69,6 +69,7 @@ public class TagMatchManager {
 
     public static boolean doesEntityMatch(@NotNull String entry, @NotNull EntityType<?> type){
         if(entry.isEmpty()) return false;
+
         var test = ENTITY_CACHE.computeIfAbsent(entry, TagMatchManager::entityTest);
         return test.test(type);
     }
@@ -98,7 +99,7 @@ public class TagMatchManager {
         if(params.contains(listKey, Tag.TAG_LIST)){
             var blackList = params.getList(listKey, Tag.TAG_STRING);
             for (int i = 0; i < blackList.size(); i++){
-                if(TagMatchManager.doesItemMatch(blackList.getString(i), stack)) return true;
+                if(doesItemMatch(blackList.getString(i), stack)) return true;
             }
         }
         return false;

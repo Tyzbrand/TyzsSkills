@@ -1,5 +1,6 @@
 package com.tyzsskills.impl.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.tyzsskills.Settings;
 import com.tyzsskills.Tyzsskills;
 import com.tyzsskills.api.Enums;
@@ -7,6 +8,7 @@ import com.tyzsskills.api.tools.FormatTools;
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.impl.client.active.SortingManager;
 import com.tyzsskills.impl.client.cache.ClientCache;
+import com.tyzsskills.impl.client.key.Keybinds;
 import com.tyzsskills.impl.client.models.SkillPanel;
 import com.tyzsskills.impl.client.models.SpellPanel;
 import com.tyzsskills.impl.client.tooltips.QuotasTooltip;
@@ -161,6 +163,12 @@ public class MainMenu extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (mainPanel.handleKeyPressed(keyCode, scanCode, modifiers)) return true;
+
+        if(Keybinds.OPEN_SKILL_MENU.isActiveAndMatches(InputConstants.getKey(keyCode, scanCode))){
+            this.onClose();
+            return true;
+        }
+        
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
     @Override

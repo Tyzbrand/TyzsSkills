@@ -7,7 +7,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-public class RageEffect extends SkillBehavior {
+public class BerserkerEffect extends SkillBehavior {
     @Override
     public void registerEvent(IEventBus eventBus, ISkill skill) {
         registerAction(

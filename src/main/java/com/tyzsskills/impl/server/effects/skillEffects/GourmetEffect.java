@@ -2,13 +2,13 @@ package com.tyzsskills.impl.server.effects.skillEffects;
 
 import com.tyzsskills.api.interfaces.ISkill;
 import com.tyzsskills.api.model.SkillBehavior;
-import com.tyzsskills.impl.client.active.TagMatchManager;
+import com.tyzsskills.impl.server.core.TagMatchManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 
-public class NutritionEffect extends SkillBehavior {
+public class GourmetEffect extends SkillBehavior {
 
     @Override
     public void registerEvent(IEventBus eventBus, ISkill skill) {
