@@ -25,9 +25,6 @@
   "gui.tyzs_skills.assign": "Assign",
   "gui.tyzs_skills.unassigned": "Unassigned",
   "gui.tyzs_skills.unassign": "Unassign",
-  "gui.tyzs_skills.active": "Active",
-  "gui.tyzs_skills.inactive": "Inactive",
-  "gui.tyzs_skills.permanent": "Permanent",
 
   "gui.tyzs_skills.Tab.all": "All",
   "gui.tyzs_skills.Tab.abilities": "Abilities",
@@ -63,6 +60,13 @@
   "stag.tyzs_skills.consumable": "consumable",
   "stag.tyzs_skills.attribute" : "attribute",
   "stag.tyzs_skills.sneak_prevention" : "sneak to bypass",
+  "stag.tyzs_skills.active": "active",
+  "stag.tyzs_skills.inactive": "inactive",
+  "stag.tyzs_skills.permanent": "permanent",
+  "stag.tyzs_skills.locked": "locked",
+  "stag.tyzs_skills.assigned": "assigned",
+  "stag.tyzs_skills.unassigned": "unassigned",
+
 
   "button.tyzs_skills.inventory_btn": "Skill Menu",
 

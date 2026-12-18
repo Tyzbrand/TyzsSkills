@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 public class SortingTypeTooltip extends UITooltip {
     public SortingTypeTooltip(Supplier<Enums.SortingType> type) {
         addChild(new UIText(0, 0, () -> getSortingLine(type.get()))
-                .withScale(.75f, Enums.ScalePivot.CENTER));
+                .withScale(.87f, Enums.ScalePivot.CENTER));
     }
 
     private MutableComponent getSortingLine(Enums.SortingType type){

@@ -7,6 +7,7 @@ import com.tyzsskills.api.tools.ColorTools;
 import com.tyzsskills.api.tools.FormatTools;
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.impl.client.cache.ClientCache;
+import com.tyzsskills.impl.server.registries.TagRegistry;
 import com.tyzsskills.integration.ui.models.UIContainer;
 import com.tyzsskills.integration.ui.models.UIImage;
 import com.tyzsskills.integration.ui.models.UIText;
@@ -36,16 +37,16 @@ public class SpellTooltip extends UITooltip {
 
     //region STYLES
     private static final UIStyles.BackgroundStyle ASSIGNED_BG =
-            new UIStyles.BackgroundStyle(0xFF367536, Enums.BackgroundType.CUT)
-                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF367536), Enums.BorderType.OUTER));
+            new UIStyles.BackgroundStyle(TagRegistry.ASSIGNED.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.ASSIGNED.color()), Enums.BorderType.OUTER));
 
     private static final UIStyles.BackgroundStyle UNASSIGNED_BG =
-            new UIStyles.BackgroundStyle(0xFF753636, Enums.BackgroundType.CUT)
-                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF753636), Enums.BorderType.OUTER));
+            new UIStyles.BackgroundStyle(TagRegistry.UNASSIGNED.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.UNASSIGNED.color()), Enums.BorderType.OUTER));
 
     private static final UIStyles.BackgroundStyle LOCKED_BG =
-            new UIStyles.BackgroundStyle(0xFF757575, Enums.BackgroundType.CUT)
-                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF757575), Enums.BorderType.OUTER));
+            new UIStyles.BackgroundStyle(TagRegistry.LOCKED.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.LOCKED.color()), Enums.BorderType.OUTER));
 
     private static final UIStyles.ImageStyle SLOT =
             new UIStyles.ImageStyle(32, 32, 96, 346, Styles.MAIN_TEXTURE);
@@ -151,21 +152,19 @@ public class SpellTooltip extends UITooltip {
     private void updateTags(){
         tagContainer.clear();
 
-        var ASSIGNED = Component.translatable("gui.tyzs_skills.assigned").getString().toLowerCase();
-        var UNASSIGNED = Component.translatable("gui.tyzs_skills.unassigned").getString().toLowerCase();
-        var LOCKED = Component.translatable("gui.tyzs_skills.locked").getString().toLowerCase();
+        var assigned = Component.translatable(TagRegistry.ASSIGNED.displayName());
+        var UNASSIGNED = Component.translatable(TagRegistry.UNASSIGNED.displayName());
+        var LOCKED = Component.translatable(TagRegistry.LOCKED.displayName());
 
         var scale = .57f;
 
         var isPurchased = cache.SPELLS.isSpellPurchased(spell.getId());
         var isAssigned = cache.SPELLS.isSpellAssigned(spell.getId());
 
-        var text = isPurchased ? isAssigned ? ASSIGNED : UNASSIGNED : LOCKED;
-        var finalText = Component.literal(text);
-
+        var text = isPurchased ? isAssigned ? assigned : UNASSIGNED : LOCKED;
         var bgStyle = isPurchased ? isAssigned ? ASSIGNED_BG : UNASSIGNED_BG : LOCKED_BG;
 
-        var stateText = new UIText(0, 0, () -> finalText)
+        var stateText = new UIText(0, 0, () -> text)
                 .withBackground(() -> bgStyle)
                 .withScale(scale, Enums.ScalePivot.TOP_LEFT);
 

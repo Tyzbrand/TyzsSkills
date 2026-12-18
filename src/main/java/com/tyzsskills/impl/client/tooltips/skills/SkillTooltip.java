@@ -7,6 +7,7 @@ import com.tyzsskills.api.tools.ColorTools;
 import com.tyzsskills.api.tools.FormatTools;
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.impl.client.cache.ClientCache;
+import com.tyzsskills.impl.server.registries.TagRegistry;
 import com.tyzsskills.impl.server.skills.SkillRules;
 import com.tyzsskills.integration.ui.models.UIContainer;
 import com.tyzsskills.integration.ui.models.UIImage;
@@ -38,16 +39,25 @@ public class SkillTooltip extends UITooltip {
 
     //region STYLES
     private static final UIStyles.BackgroundStyle ACTIVE_BG =
-            new UIStyles.BackgroundStyle(0xFF367536, Enums.BackgroundType.CUT)
-                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF367536), Enums.BorderType.OUTER));
+            new UIStyles.BackgroundStyle(TagRegistry.ACTIVE.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.ACTIVE.color()), Enums.BorderType.OUTER));
 
     private static final UIStyles.BackgroundStyle INACTIVE_BG =
-            new UIStyles.BackgroundStyle(0xFF753636, Enums.BackgroundType.CUT)
-                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF753636), Enums.BorderType.OUTER));
+            new UIStyles.BackgroundStyle(TagRegistry.INACTIVE.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.INACTIVE.color()), Enums.BorderType.OUTER));
 
     private static final UIStyles.BackgroundStyle PERMANENT_BG =
-            new UIStyles.BackgroundStyle(0xFF757575, Enums.BackgroundType.CUT)
-                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(0xFF757575), Enums.BorderType.OUTER));
+            new UIStyles.BackgroundStyle(TagRegistry.PERMANENT.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.PERMANENT.color()), Enums.BorderType.OUTER));
+
+    private static final UIStyles.BackgroundStyle LOCKED_BG =
+            new UIStyles.BackgroundStyle(TagRegistry.LOCKED.color(), Enums.BackgroundType.CUT)
+                    .withBorder(new UIStyles.BorderStyle(ColorTools.darken(TagRegistry.LOCKED.color()), Enums.BorderType.OUTER));
+
+    private static final MutableComponent ACTIVE_TXT = Component.translatable(TagRegistry.ACTIVE.displayName());
+    private static final MutableComponent INACTIVE_TXT = Component.translatable(TagRegistry.INACTIVE.displayName());
+    private static final MutableComponent PERMANENT_TXT = Component.translatable(TagRegistry.PERMANENT.displayName());
+    private static final MutableComponent LOCKED_TXT = Component.translatable(TagRegistry.LOCKED.displayName());
 
     private static final UIStyles.ImageStyle SLOT =
             new UIStyles.ImageStyle(30, 30, 97, 347, Styles.MAIN_TEXTURE);
@@ -158,15 +168,11 @@ public class SkillTooltip extends UITooltip {
     private void updateTags(){
         tagContainer.clear();
 
-        var active = Component.literal(Component.translatable("gui.tyzs_skills.active").getString().toLowerCase());
-        var inactive = Component.literal(Component.translatable("gui.tyzs_skills.inactive").getString().toLowerCase());
-        var permanent = Component.literal(Component.translatable("gui.tyzs_skills.permanent").getString().toLowerCase());
-
         var tags = skill.getTags();
         var scale = .57f;
 
-        var stateText = new UIText(0, 0, () -> skill.isPermanent() ? permanent : cache.SKILLS.isSkillDeactivated(skill.getId()) ? inactive : active)
-                .withBackground(() -> skill.isPermanent() ? PERMANENT_BG : cache.SKILLS.isSkillDeactivated(skill.getId()) ? INACTIVE_BG : ACTIVE_BG)
+        var stateText = new UIText(0, 0, this::getDynamicTagText)
+                .withBackground(this::geDynamicTagBg)
                 .withScale(scale, Enums.ScalePivot.TOP_LEFT);
 
         tagContainer.addChild(stateText);
@@ -250,6 +256,19 @@ public class SkillTooltip extends UITooltip {
         }
         currentRequirements = tempComponent;
     }
+
+
+    //EXTRACTED LOGIC
+    private MutableComponent getDynamicTagText(){
+        if(cache.SKILLS.getSkillLevel(skill.getId()) == 0) return LOCKED_TXT;
+        return skill.isPermanent() ? PERMANENT_TXT : cache.SKILLS.isSkillDeactivated(skill.getId()) ? INACTIVE_TXT : ACTIVE_TXT;
+    }
+
+    private UIStyles.BackgroundStyle geDynamicTagBg(){
+        if(cache.SKILLS.getSkillLevel(skill.getId()) == 0) return LOCKED_BG;
+        return skill.isPermanent() ? PERMANENT_BG : cache.SKILLS.isSkillDeactivated(skill.getId()) ? INACTIVE_BG : ACTIVE_BG;
+    }
+
 
     //UTILS
     private String getFormatedValue(float value){

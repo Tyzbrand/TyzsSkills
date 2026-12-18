@@ -20,7 +20,7 @@ public class XpTooltip extends UITooltip {
         cache = ClientCache.get();
 
         addChild(new UIText(0, 0, () -> currentXpLine)
-                .withScale(.75f, Enums.ScalePivot.CENTER));
+                .withScale(.87f, Enums.ScalePivot.CENTER));
     }
 
     @Override

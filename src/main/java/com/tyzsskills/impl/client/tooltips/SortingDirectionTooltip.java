@@ -14,7 +14,7 @@ public class SortingDirectionTooltip extends UITooltip {
         var descending = Component.translatable("gui.tyzs_skills.sort.descending");
 
         addChild(new UIText(0, 0, () -> direction.get() == Enums.SortingDirection.ASCENDING ? ascending : descending)
-                .withScale(.75f, Enums.ScalePivot.CENTER));
+                .withScale(.87f, Enums.ScalePivot.CENTER));
     }
 
 }
