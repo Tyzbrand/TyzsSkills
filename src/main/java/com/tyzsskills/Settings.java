@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 @ApiStatus.Internal
 public final class Settings {
-    public static final String CONFIG_VERSION = "7.15";
+    public static final String CONFIG_VERSION = "7.16";
 
     private static final Map<String, Setting<?, ?>> SERVER_REGISTRY = new LinkedHashMap<>();
     private static final Collection<Setting<?, ?>> SERVER_REGISTRY_VIEW = Collections.unmodifiableCollection(SERVER_REGISTRY.values());
@@ -304,6 +304,8 @@ public final class Settings {
         public static final BoolSetting XP_OVERLAY =
                 bool("show_xp_overlay", Enums.SettingCategory.OVERLAYS, true)
                         .withComment("Display an overlay when earning XP.");
+        public static final BoolSetting Xp_OVERLAY_PROGRESS =
+                bool("show_xp_overlay_progress", Enums.SettingCategory.OVERLAYS, true);
         public static final FloatSetting XP_OVERLAY_THRESHOLD =
                 fl("xp_overlay_threshold", Enums.SettingCategory.OVERLAYS, 0f, 0f, Float.MAX_VALUE)
                         .withComment("Minimum amount of XP required to trigger the XP gain overlay.");

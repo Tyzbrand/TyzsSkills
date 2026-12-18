@@ -208,6 +208,9 @@
   "skill.tyzs_skills.mountaineer.displayName": "Mountaineer",
   "skill.tyzs_skills.mountaineer.description": "Increases climb speed by {value}%.",
 
+  "skill.tyzs_skills.scythe_sweep.displayName": "Scythe Sweep",
+  "skill.tyzs_skills.scythe_sweep.description": "Harvests mature crops in a {block_radius}x{block_radius} area.",
+
   "spell.tyzs_skills.burst.displayName": "Burst",
   "spell.tyzs_skills.burst.description": "Launches you forward in the direction you are looking.",
 

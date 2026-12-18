@@ -278,6 +278,12 @@ public class SkillPresets {
                 .withBehavior(new DeepRestEffect())
                 .build());
 
+        finalList.add(SkillPrefab.immutable("scythe_sweep", category, List.of(6, 7))
+                .addCustomValue("block_radius", new ValueSet(List.of(3f, 5f), "skill.tyzs_skills.unit.block_radius"))
+                .withBehavior(new ScytheSweepEffect())
+                .withConfig(new SkillConfiguration().withTags(List.of(TagRegistry.SNEAK_PREVENTION)))
+                .build());
+
         return finalList;
     }
 

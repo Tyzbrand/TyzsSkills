@@ -3,6 +3,7 @@ package com.tyzsskills.impl.client.overlay;
 import com.tyzsskills.Settings;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.tools.FormatTools;
+import com.tyzsskills.impl.client.cache.ClientCache;
 import com.tyzsskills.integration.ui.models.UIOverlay;
 import com.tyzsskills.integration.ui.models.UIStackOverlay;
 import com.tyzsskills.integration.ui.models.UIText;
@@ -59,6 +60,13 @@ public class MetadataOverlay extends UIStackOverlay {
         xpText = Component.empty()
                 .append(Component.literal("+" + FormatTools.defaultFloat(currentXpGains) + " "))
                 .append(Component.translatable("gui.tyzs_skills.xp").getString().toLowerCase());
+
+
+        if(Settings.Client.Xp_OVERLAY_PROGRESS.get()){
+            var cache = ClientCache.get().METADATA;
+            var progress = (int)(cache.getXp() / cache.getXpGoal() * 100f);
+            xpText.append(Component.literal(" (" + progress + "%)").withStyle(ChatFormatting.DARK_GRAY));
+        }
     }
     //endregion
 
