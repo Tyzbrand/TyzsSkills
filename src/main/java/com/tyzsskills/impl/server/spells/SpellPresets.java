@@ -26,7 +26,7 @@ public class SpellPresets {
                     .addProperty(new SpellProperty(
                             "burst_speed",
                             List.of(3, 4, 6, 8),
-                            1, List.of(1.25f, 1.50f, 1.75f, 2f),
+                                    .8f, List.of(0.95f, 1.1f, 1.25f, 1.4f),
                             "property.tyzs_skills.burst.speed.displayName",
                             "property.tyzs_skills.burst.speed.description",
                             "skill.tyzs_skills.unit.power"))

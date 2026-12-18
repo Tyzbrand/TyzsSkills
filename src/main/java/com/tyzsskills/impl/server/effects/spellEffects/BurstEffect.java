@@ -18,6 +18,9 @@ public class BurstEffect extends SpellBehavior {
 
         var rawSpeed = speedProp.getValue(TyzsSkillsAPI.spells().getPropertyLevel(player, speedProp));
 
+        var isHungry = !player.isCreative() && player.getFoodData().getFoodLevel() <= 6;
+        if(isHungry) rawSpeed *= .4f;
+
         var currentVelocity = player.getDeltaMovement().scale(0.33);
         var dashVelocity = player.getLookAngle().scale(rawSpeed);
 
@@ -27,6 +30,8 @@ public class BurstEffect extends SpellBehavior {
 
         player.setDeltaMovement(finalVelocity);
         player.hurtMarked = true;
+
+        player.causeFoodExhaustion(3.5f);
 
         return true;
     }
