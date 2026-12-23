@@ -11,8 +11,8 @@ import com.tyzsskills.impl.client.tooltips.SearchBarTooltip;
 import com.tyzsskills.impl.client.tooltips.SortingDirectionTooltip;
 import com.tyzsskills.impl.client.tooltips.SortingTypeTooltip;
 import com.tyzsskills.impl.client.tooltips.ToggleTooltip;
-import com.tyzsskills.integration.ui.models.*;
-import com.tyzsskills.integration.ui.records.UIStyles;
+import com.tyzsskills.integration.tyzs_lib.ui.models.*;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UIStyles;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -74,7 +74,7 @@ public class SkillPanel extends UIContainer {
         this.addChild(new UIImage(0, 0, () -> BACKGROUND));
 
         tabsPanel = new UIContainer(0, 0);
-        scrollView = new UIScrollView(6, 25, 214, 108);
+        scrollView = new UIScrollView(6, 25, 214, 108, Enums.ScrollBarType.FORCED);
 
         //TO SEE SCROLL VIEW SHAPE => scrollView.addChild(new UIBackground(0, 0, 214, 150, () -> Styles.DEFAULT_BACKGROUND));
 

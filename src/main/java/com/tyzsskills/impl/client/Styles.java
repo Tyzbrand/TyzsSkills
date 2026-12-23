@@ -2,8 +2,8 @@ package com.tyzsskills.impl.client;
 
 import com.tyzsskills.Tyzsskills;
 import com.tyzsskills.api.Enums;
-import com.tyzsskills.integration.ui.records.UIStyles;
-import com.tyzsskills.integration.ui.records.UITexture;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UIStyles;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UITexture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.resources.ResourceLocation;

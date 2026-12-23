@@ -1,8 +1,8 @@
 package com.tyzsskills.impl.client.tooltips;
 
 import com.tyzsskills.api.Enums;
-import com.tyzsskills.integration.ui.models.UIText;
-import com.tyzsskills.integration.ui.models.UITooltip;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UIText;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UITooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 

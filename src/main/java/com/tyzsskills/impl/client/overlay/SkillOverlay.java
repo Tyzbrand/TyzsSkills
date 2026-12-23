@@ -3,12 +3,12 @@ package com.tyzsskills.impl.client.overlay;
 import com.tyzsskills.Settings;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.interfaces.ISkill;
-import com.tyzsskills.integration.ui.models.UIBackground;
-import com.tyzsskills.integration.ui.models.UIImage;
-import com.tyzsskills.integration.ui.models.UIOverlay;
-import com.tyzsskills.integration.ui.models.UIStackOverlay;
-import com.tyzsskills.integration.ui.records.UIStyles;
-import com.tyzsskills.integration.ui.records.UITexture;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UIBackground;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UIImage;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UIOverlay;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UIStackOverlay;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UIStyles;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UITexture;
 
 public class SkillOverlay extends UIStackOverlay {
     public static final String ID = "skill_notification";

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.Settings;
 import com.tyzsskills.Tyzsskills;
 import com.tyzsskills.impl.client.models.InventoryButton;
-import com.tyzsskills.integration.ui.renderers.UITooltipRenderer;
+import com.tyzsskills.integration.tyzs_lib.ui.renderers.UITooltipRenderer;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;

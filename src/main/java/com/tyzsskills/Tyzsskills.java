@@ -199,6 +199,12 @@ public class Tyzsskills {
                 UpdatePayloads.LimitsPayload.STREAM_CODEC,
                 UpdatePayloads.LimitsPayload::Handle
         );
+
+        registrar.playToServer(
+                CASettingsPayload.TYPE,
+                CASettingsPayload.STREAM_CODEC,
+                CASettingsPayload::Handle
+        );
     }
 
     @SubscribeEvent

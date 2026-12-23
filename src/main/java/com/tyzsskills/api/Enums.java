@@ -28,30 +28,67 @@ public class Enums {
 
     //SETTINGS
     public enum SettingCategory {
-        SERVER_GENERAL(0, false),
-        DEATH_PENALTIES(1, false),
-        LIMITS(2, false),
-        XP(3, false),
-        SERVER_PERFORMANCE(4, false),
-        PERMISSIONS(5, false),
+        SERVER_GENERAL(false),
+        DEATH_PENALTIES(false),
+        LIMITS(false),
+        XP(false),
+        SERVER_PERFORMANCE(false),
+        PERMISSIONS(false),
 
-        CLIENT_GENERAL(0, true),
-        OVERLAYS(1, true),
-        ACCESSIBILITY(2, true),
-        CLIENT_PERFORMANCE(3, true);
+        CLIENT_GENERAL(true),
+        OVERLAYS(true),
+        ACCESSIBILITY(true),
+        CLIENT_PERFORMANCE(true);
 
-        private final int priority;
+
         private final boolean isClient;
 
-        SettingCategory(int priority, boolean isClient) {this.priority = priority; this.isClient = isClient;}
+        SettingCategory(boolean isClient) {this.isClient = isClient;}
 
-        public int priority() {return priority;}
         public boolean isClient() {return isClient;}
         public String label(){
             return isClient ? name().replace("CLIENT_", "")
                     : name().replace("SERVER_", "");
         }
     }
+    public enum SettingGroup{
+        //SERVER
+        SERVER_GENERAL_MISC(SettingCategory.SERVER_GENERAL),
+        SERVER_GENERAL_MULTIPLIERS(SettingCategory.SERVER_GENERAL),
+
+        DEATH_PENALTIES(SettingCategory.DEATH_PENALTIES),
+
+        LIMITS_CAP(SettingCategory.LIMITS),
+        LIMIT_LIMITS(SettingCategory.LIMITS),
+
+        XP_BOOL(SettingCategory.XP),
+        XP_VALUES(SettingCategory.XP),
+
+        SERVER_PERFORMANCE(SettingCategory.SERVER_PERFORMANCE),
+
+        PERMISSIONS(SettingCategory.PERMISSIONS),
+
+        //CLIENT
+        CLIENT_GENERAL_MISC(SettingCategory.CLIENT_GENERAL),
+        CLIENT_GENERAL_INVENTORY(SettingCategory.CLIENT_GENERAL),
+
+        OVERLAYS_BOOL(SettingCategory.OVERLAYS),
+        OVERLAYS_META(SettingCategory.OVERLAYS),
+        OVERLAYS_XP(SettingCategory.OVERLAYS),
+        OVERLAYS_LVL(SettingCategory.OVERLAYS),
+        OVERLAYS_SKILL(SettingCategory.OVERLAYS),
+
+        ACCESSIBILITY_MISC(SettingCategory.ACCESSIBILITY),
+        ACCESSIBILITY_FOV(SettingCategory.ACCESSIBILITY),
+        ACCESSIBILITY_SEARCH(SettingCategory.ACCESSIBILITY),
+
+        CLIENT_PERFORMANCE(SettingCategory.CLIENT_PERFORMANCE);
+
+        private final SettingCategory cat;
+        public SettingCategory category(){return cat;}
+        SettingGroup(SettingCategory cat){this.cat = cat;}
+    }
+
     public enum SettingType { BOOL, INT, FLOAT, COLOR, ENUM}
     public enum SettingTag {NEED_RESTART, EXPERIMENTAL}
 
@@ -62,6 +99,7 @@ public class Enums {
 
     public enum BorderType {NONE, INNER, OUTER}
     public enum BackgroundType {NONE, CUT, FULL}
+    public enum ScrollBarType {AUTO, HIDDEN, FORCED}
 
 
 }

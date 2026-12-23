@@ -5,8 +5,10 @@ import com.tyzsskills.Settings;
 import com.tyzsskills.api.events.client.ClientInitSynchronizationEvent;
 import com.tyzsskills.api.events.client.ClientUpdateEvent;
 import com.tyzsskills.api.model.Context;
-import com.tyzsskills.api.model.settings.Setting;
 import com.tyzsskills.impl.server.payloads.UpdatePayloads;
+import com.tyzsskills.integration.tyzs_lib.events.Event;
+import com.tyzsskills.integration.tyzs_lib.events.IEvent;
+import com.tyzsskills.integration.tyzs_lib.settings.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.NeoForge;
@@ -39,9 +41,9 @@ public class ClientCache {
     public void incrVersion(){cacheVersion++;}
     public int getVersion(){return cacheVersion;}
 
+    private final Event ON_INIT = new Event();
+    public final IEvent OnInit = ON_INIT;
 
-
-    //LIMITS
 
     //SECURITY
     private long lastClickTime = 0L;
@@ -67,6 +69,7 @@ public class ClientCache {
             }
 
             registerUpdate("Initial Synchronization", true);
+            ON_INIT.invoke();
         }
 
         void registerUpdate(String message){registerUpdate(message, false);}

@@ -5,6 +5,7 @@ import com.tyzsskills.Settings;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.impl.client.cache.ClientCache;
 import com.tyzsskills.impl.client.screen.MainMenu;
+import com.tyzsskills.impl.client.screen.SettingMenu;
 import com.tyzsskills.impl.client.screen.SpellWheel;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -41,7 +42,7 @@ public class Keybinds {
 
         OPEN_SETTINGS = KeyActions.registerInput(event,
                 new KeyMapping("key.tyzs_skills.open_settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, CATEGORY_KEY),
-                () -> {return;});
+                () -> {Minecraft.getInstance().setScreen(new SettingMenu());});
 
 
         QUICK_CAST_1 = KeyActions.registerInput(event,

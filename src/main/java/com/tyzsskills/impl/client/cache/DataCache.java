@@ -5,7 +5,7 @@ import com.tyzsskills.api.records.LevelData;
 import com.tyzsskills.impl.client.SoundPlayer;
 import com.tyzsskills.impl.client.overlay.MetadataOverlay;
 import com.tyzsskills.impl.server.payloads.UpdatePayloads;
-import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
+import com.tyzsskills.integration.tyzs_lib.ui.renderers.UIOverlayRenderer;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 

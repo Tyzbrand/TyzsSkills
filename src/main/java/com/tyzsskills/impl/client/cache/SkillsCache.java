@@ -11,7 +11,7 @@ import com.tyzsskills.impl.server.payloads.CActionSkillPayload;
 import com.tyzsskills.impl.server.payloads.UpdatePayloads;
 import com.tyzsskills.impl.server.skills.SkillGraph;
 import com.tyzsskills.impl.server.skills.SkillRules;
-import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
+import com.tyzsskills.integration.tyzs_lib.ui.renderers.UIOverlayRenderer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

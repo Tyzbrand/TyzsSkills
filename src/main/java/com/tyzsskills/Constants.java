@@ -1,6 +1,6 @@
 package com.tyzsskills;
 
-import com.tyzsskills.integration.ui.records.UITexture;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UITexture;
 import net.minecraft.resources.ResourceLocation;
 
 public class Constants {

@@ -4,8 +4,8 @@ import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.interfaces.ISpell;
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.impl.client.cache.ClientCache;
-import com.tyzsskills.integration.ui.models.*;
-import com.tyzsskills.integration.ui.records.UIStyles;
+import com.tyzsskills.integration.tyzs_lib.ui.models.*;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UIStyles;
 import net.minecraft.network.chat.Component;
 import org.joml.Vector2i;
 
@@ -52,7 +52,7 @@ public class SpellPanel extends UIContainer {
 
     //INIT
     private void buildScrollPanel(){
-       scrollView = new UIScrollView(6, 6, 214, 127);
+       scrollView = new UIScrollView(6, 6, 214, 127, Enums.ScrollBarType.FORCED);
        //TO SEE SCROLL VIEW SHAPE => scrollView.addChild(new UIBackground(0, 0, 214, 200, () -> Styles.DEFAULT_BACKGROUND));
 
        scrollPanel.addChild(scrollView);
@@ -68,7 +68,7 @@ public class SpellPanel extends UIContainer {
         var originPanel = new UIContainer(origin.x, origin.y);
         focusPanel.addChild(originPanel);
 
-        var scroll = new UIScrollView(5, 5, 110, 75, false);
+        var scroll = new UIScrollView(5, 5, 110, 75, Enums.ScrollBarType.HIDDEN);
         originPanel.addChild(new UIBackground(scroll.getOffsetX(), scroll.getOffsetY(), scroll.getRawWidth(), scroll.getRawHeight(), () -> SCROLL_BG));
         originPanel.addChild(scroll);
         //TO SEE SCROLL AREA => scroll.addChild(new UIBackground(0, 0, 110,200, () -> Styles.DEFAULT_BACKGROUND)

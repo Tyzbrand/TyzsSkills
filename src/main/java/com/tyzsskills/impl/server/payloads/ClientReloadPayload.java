@@ -4,7 +4,7 @@ import com.tyzsskills.Settings;
 import com.tyzsskills.Tyzsskills;
 import com.tyzsskills.api.events.client.ModClientReloadEvent;
 import com.tyzsskills.impl.server.core.ErrorManager;
-import com.tyzsskills.integration.ui.renderers.UIOverlayRenderer;
+import com.tyzsskills.integration.tyzs_lib.ui.renderers.UIOverlayRenderer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

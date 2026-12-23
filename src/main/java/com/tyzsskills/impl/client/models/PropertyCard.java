@@ -9,8 +9,8 @@ import com.tyzsskills.impl.client.cache.ClientCache;
 import com.tyzsskills.impl.client.tooltips.spells.PropertyPurchaseTooltip;
 import com.tyzsskills.impl.client.tooltips.spells.PropertyTooltip;
 import com.tyzsskills.impl.server.spells.SpellRules;
-import com.tyzsskills.integration.ui.models.*;
-import com.tyzsskills.integration.ui.records.UIStyles;
+import com.tyzsskills.integration.tyzs_lib.ui.models.*;
+import com.tyzsskills.integration.tyzs_lib.ui.records.UIStyles;
 import net.minecraft.network.chat.Component;
 
 

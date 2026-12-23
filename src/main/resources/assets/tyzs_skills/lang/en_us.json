@@ -243,5 +243,29 @@
   "property.tyzs_skills.sixth_sense.radius.description": "Activation radius.",
 
   "property.tyzs_skills.sixth_sense.glow_duration.displayName": "Glow Duration",
-  "property.tyzs_skills.sixth_sense.glow_duration.description": "Duration of the applied glow effect."
+  "property.tyzs_skills.sixth_sense.glow_duration.description": "Duration of the applied glow effect.",
+
+
+  "settings.tyzs_skills.server_general.use_spells.displayName" : "Enable Spells",
+  "settings.tyzs_skills.server_general.purchase_sys.displayName" : "Purchase System",
+  "settings.tyzs_skills.server_general.refund_sys.displayName" : "Refund System",
+  "settings.tyzs_skills.server_general.refund_percentage.displayName" : "Refund Percentage",
+  "settings.tyzs_skills.server_general.base_spell_slots.displayName" : "Base Spell Slots",
+  "settings.tyzs_skills.server_general.skill_effects_in_creative.displayName" : "Skill Effects in Creative",
+  "settings.tyzs_skills.server_general.cast_spells_in_creative.displayName" : "Spell Casts in Creative",
+  "settings.tyzs_skills.server_general.auto_clean_custom_files.displayName" : "Clean Config Files",
+  "settings.tyzs_skills.server_general.xp_base_multiplier.displayName" : "XP Multiplier",
+  "settings.tyzs_skills.server_general.sp_base_multiplier.displayName" : "SP Multiplier",
+
+  "settings.tyzs_skills.death_penalties.death_xp_loss.displayName" : "XP Loss",
+  "settings.tyzs_skills.death_penalties.death_sp_loss.displayName" : "SP Loss",
+  "settings.tyzs_skills.death_penalties.death_lvl_loss.displayName" : "Level Loss",
+  "settings.tyzs_skills.death_penalties.death_skill_loss.displayName" : "Skill Loss",
+
+  "settings.tyzs_skills.limits.limit_type.displayName" : "Limit Type",
+  "settings.tyzs_skills.limits.limit_reset_interval.displayName" : "Reset Interval",
+  "settings.tyzs_skills.limits.xp_gains_limit.displayName" : "XP Limit",
+  "settings.tyzs_skills.limits.sp_gains_limit.displayName" : "SP Limit",
+  "settings.tyzs_skills.limits.level_cap.displayName" : "Level Cap",
+  "settings.tyzs_skills.limits.sp_cap.displayName" : "SP Cap"
 }
