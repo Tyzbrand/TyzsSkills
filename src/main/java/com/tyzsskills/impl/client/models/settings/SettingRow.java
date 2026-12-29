@@ -10,23 +10,27 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import java.util.Objects;
+
 public abstract class SettingRow<S extends Setting<?, S>> extends UIContainer {
     public static final int WIDTH = 234, HEIGHT = 16;
 
     //region STYLES
-    protected static final UIStyles.BackgroundStyle HOVERED =
+    private static final UIStyles.BackgroundStyle HOVERED =
             new UIStyles.BackgroundStyle(0xB33D3D3D, Enums.BackgroundType.FULL);
 
-    protected static final UIStyles.BackgroundStyle NORMAL =
+    private static final UIStyles.BackgroundStyle NORMAL =
             new UIStyles.BackgroundStyle(0xB3000000, Enums.BackgroundType.FULL);
 
+    protected static final UIStyles.BackgroundStyle BOX =
+            new UIStyles.BackgroundStyle(0xB3000000, Enums.BackgroundType.FULL)
+                    .withBorder(new UIStyles.BorderStyle(0xFFFFFFFF, Enums.BorderType.OUTER, .5f));
     //endregion
 
     protected final S source;
     protected final S copy;
 
     private MutableComponent label;
-    private boolean dirty;
     private boolean needUpdate;
 
     public SettingRow(int offsetX, int offsetY, S setting) {
@@ -51,7 +55,7 @@ public abstract class SettingRow<S extends Setting<?, S>> extends UIContainer {
 
     protected void refresh(){
         ChatFormatting style;
-        if(dirty) style = ChatFormatting.GOLD;
+        if(isDirty()) style = ChatFormatting.GOLD;
         else style = copy.isDefault() ? ChatFormatting.WHITE : ChatFormatting.ITALIC;
 
         label = Component.translatable(source.meta().displayName()).withStyle(style);
@@ -62,14 +66,13 @@ public abstract class SettingRow<S extends Setting<?, S>> extends UIContainer {
     protected abstract void build();
 
     //Setters
-    public final void setDirty(){setDirty(true);}
-    public final void setDirty(boolean dirty){
-        this.dirty = dirty;
-        needUpdate = true;
+    public final void markForRefresh(){markForRefresh(true);}
+    public final void markForRefresh(boolean refreshNeeded){
+        needUpdate = refreshNeeded;
     }
 
     //Getters
-    public boolean isDirty(){return dirty;}
+    public boolean isDirty(){return !Objects.equals(source.get(), copy.get());}
     public S settingSource(){return source;}
     public S settingCopy(){return copy;}
 }

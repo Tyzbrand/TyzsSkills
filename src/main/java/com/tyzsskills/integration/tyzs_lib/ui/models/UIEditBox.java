@@ -2,6 +2,7 @@ package com.tyzsskills.integration.tyzs_lib.ui.models;
 
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.integration.tyzs_lib.ui.abstracts.UIElement;
+import com.tyzsskills.integration.tyzs_lib.ui.records.Filter;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -9,8 +10,11 @@ import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -18,9 +22,11 @@ public class UIEditBox extends UIElement {
     private final Consumer<String> onValueChange;
     private final TextFieldHelper textHelper;
 
+    private final List<Filter> filters = new ArrayList<>();
+
     private String value = "";
     private MutableComponent placeholder;
-    private int maxLength = 32;
+
     private boolean shadow = true;
     private boolean isFocused = false;
 
@@ -30,6 +36,7 @@ public class UIEditBox extends UIElement {
     //FLuents
     public UIEditBox withPlaceholder(MutableComponent placeholder){this.placeholder = placeholder; return this;}
     public UIEditBox withShadow(boolean shadow){this.shadow = shadow; return this;}
+    public UIEditBox withFilter(Filter filter){filters.add(filter); return this;}
 
 
     public UIEditBox(int offsetX, int offsetY, int width, int height, Consumer<String> onValueChange, Supplier<String> initialValue) {
@@ -43,7 +50,7 @@ public class UIEditBox extends UIElement {
                 this::setValue,
                 TextFieldHelper.createClipboardGetter(Minecraft.getInstance()),
                 TextFieldHelper.createClipboardSetter(Minecraft.getInstance()),
-                text -> text.length() <= this.maxLength
+                this::validate
         );
     }
 
@@ -162,6 +169,13 @@ public class UIEditBox extends UIElement {
         this.value = newValue;
         this.lastActionTime = Util.getMillis();
         if (onValueChange != null) onValueChange.accept(this.value);
+    }
+
+    private boolean validate(@NotNull String proposedText){
+        for(var filter : filters){
+            if(!filter.filter().test(proposedText)) return false;
+        }
+        return true;
     }
 
     //GETTERS

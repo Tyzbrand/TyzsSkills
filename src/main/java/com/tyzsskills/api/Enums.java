@@ -100,6 +100,4 @@ public class Enums {
     public enum BorderType {NONE, INNER, OUTER}
     public enum BackgroundType {NONE, CUT, FULL}
     public enum ScrollBarType {AUTO, HIDDEN, FORCED}
-
-
 }

@@ -217,10 +217,13 @@ public class SettingMenu extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if(mainPanel.handleKeyPressed(keyCode, scanCode, modifiers)) return true;
+
         if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE && currentMode != Enums.SettingsMode.MAIN) {
             currentMode = Enums.SettingsMode.MAIN;
             return true;
         }
+
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 

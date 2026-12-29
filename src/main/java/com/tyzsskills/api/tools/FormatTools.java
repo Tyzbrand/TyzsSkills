@@ -1,10 +1,14 @@
 package com.tyzsskills.api.tools;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 
 public class FormatTools {
+    private static final StringBuilder SB = new StringBuilder();
+
     public static String defaultFloat(float value){
         return FORMATER.get().format(value);
     }
@@ -37,6 +41,28 @@ public class FormatTools {
         var secs = totalSeconds % 60;
 
         return new DecoupledTime(hours, mins, secs);
+    }
+
+    public static String title(@NotNull String source){
+        SB.setLength(0);
+
+        source = source.replace("_", " ");
+        source = source.replace("-", " ");
+
+       var capitalize = true;
+
+       for(var c : source.toCharArray()){
+           if(Character.isWhitespace(c)){
+               capitalize = true;
+               SB.append(c);
+           }
+           else{
+               SB.append(capitalize ? Character.toUpperCase(c) : c);
+               capitalize = false;
+           }
+       }
+
+        return SB.toString();
     }
 
     private static final ThreadLocal<DecimalFormat> FORMATER = ThreadLocal.withInitial(() -> {

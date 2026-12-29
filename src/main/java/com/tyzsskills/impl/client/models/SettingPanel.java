@@ -172,7 +172,7 @@ public class SettingPanel extends UIContainer {
             if(copy.isDefault()) continue;
 
             copy.reset();
-            row.setDirty();
+            row.markForRefresh();
         }
 
         return true;
@@ -197,5 +197,4 @@ public class SettingPanel extends UIContainer {
             case EnumSetting<? extends Enum<?>> set -> new EnumRow<>(x, y, set);
         };
     }
-
 }
