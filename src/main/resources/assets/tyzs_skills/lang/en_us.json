@@ -267,5 +267,27 @@
   "settings.tyzs_skills.limits.xp_gains_limit.displayName" : "XP Limit",
   "settings.tyzs_skills.limits.sp_gains_limit.displayName" : "SP Limit",
   "settings.tyzs_skills.limits.level_cap.displayName" : "Level Cap",
-  "settings.tyzs_skills.limits.sp_cap.displayName" : "SP Cap"
+  "settings.tyzs_skills.limits.sp_cap.displayName" : "SP Cap",
+
+  "settings.tyzs_skills.overlays.overlays_in_creative.displayName" : "Overlays in Creative",
+  "settings.tyzs_skills.overlays.metadata_overlay_offset_x.displayName" : "Metadata Overlay X Offset",
+  "settings.tyzs_skills.overlays.metadata_overlay_offset_y.displayName" : "Metadata Overlay Y Offset",
+  "settings.tyzs_skills.overlays.metadata_overlay_scale.displayName" : "Metadata Overlay Scale",
+  "settings.tyzs_skills.overlays.show_xp_overlay.displayName" : "Show XP Overlay",
+  "settings.tyzs_skills.overlays.show_xp_overlay_progress.displayName" : "Show XP Progress",
+  "settings.tyzs_skills.overlays.xp_overlay_threshold.displayName" : "XP Overlay Trigger Threshold",
+  "settings.tyzs_skills.overlays.xp_overlay_duration.displayName" : "XP Overlay Duration",
+  "settings.tyzs_skills.overlays.xp_overlay_bg_color.displayName" : "XP Overlay Background Color",
+  "settings.tyzs_skills.overlays.xp_overlay_bd_color.displayName" : "XP Overlay Border Color",
+  "settings.tyzs_skills.overlays.show_lvl_overlay.displayName" : "Show Level Overlay",
+  "settings.tyzs_skills.overlays.lvl_overlay_duration.displayName" : "Level Overlay Duration",
+  "settings.tyzs_skills.overlays.lvl_overlay_bg_color.displayName" : "Level Overlay Background Color",
+  "settings.tyzs_skills.overlays.lvl_overlay_bd_color.displayName" : "Level Overlay Border Color",
+  "settings.tyzs_skills.overlays.show_skill_overlay.displayName" : "Show Skill Overlay",
+  "settings.tyzs_skills.overlays.skill_overlay_offset_x.displayName" : "Skill Overlay X Offset",
+  "settings.tyzs_skills.overlays.skill_overlay_offset_y.displayName" : "Skill Overlay Y Offset",
+  "settings.tyzs_skills.overlays.skill_overlay_scale.displayName" : "Skill Overlay Scale",
+  "settings.tyzs_skills.overlays.skill_overlay_duration.displayName" : "Skill Overlay Duration",
+  "settings.tyzs_skills.overlays.skill_overlay_bg_color.displayName" : "Skill Overlay Background Color",
+  "settings.tyzs_skills.overlays.skill_overlay_bd_color.displayName" : "Skill Overlay Border Color"
 }

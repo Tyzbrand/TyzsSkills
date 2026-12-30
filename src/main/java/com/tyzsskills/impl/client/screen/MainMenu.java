@@ -195,6 +195,8 @@ public class MainMenu extends Screen {
     public void removed() {
         if(!Settings.Client.QUERY_PERSISTENCE.get()) SortingManager.setSearchQuery("");
         super.removed();
+
+        UIEditBox.clearFocus();
     }
     @Override
     protected void renderBlurredBackground(float partialTick){}

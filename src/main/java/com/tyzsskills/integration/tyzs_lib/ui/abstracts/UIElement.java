@@ -3,6 +3,7 @@ package com.tyzsskills.integration.tyzs_lib.ui.abstracts;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.integration.tyzs_lib.ui.interfaces.IShadowRenderable;
+import com.tyzsskills.integration.tyzs_lib.ui.models.UIEditBox;
 import com.tyzsskills.integration.tyzs_lib.ui.models.UITooltip;
 import net.minecraft.client.gui.GuiGraphics;
 
@@ -100,6 +101,7 @@ public abstract class UIElement {
         return onClick(mouseX, mouseY);
     }
     public final boolean handleClick(int mouseX, int mouseY){
+        UIEditBox.clearFocusIfOutside(mouseX, mouseY);
         return handleClick(mouseX, mouseY, true);
     }
 

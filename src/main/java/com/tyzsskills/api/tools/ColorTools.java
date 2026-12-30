@@ -1,5 +1,7 @@
 package com.tyzsskills.api.tools;
 
+import org.jetbrains.annotations.NotNull;
+
 public class ColorTools {
     public static int darken(int color, float factor) {
         var alpha = (color >>> 24) & 0xFF;
@@ -28,4 +30,12 @@ public class ColorTools {
         return (alpha << 24) | (red << 16) | (green << 8) | blue;
     }
     public static int lighten(int color){return lighten(color, .2f);}
+
+    public static int parseHex(@NotNull String raw){
+        var clean = raw.replace("#", "");
+        if (clean.length() == 6) clean = "FF" + clean;
+
+        return (int)Long.parseLong(clean, 16);
+    }
+
 }

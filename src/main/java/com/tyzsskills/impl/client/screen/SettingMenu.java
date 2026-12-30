@@ -6,10 +6,7 @@ import com.tyzsskills.api.tools.ColorTools;
 import com.tyzsskills.impl.client.cache.ClientCache;
 import com.tyzsskills.impl.client.models.SettingPanel;
 import com.tyzsskills.impl.server.payloads.CASettingsPayload;
-import com.tyzsskills.integration.tyzs_lib.ui.models.UIBackground;
-import com.tyzsskills.integration.tyzs_lib.ui.models.UIBackgroundButton;
-import com.tyzsskills.integration.tyzs_lib.ui.models.UIContainer;
-import com.tyzsskills.integration.tyzs_lib.ui.models.UIText;
+import com.tyzsskills.integration.tyzs_lib.ui.models.*;
 import com.tyzsskills.integration.tyzs_lib.ui.records.UIStyles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -246,8 +243,16 @@ public class SettingMenu extends Screen {
     }
 
     @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        if(mainPanel.handleCharTyped(codePoint, modifiers)) return true;
+        return super.charTyped(codePoint, modifiers);
+    }
+
+    @Override
     public void removed() {
         super.removed();
+
+        UIEditBox.clearFocus();
 
         if(!ClientCache.isReady()) return;
         ClientCache.get().OnInit.unsubscribe(listener);

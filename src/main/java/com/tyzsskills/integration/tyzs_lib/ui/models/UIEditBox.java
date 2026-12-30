@@ -1,5 +1,6 @@
 package com.tyzsskills.integration.tyzs_lib.ui.models;
 
+import com.tyzsskills.api.Enums;
 import com.tyzsskills.impl.client.Styles;
 import com.tyzsskills.integration.tyzs_lib.ui.abstracts.UIElement;
 import com.tyzsskills.integration.tyzs_lib.ui.records.Filter;
@@ -22,22 +23,34 @@ public class UIEditBox extends UIElement {
     private final Consumer<String> onValueChange;
     private final TextFieldHelper textHelper;
 
+    private Enums.TextAlignment alignment = Enums.TextAlignment.LEFT;
+    private float textScale = 1f;
+
     private final List<Filter> filters = new ArrayList<>();
 
     private String value = "";
     private MutableComponent placeholder;
+
+    private Runnable onFocus;
+    private Runnable onUnfocus;
 
     private boolean shadow = true;
     private boolean isFocused = false;
 
     private long lastActionTime = 0L;
     private int displayOffset = 0;
+    private final int paddingX = 2;
+
+    private static UIEditBox focusedBox;
 
     //FLuents
     public UIEditBox withPlaceholder(MutableComponent placeholder){this.placeholder = placeholder; return this;}
     public UIEditBox withShadow(boolean shadow){this.shadow = shadow; return this;}
     public UIEditBox withFilter(Filter filter){filters.add(filter); return this;}
-
+    public UIEditBox withAlignment(Enums.TextAlignment alignment) { this.alignment = alignment; return this; }
+    public UIEditBox withTextScale(float textScale) { this.textScale = textScale; return this; }
+    public UIEditBox withFocusAction(Runnable onFocus){this.onFocus = onFocus; return this;}
+    public UIEditBox withUnfocusAction(Runnable onUnfocus){this.onUnfocus = onUnfocus; return this;}
 
     public UIEditBox(int offsetX, int offsetY, int width, int height, Consumer<String> onValueChange, Supplier<String> initialValue) {
         super(offsetX, offsetY, width, height);
@@ -58,67 +71,98 @@ public class UIEditBox extends UIElement {
         this(offsetX, offsetY, width, height, onValueChange, () -> "");
     }
 
+    public UIEditBox(int offsetX, int offsetY, int width, int height) {
+        this(offsetX, offsetY, width, height, null, () -> "");
+    }
+
     @Override
     protected void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
-        var drawX = getRawX();
-        var drawY = getRawY() + (getRawHeight() - Styles.FONT.lineHeight) / 2 + 1;
+        var drawY = getRawY() + (getRawHeight() - (Styles.FONT.lineHeight - 1) * textScale) / 2f;
 
-        if (value.isEmpty() && !isFocused) {
-            if (placeholder != null) gui.drawString(Styles.FONT, placeholder, drawX, drawY, 0xFFFFFFFF, shadow);
+        if(value.isEmpty() && !isFocused) {
+            if(placeholder != null) {
+                var phX = getAlignedScreenX(Styles.FONT.width(placeholder));
+
+                gui.pose().pushPose();
+                gui.pose().translate(phX, drawY, 0f);
+                gui.pose().scale(textScale, textScale, 1f);
+
+                gui.drawString(Styles.FONT, placeholder, 0, 0, 0xFFFFFFFF, shadow);
+
+                gui.pose().popPose();
+            }
             return;
         }
 
-        var availableWidth = Math.max(1, getRawWidth() - Styles.FONT.width("|") - 2);
-        updateDisplayOffset(availableWidth);
-        var visibleText = Styles.FONT.plainSubstrByWidth(value.substring(displayOffset), availableWidth);
+        var availableFontW = getAvailableFontWidth();
+        updateDisplayOffset(availableFontW);
 
-        gui.drawString(Styles.FONT, visibleText, drawX, drawY, 0xFFFFFFFF, shadow);
+        var visibleText = Styles.FONT.plainSubstrByWidth(value.substring(displayOffset), availableFontW);
+        var drawX = getAlignedScreenX(Styles.FONT.width(visibleText));
 
-        if (!isFocused) return;
+        gui.pose().pushPose();
+        gui.pose().translate(drawX, drawY, 0f);
+        gui.pose().scale(textScale, textScale, 1f);
 
-        var visibleStart = displayOffset;
-        var visibleEnd = displayOffset + visibleText.length();
-        var cursorPos = Mth.clamp(textHelper.getCursorPos(), 0, value.length());
-        var selectionPos = Mth.clamp(textHelper.getSelectionPos(), 0, value.length());
+        gui.drawString(Styles.FONT, visibleText, 0, 0, 0xFFFFFFFF, shadow);
 
+        if(isFocused) {
+            var visibleStart = displayOffset;
+            var visibleEnd = displayOffset + visibleText.length();
+            var cursorPos = Mth.clamp(textHelper.getCursorPos(), 0, value.length());
+            var selectionPos = Mth.clamp(textHelper.getSelectionPos(), 0, value.length());
 
-        if (cursorPos != selectionPos) {
-            var start = Mth.clamp(Math.min(cursorPos, selectionPos), visibleStart, visibleEnd);
-            var end = Mth.clamp(Math.max(cursorPos, selectionPos), visibleStart, visibleEnd);
-            if (start != end) {
-                var selX1 = drawX + Styles.FONT.width(value.substring(visibleStart, start));
-                var selX2 = drawX + Styles.FONT.width(value.substring(visibleStart, end));
-                gui.fill(selX1, drawY - 1, selX2, drawY + Styles.FONT.lineHeight, 0x803366FF);
+            if(cursorPos != selectionPos) {
+                var start = Mth.clamp(Math.min(cursorPos, selectionPos), visibleStart, visibleEnd);
+                var end = Mth.clamp(Math.max(cursorPos, selectionPos), visibleStart, visibleEnd);
+
+                if(start != end) {
+                    var selX1 = Styles.FONT.width(value.substring(visibleStart, start));
+                    var selX2 = Styles.FONT.width(value.substring(visibleStart, end));
+
+                    gui.fill(selX1, -1, selX2, Styles.FONT.lineHeight, 0x803366FF);
+                }
+            }
+
+            var showCursor = ((Util.getMillis() - lastActionTime) / 500L) % 2L == 0L;
+
+            if(showCursor && cursorPos >= visibleStart && cursorPos <= visibleEnd) {
+                var cursorX = Styles.FONT.width(value.substring(visibleStart, cursorPos));
+                var barX = (cursorX > 0 || (alignment == Enums.TextAlignment.RIGHT && visibleText.isEmpty())) ? cursorX - 1 : 0;
+
+                gui.fill(barX, 0, barX + 1, Styles.FONT.lineHeight - 1, 0xFFD0D0D0);
             }
         }
 
-        var showCursor = ((Util.getMillis() - lastActionTime) / 500L) % 2L == 0L;
-        if (showCursor && cursorPos >= visibleStart && cursorPos <= visibleEnd) {
-            var cursorX = drawX + Styles.FONT.width(value.substring(visibleStart, cursorPos));
-            gui.drawString(Styles.FONT, "|", cursorX, drawY, 0xFFD0D0D0, shadow);
-        }
+        gui.pose().popPose();
     }
 
     @Override
     protected boolean onClick(int mouseX, int mouseY) {
-        this.isFocused = isHovering(mouseX, mouseY);
-        if (this.isFocused) {
-            this.lastActionTime = Util.getMillis();
-
-            var relativeX = Math.max(0, mouseX - getRawX());
-            var visiblePart = value.substring(Mth.clamp(displayOffset, 0, value.length()));
-            var textBeforeClick = Styles.FONT.plainSubstrByWidth(visiblePart, relativeX);
-            var clickedIndex = displayOffset + textBeforeClick.length();
-
-            if (clickedIndex < value.length()) {
-                var distToChar = relativeX - Styles.FONT.width(textBeforeClick);
-                var charWidth = Styles.FONT.width(String.valueOf(value.charAt(clickedIndex)));
-                if (distToChar > charWidth / 2) clickedIndex++;
-            }
-            this.textHelper.setCursorPos(clickedIndex, Screen.hasShiftDown());
-            return true;
+        if (!isHovering(mouseX, mouseY)) {
+            unfocus();
+            return false;
         }
-        return false;
+
+        focus();
+        this.lastActionTime = Util.getMillis();
+
+        var availableFontW = getAvailableFontWidth();
+        var visiblePart = value.substring(Mth.clamp(displayOffset, 0, value.length()));
+        var visibleText = Styles.FONT.plainSubstrByWidth(visiblePart, availableFontW);
+        var drawX = getAlignedScreenX(Styles.FONT.width(visibleText));
+
+        var relativeFontX = Math.max(0, Math.round((mouseX - drawX) / textScale));
+        var textBeforeClick = Styles.FONT.plainSubstrByWidth(visibleText, relativeFontX);
+        var clickedIndex = displayOffset + textBeforeClick.length();
+
+        if (clickedIndex < displayOffset + visibleText.length()) {
+            var distToChar = relativeFontX - Styles.FONT.width(textBeforeClick);
+            var charWidth = Styles.FONT.width(String.valueOf(value.charAt(clickedIndex)));
+            if (distToChar > charWidth / 2) clickedIndex++;
+        }
+        this.textHelper.setCursorPos(clickedIndex, Screen.hasShiftDown());
+        return true;
     }
 
     @Override
@@ -134,7 +178,7 @@ public class UIEditBox extends UIElement {
         if (!isFocused) return false;
 
         if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
-            isFocused = false;
+            unfocus();
             return true;
         }
 
@@ -153,16 +197,33 @@ public class UIEditBox extends UIElement {
     private void updateDisplayOffset(int availableWidth) {
         var cursorPos = Mth.clamp(textHelper.getCursorPos(), 0, value.length());
 
-        if (displayOffset > value.length()) displayOffset = value.length();
-        if (cursorPos < displayOffset) displayOffset = cursorPos;
+        if(displayOffset > value.length()) displayOffset = value.length();
+        if(cursorPos < displayOffset) displayOffset = cursorPos;
 
-        while (displayOffset < cursorPos && Styles.FONT.width(value.substring(displayOffset, cursorPos)) > availableWidth) {
+        while(displayOffset < cursorPos && Styles.FONT.width(value.substring(displayOffset, cursorPos)) > availableWidth) {
             displayOffset++;
         }
 
-        while (displayOffset > 0 && Styles.FONT.width(value.substring(displayOffset - 1)) <= availableWidth) {
+        while(displayOffset > 0 && Styles.FONT.width(value.substring(displayOffset - 1)) <= availableWidth) {
             displayOffset--;
         }
+    }
+
+    private int getAvailableFontWidth() {
+        var innerScreenW = Math.max(1f, getRawWidth() - paddingX * 2f);
+        return Math.max(1, (int)(innerScreenW / textScale));
+    }
+
+    private float getAlignedScreenX(int contentFontWidth) {
+        var innerX = getRawX() + paddingX;
+        var innerW = Math.max(1f, getRawWidth() - paddingX * 2f);
+        var contentScreenW = contentFontWidth * textScale;
+
+        return switch (alignment) {
+            case LEFT -> innerX;
+            case CENTER -> innerX + (innerW - contentScreenW) / 2f;
+            case RIGHT -> innerX + innerW - contentScreenW;
+        };
     }
 
     public void setValue(String newValue) {
@@ -176,6 +237,32 @@ public class UIEditBox extends UIElement {
             if(!filter.filter().test(proposedText)) return false;
         }
         return true;
+    }
+
+    private void focus(){
+        if(this.isFocused) return;
+        if(focusedBox != null && focusedBox != this) focusedBox.unfocus();
+
+        focusedBox = this;
+        this.isFocused = true;
+
+        if(onFocus != null) onFocus.run();
+    }
+
+    private void unfocus(){
+        if(!this.isFocused) return;
+        if(focusedBox == this) focusedBox = null;
+
+        this.isFocused = false;
+
+        if(onUnfocus != null) onUnfocus.run();
+    }
+
+    public static void clearFocus(){if(focusedBox != null) focusedBox.unfocus();}
+    public static void clearFocusIfOutside(int mouseX, int mouseY){
+        if (focusedBox != null && !(focusedBox.isHovered() && focusedBox.isHovering(mouseX, mouseY))) {
+            focusedBox.unfocus();
+        }
     }
 
     //GETTERS

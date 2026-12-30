@@ -2,6 +2,7 @@ package com.tyzsskills.integration.tyzs_lib.settings;
 
 import com.tyzsskills.api.Enums;
 import com.tyzsskills.api.records.SettingMeta;
+import com.tyzsskills.api.tools.ColorTools;
 import org.jetbrains.annotations.NotNull;
 
 public final class ColorSetting extends Setting<String, ColorSetting>{
@@ -12,13 +13,13 @@ public final class ColorSetting extends Setting<String, ColorSetting>{
 
     public ColorSetting(@NotNull SettingMeta meta, @NotNull String defaultValue) {
         super(meta, Enums.SettingType.COLOR, defaultValue);
-        hex = calculateHex();
+        hex = ColorTools.parseHex(defaultValue);
     }
 
     @Override
     public void set(@NotNull String value) {
         super.set(value);
-        hex = calculateHex();
+        hex = ColorTools.parseHex(value);
     }
 
     @Override
@@ -42,13 +43,5 @@ public final class ColorSetting extends Setting<String, ColorSetting>{
     @Override
     public ColorSetting buildCopy() {
         return new ColorSetting(meta().copy(), getDefault());
-    }
-
-    //UTILS
-    private int calculateHex(){
-        var clean = get().replace("#", "");
-        if (clean.length() == 6) clean = "FF" + clean;
-
-        return (int) Long.parseLong(clean, 16);
     }
 }
